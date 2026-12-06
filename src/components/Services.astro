@@ -62,15 +62,26 @@ const mail = (subject: string) => `mailto:${contact.email}?subject=${encodeURICo
       <span data-lang-es>{services.how.es}</span>
       <span data-lang-en>{services.how.en}</span>
     </p>
-    <a
-      data-lang-es
-      href={mail(services.ctaSubject.es)}
-      class="shrink-0 rounded-md border border-steel/60 px-5 py-3 font-mono text-sm text-steel transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/[0.04]"
-    >{services.cta.es} ↗</a>
-    <a
-      data-lang-en
-      href={mail(services.ctaSubject.en)}
-      class="shrink-0 rounded-md border border-steel/60 px-5 py-3 font-mono text-sm text-steel transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/[0.04]"
-    >{services.cta.en} ↗</a>
+    <div class="flex shrink-0 flex-col gap-3 sm:flex-row">
+      <a
+        href="/informe-ejemplo-pyme.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="rounded-md border border-line px-5 py-3 font-mono text-sm text-paper/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-steel/60 hover:text-paper"
+      >
+        <span data-lang-es>{services.sample.es} ↗</span>
+        <span data-lang-en>{services.sample.en} ↗</span>
+      </a>
+      <a
+        data-lang-es
+        href={mail(services.ctaSubject.es)}
+        class="rounded-md border border-steel/60 px-5 py-3 font-mono text-sm text-steel transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/[0.04]"
+      >{services.cta.es} ↗</a>
+      <a
+        data-lang-en
+        href={mail(services.ctaSubject.en)}
+        class="rounded-md border border-steel/60 px-5 py-3 font-mono text-sm text-steel transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/[0.04]"
+      >{services.cta.en} ↗</a>
+    </div>
   </div>
 </Section>

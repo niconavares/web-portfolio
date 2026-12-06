@@ -268,6 +268,10 @@ export const services = {
     } as L10n,
     button: { es: 'Probar AuditPro gratis', en: 'Try AuditPro for free' } as L10n,
   },
+  sample: {
+    es: 'Ver informe de ejemplo (PDF)',
+    en: 'See a sample report (PDF, in Spanish)',
+  } as L10n,
   ctaSubject: {
     es: 'Diagnóstico de seguridad para mi empresa',
     en: 'Security assessment for my business',
