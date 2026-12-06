@@ -259,6 +259,15 @@ export const services = {
     en: 'Always under contract with signed authorization, a scope agreed in writing and confidential handling of data. I work with my own tooling (VANTAGE, AuditPro) and standards such as CIS Controls and INCIBE.',
   } as L10n,
   cta: { es: 'Pide tu diagnóstico', en: 'Request an assessment' } as L10n,
+  freeCheck: {
+    url: 'https://n0v4r3k-1.tailf13e3c.ts.net/',
+    title: { es: 'Comprueba gratis tu web y tu correo', en: 'Check your website and email for free' } as L10n,
+    desc: {
+      es: 'En menos de un minuto verás tu nota de riesgo y cuántos problemas tiene tu dominio: suplantación de correo, certificado, cabeceras de seguridad y RGPD. Solo se mira lo que es público.',
+      en: 'In under a minute you get a risk grade and a count of issues on your domain: email spoofing, certificate, security headers and GDPR. Only public information is checked (tool in Spanish).',
+    } as L10n,
+    button: { es: 'Probar AuditPro gratis', en: 'Try AuditPro for free' } as L10n,
+  },
   ctaSubject: {
     es: 'Diagnóstico de seguridad para mi empresa',
     en: 'Security assessment for my business',

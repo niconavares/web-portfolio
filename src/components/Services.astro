@@ -32,6 +32,31 @@ const mail = (subject: string) => `mailto:${contact.email}?subject=${encodeURICo
     }
   </ul>
 
+  <div
+    class="mt-10 flex flex-col items-start gap-5 rounded-md border border-steel/60 bg-white/[0.03] p-6 sm:flex-row sm:items-center sm:justify-between"
+    data-reveal
+  >
+    <div class="max-w-2xl">
+      <h3 class="font-display text-xl font-bold text-paper">
+        <span data-lang-es>{services.freeCheck.title.es}</span>
+        <span data-lang-en>{services.freeCheck.title.en}</span>
+      </h3>
+      <p class="mt-2 font-body text-sm leading-relaxed text-paper/70">
+        <span data-lang-es>{services.freeCheck.desc.es}</span>
+        <span data-lang-en>{services.freeCheck.desc.en}</span>
+      </p>
+    </div>
+    <a
+      href={services.freeCheck.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="shrink-0 rounded-md bg-steel px-5 py-3 font-mono text-sm font-bold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90"
+    >
+      <span data-lang-es>{services.freeCheck.button.es} ↗</span>
+      <span data-lang-en>{services.freeCheck.button.en} ↗</span>
+    </a>
+  </div>
+
   <div class="mt-10 flex flex-col items-start gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between" data-reveal>
     <p class="max-w-2xl font-body text-sm leading-relaxed text-muted">
       <span data-lang-es>{services.how.es}</span>
