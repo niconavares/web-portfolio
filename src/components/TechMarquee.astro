@@ -1,0 +1,35 @@
+---
+// Cinta infinita con las tecnologías de la sección «Habilidades» (mismos datos,
+// nada inventado). Es decorativa: la lista accesible está en Skills.astro.
+import { skills } from '../data/site';
+const rows = [
+  [...skills[0].tags, ...skills[3].tags],
+  [...skills[1].tags, ...skills[2].tags],
+];
+---
+<div class="marquee relative border-y border-line/70 py-5 sm:py-6" aria-hidden="true">
+  {
+    rows.map((row, r) => (
+      <div class={`overflow-hidden ${r ? 'mt-3' : ''}`}>
+        <div
+          class:list={['marquee-track', r === 1 && 'reverse']}
+          style={`--marquee-dur: ${r ? 70 : 85}s;`}
+        >
+          {[0, 1].map(() => (
+            <ul class="flex shrink-0 items-center">
+              {row.map((t) => (
+                <li class:list={[
+                  'flex items-center whitespace-nowrap',
+                  r ? 'font-mono text-sm text-muted/80 sm:text-base' : 'font-display text-xl font-bold text-paper/85 sm:text-3xl',
+                ]}>
+                  <span class="px-5 sm:px-7">{t}</span>
+                  <span class="h-1.5 w-1.5 rotate-45 bg-steel/60" />
+                </li>
+              ))}
+            </ul>
+          ))}
+        </div>
+      </div>
+    ))
+  }
+</div>

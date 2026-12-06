@@ -30,11 +30,18 @@ function initHero() {
   }
 
   // 1) Secuencia de entrada (Web Animations API nativa).
-  animateEl(
-    wordmark,
-    [{ opacity: 0, transform: 'translateY(28px)' }, { opacity: 1, transform: 'translateY(0)' }],
-    { duration: 600, easing: EASE, fill: 'both' }
-  );
+  //    Cada línea del nombre sube desde detrás de una máscara.
+  animateEl(wordmark, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, fill: 'both' });
+  document.querySelectorAll<HTMLElement>('[data-wm-line]').forEach((line, i) => {
+    animateEl(
+      line,
+      [
+        { transform: 'translateY(105%) skewY(6deg)', filter: 'blur(6px)' },
+        { transform: 'translateY(0) skewY(0)', filter: 'blur(0)' },
+      ],
+      { duration: 1100, delay: 120 + i * 140, easing: EASE, fill: 'both' }
+    );
+  });
   animateEl(
     portrait,
     [{ opacity: 0, transform: 'scale(1.03)' }, { opacity: 1, transform: 'scale(1)' }],
@@ -48,6 +55,28 @@ function initHero() {
       { duration: 500, delay: 300 + i * 80, easing: 'ease-out', fill: 'backwards' }
     );
   });
+
+  // Línea de estado: se «teclea» como en una consola.
+  const typed = Array.from(document.querySelectorAll<HTMLElement>('[data-type]'));
+  typed.forEach((el) => {
+    const full = el.textContent || '';
+    el.dataset.full = full;
+    el.textContent = '';
+  });
+  window.setTimeout(() => {
+    const start = performance.now();
+    const tick = (now: number) => {
+      let done = true;
+      typed.forEach((el) => {
+        const full = el.dataset.full || '';
+        const n = Math.min(full.length, Math.floor((now - start) / 22));
+        el.textContent = full.slice(0, n);
+        if (n < full.length) done = false;
+      });
+      if (!done) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }, 900);
 
   // 2) Efectos al hacer scroll (rAF, cálculo manual desde scrollY / alto del hero).
   if (heroEl && wordmarkPx && portraitPx) {

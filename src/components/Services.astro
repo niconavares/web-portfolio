@@ -14,7 +14,7 @@ const mail = (subject: string) => `mailto:${contact.email}?subject=${encodeURICo
     {
       services.items.map((it, i) => (
         <li
-          class="flex flex-col gap-3 rounded-md border border-line p-5 transition-colors duration-300 hover:border-steel/60 hover:bg-white/[0.02]"
+          class="spot flex flex-col gap-3 rounded-md border border-line p-5 transition-colors duration-300 hover:border-steel/60 hover:bg-white/[0.02]"
           data-reveal
           style={`--reveal-delay: ${i * 70}ms;`}
         >
@@ -33,7 +33,7 @@ const mail = (subject: string) => `mailto:${contact.email}?subject=${encodeURICo
   </ul>
 
   <div
-    class="mt-10 flex flex-col items-start gap-5 rounded-md border border-steel/60 bg-white/[0.03] p-6 sm:flex-row sm:items-center sm:justify-between"
+    class="spot mt-10 flex flex-col items-start gap-5 rounded-md border border-steel/60 bg-white/[0.03] p-6 sm:flex-row sm:items-center sm:justify-between"
     data-reveal
   >
     <div class="max-w-2xl">
@@ -50,7 +50,8 @@ const mail = (subject: string) => `mailto:${contact.email}?subject=${encodeURICo
       href={services.freeCheck.url}
       target="_blank"
       rel="noopener noreferrer"
-      class="shrink-0 rounded-md bg-steel px-5 py-3 font-mono text-sm font-bold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:opacity-90"
+      data-magnetic
+      class="btn-shine shrink-0 rounded-md bg-steel px-5 py-3 font-mono text-sm font-bold text-ink hover:bg-paper"
     >
       <span data-lang-es>{services.freeCheck.button.es} ↗</span>
       <span data-lang-en>{services.freeCheck.button.en} ↗</span>
@@ -67,7 +68,8 @@ const mail = (subject: string) => `mailto:${contact.email}?subject=${encodeURICo
         href="/informe-ejemplo-pyme.pdf"
         target="_blank"
         rel="noopener noreferrer"
-        class="rounded-md border border-line px-5 py-3 font-mono text-sm text-paper/80 transition-all duration-300 hover:-translate-y-0.5 hover:border-steel/60 hover:text-paper"
+        data-magnetic
+        class="rounded-md border border-line px-5 py-3 font-mono text-sm text-paper/80 hover:border-steel/60 hover:text-paper"
       >
         <span data-lang-es>{services.sample.es} ↗</span>
         <span data-lang-en>{services.sample.en} ↗</span>
@@ -75,12 +77,14 @@ const mail = (subject: string) => `mailto:${contact.email}?subject=${encodeURICo
       <a
         data-lang-es
         href={mail(services.ctaSubject.es)}
-        class="rounded-md border border-steel/60 px-5 py-3 font-mono text-sm text-steel transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/[0.04]"
+        data-magnetic
+        class="rounded-md border border-steel/60 px-5 py-3 font-mono text-sm text-steel hover:bg-white/[0.04] hover:text-paper"
       >{services.cta.es} ↗</a>
       <a
         data-lang-en
         href={mail(services.ctaSubject.en)}
-        class="rounded-md border border-steel/60 px-5 py-3 font-mono text-sm text-steel transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/[0.04]"
+        data-magnetic
+        class="rounded-md border border-steel/60 px-5 py-3 font-mono text-sm text-steel hover:bg-white/[0.04] hover:text-paper"
       >{services.cta.en} ↗</a>
     </div>
   </div>

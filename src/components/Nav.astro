@@ -1,7 +1,7 @@
 ---
 import { contact, nav } from '../data/site';
 ---
-<header class="fixed inset-x-0 top-0 z-50">
+<header class="fixed inset-x-0 top-0 z-50" data-nav>
   <nav
     class="mx-auto flex max-w-page items-center justify-between px-5 py-4 sm:px-8 sm:py-5"
     aria-label="Principal"
@@ -29,7 +29,8 @@ import { contact, nav } from '../data/site';
     </a>
 
     <div class="flex items-center gap-4 sm:gap-7">
-      <ul class="flex items-center gap-4 font-mono text-xs text-muted sm:gap-7 sm:text-sm">
+      <ul class="relative flex items-center gap-4 font-mono text-xs text-muted sm:gap-7 sm:text-sm" data-nav-list>
+        <span class="nav-indicator" data-nav-indicator aria-hidden="true"></span>
         {
           nav.map((item) => (
             <li>
@@ -48,6 +49,7 @@ import { contact, nav } from '../data/site';
       <button
         id="lang-toggle"
         type="button"
+        data-magnetic="0.4"
         class="font-mono text-xs font-semibold tracking-wider text-muted transition-colors hover:text-steel sm:text-sm"
         aria-label="Cambiar idioma / Switch language"
       >
@@ -80,14 +82,51 @@ import { contact, nav } from '../data/site';
     .filter((t) => t.el)
     .sort((x, y) => x.el!.offsetTop - y.el!.offsetTop);
 
+  const header = document.querySelector<HTMLElement>('[data-nav]');
+  const indicator = document.querySelector<HTMLElement>('[data-nav-indicator]');
+  const list = document.querySelector<HTMLElement>('[data-nav-list]');
+  let lastY = window.scrollY;
+  let current: HTMLAnchorElement | null = null;
+
+  // Barra que se desliza bajo el enlace activo.
+  const moveIndicator = () => {
+    if (!indicator || !list) return;
+    if (!current) {
+      indicator.style.opacity = '0';
+      return;
+    }
+    const lr = list.getBoundingClientRect();
+    const r = current.getBoundingClientRect();
+    indicator.style.width = `${r.width}px`;
+    indicator.style.transform = `translateX(${r.left - lr.left}px)`;
+    indicator.style.opacity = '1';
+  };
+
   let ticking = false;
   const spy = () => {
     const y = window.scrollY + window.innerHeight * 0.35;
     let active: (typeof targets)[number] | null = null;
     for (const t of targets) if (t.el!.offsetTop <= y) active = t;
     links.forEach((a) => a.classList.toggle('nav-active', !!active && a === active.a));
+    const next = active ? active.a : null;
+    if (next !== current) {
+      current = next;
+      moveIndicator();
+    }
+
+    // Fondo al salir del borde superior; se esconde al bajar y reaparece al subir.
+    const sy = window.scrollY;
+    header?.classList.toggle('is-scrolled', sy > 24);
+    const goingDown = sy > lastY + 4;
+    const goingUp = sy < lastY - 4;
+    if (goingDown && sy > window.innerHeight * 0.9) header?.classList.add('is-hidden');
+    else if (goingUp || sy < 80) header?.classList.remove('is-hidden');
+    if (goingDown || goingUp) lastY = sy;
     ticking = false;
   };
+  window.addEventListener('resize', moveIndicator, { passive: true });
+  btn?.addEventListener('click', () => requestAnimationFrame(moveIndicator));
+  header?.addEventListener('focusin', () => header.classList.remove('is-hidden'));
   const onScroll = () => {
     if (!ticking) {
       ticking = true;

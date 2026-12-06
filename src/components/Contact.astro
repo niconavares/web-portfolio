@@ -22,7 +22,7 @@ const links = [
     </div>
 
     <div>
-      <p class="font-display text-2xl font-bold text-paper sm:text-3xl">
+      <p class="font-display text-2xl font-bold text-paper sm:text-3xl" data-scramble>
         <span data-lang-es>{contactCta.headline.es}</span>
         <span data-lang-en>{contactCta.headline.en}</span>
       </p>
@@ -40,7 +40,7 @@ const links = [
               href={l.href}
               target={l.href.startsWith('mailto') ? undefined : '_blank'}
               rel="noopener noreferrer"
-              class="flex flex-col gap-1 rounded-md border border-line p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-steel/70 hover:bg-white/[0.02]"
+              class="spot flex flex-col gap-1 rounded-md border border-line p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-steel/70 hover:bg-white/[0.02]"
             >
               <span class="font-mono text-xs uppercase tracking-wider text-steel">{l.label} ↗</span>
               <span class="break-all font-body text-sm text-paper/80">{l.value}</span>
@@ -52,9 +52,22 @@ const links = [
   </div>
 </Section>
 
-<footer class="mx-auto max-w-page border-t border-line px-5 py-8 sm:px-8">
-  <div class="flex flex-col items-start justify-between gap-2 font-mono text-xs text-muted sm:flex-row sm:items-center">
+<footer class="relative mx-auto max-w-page overflow-hidden px-5 pt-10 sm:px-8">
+  <!-- Nombre gigante en contorno, decorativo. -->
+  <p
+    class="footer-mark pointer-events-none select-none whitespace-nowrap text-center font-display font-bold uppercase leading-[0.8]"
+    data-reveal
+    aria-hidden="true"
+  >
+    Navares
+  </p>
+  <div class="flex flex-col items-start justify-between gap-3 border-t border-line py-8 font-mono text-xs text-muted sm:flex-row sm:items-center">
     <span>© 2026 {contact.name}</span>
+    <a href="#top" data-magnetic class="inline-flex items-center gap-2 text-muted hover:text-paper">
+      <span aria-hidden="true">↑</span>
+      <span data-lang-es>Volver arriba</span>
+      <span data-lang-en>Back to top</span>
+    </a>
     <span>
       <span data-lang-es>Analista SOC · Blue Team · Tenerife (remoto)</span>
       <span data-lang-en>SOC Analyst · Blue Team · Tenerife (remote)</span>

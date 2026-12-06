@@ -10,7 +10,7 @@ const p = project;
 ---
 <article
   class:list={[
-    'group relative flex flex-col rounded-lg border bg-white/[0.015] p-6 transition-all duration-300 sm:p-8',
+    'spot group relative flex flex-col rounded-lg border bg-white/[0.015] p-6 transition-all duration-300 sm:p-8',
     p.flagship
       ? 'border-line hover:border-steel/70'
       : 'border-line/70 hover:border-steel/60',
@@ -22,7 +22,7 @@ const p = project;
   {
     p.flagship && (
       <span class="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-steel/40 px-3 py-1 font-mono text-[0.7rem] uppercase tracking-wider text-steel">
-        <span class="h-1.5 w-1.5 rounded-full bg-steel" />
+        <span class="live-dot h-1.5 w-1.5 rounded-full bg-steel" />
         <span data-lang-es>Proyecto insignia</span>
         <span data-lang-en>Flagship project</span>
       </span>
@@ -46,7 +46,8 @@ const p = project;
           href={p.github}
           target="_blank"
           rel="noopener noreferrer"
-          class="shrink-0 rounded-md border border-line px-3 py-1.5 font-mono text-xs text-muted transition-colors hover:border-steel hover:text-paper"
+          data-magnetic
+          class="shrink-0 rounded-md border border-line px-3 py-1.5 font-mono text-xs text-muted hover:border-steel hover:text-paper"
           aria-label={`${ui.viewRepo.es} — ${p.name}`}
         >
           {ui.viewRepo.es} ↗

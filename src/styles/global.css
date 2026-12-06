@@ -61,10 +61,6 @@
   /* Nav: enlace de la sección activa (scrollspy). */
   .nav-active {
     color: var(--paper);
-    text-decoration: underline;
-    text-decoration-color: var(--steel);
-    text-underline-offset: 6px;
-    text-decoration-thickness: 1.5px;
   }
 
   /* Reveal fade-up controlado por IntersectionObserver (scripts/reveal.ts) */
@@ -78,6 +74,334 @@
   [data-reveal].is-visible {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* =====================================================================
+   Capa de efectos (scripts/fx.ts). Nada de librerías: CSS + rAF.
+   ===================================================================== */
+
+/* Barra de progreso de lectura */
+.fx-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 2px;
+  z-index: 70;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, transparent, var(--steel) 30%, var(--paper));
+  box-shadow: 0 0 12px rgba(147, 160, 181, 0.6);
+  pointer-events: none;
+}
+
+/* Grano de película fijo: da textura «impresa» al negro plano */
+.fx-grain {
+  position: fixed;
+  inset: -50%;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  animation: grain 1.2s steps(6) infinite;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); }
+  20% { transform: translate(-3%, 2%); }
+  40% { transform: translate(2%, -3%); }
+  60% { transform: translate(-2%, -1%); }
+  80% { transform: translate(3%, 3%); }
+  100% { transform: translate(0, 0); }
+}
+
+/* Halo que sigue al cursor, detrás del contenido */
+.fx-glow {
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 600px;
+  height: 600px;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(147, 160, 181, 0.075) 0%, rgba(147, 160, 181, 0.025) 35%, transparent 65%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  will-change: transform;
+}
+.fx-glow.is-on {
+  opacity: 1;
+}
+
+/* Tarjetas con foco de luz: brillo interior + borde iluminado bajo el cursor */
+.spot {
+  position: relative;
+  isolation: isolate;
+}
+.spot::before,
+.spot::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.spot::before {
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(480px circle at var(--mx, 50%) var(--my, 50%), rgba(147, 160, 181, 0.09), transparent 42%);
+}
+.spot::after {
+  inset: -1px;
+  padding: 1px;
+  background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 50%), rgba(237, 238, 242, 0.55), rgba(147, 160, 181, 0.25) 30%, transparent 55%);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+@media (hover: hover) and (pointer: fine) {
+  .spot:hover::before,
+  .spot:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Botones magnéticos: vuelven a su sitio con un muelle suave */
+[data-magnetic] {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.3s, border-color 0.3s, color 0.3s, opacity 0.3s;
+  will-change: transform;
+}
+
+/* Botón principal con barrido de brillo */
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  animation: shine 4.5s cubic-bezier(0.22, 1, 0.36, 1) 1.5s infinite;
+  pointer-events: none;
+}
+@keyframes shine {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  30%, 100% { transform: translateX(220%) skewX(-20deg); }
+}
+
+/* Cabecera de sección: la línea inferior se dibuja al aparecer */
+.sec-head {
+  position: relative;
+}
+.sec-head::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--steel), var(--line) 35%, var(--line));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
+}
+.sec-head.is-visible::after {
+  transform: scaleX(1);
+}
+
+/* Nav: fondo translúcido al bajar, se esconde al bajar y vuelve al subir */
+[data-nav] {
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.4s ease, backdrop-filter 0.4s ease;
+}
+[data-nav].is-scrolled {
+  background-color: rgba(10, 10, 12, 0.72);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+[data-nav].is-hidden {
+  transform: translateY(-110%);
+}
+.nav-indicator {
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  height: 1.5px;
+  width: 0;
+  background: var(--steel);
+  box-shadow: 0 0 10px rgba(147, 160, 181, 0.8);
+  border-radius: 2px;
+  opacity: 0;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), width 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+}
+
+/* Hero: rejilla técnica que se desplaza muy despacio, enmascarada en elipse */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(147, 160, 181, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(147, 160, 181, 0.07) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 35% 45%, #000 0%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 60% at 35% 45%, #000 0%, transparent 75%);
+  animation: grid-drift 40s linear infinite;
+}
+@keyframes grid-drift {
+  to { background-position: 64px 64px, 64px 64px; }
+}
+
+/* Nombre del hero: cada línea sube desde una máscara */
+.wm-line {
+  display: block;
+  overflow: hidden;
+  margin-top: -0.16em;
+}
+.wm-inner {
+  display: block;
+  /* Hueco arriba: sin él, la máscara y el recorte del degradado se comen la tilde de la «Á». */
+  padding: 0.16em 0 0.04em;
+  background: linear-gradient(180deg, #e4e6eb 0%, #c2c5cd 46%, #8c909a 100%);
+  background-size: 100% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.wm-line:nth-child(1) .wm-inner { background-position: 0 0; }
+.wm-line:nth-child(2) .wm-inner { background-position: 0 100%; }
+
+/* Retrato: barrido de «escaneo» que solo ilumina la silueta */
+.portrait-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: url('/nico_cutout.webp');
+  mask-image: url('/nico_cutout.webp');
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  overflow: hidden;
+}
+.portrait-scan::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 22%;
+  top: -25%;
+  background: linear-gradient(180deg, transparent, rgba(190, 205, 230, 0.16) 70%, rgba(220, 230, 245, 0.55) 98%, transparent);
+  animation: scan 7s cubic-bezier(0.45, 0, 0.25, 1) 0.9s infinite;
+}
+@keyframes scan {
+  0% { top: -25%; opacity: 1; }
+  38% { top: 105%; opacity: 1; }
+  39%, 100% { top: 105%; opacity: 0; }
+}
+
+/* Cursor de terminal */
+.caret {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  margin-left: 0.2em;
+  vertical-align: -0.15em;
+  background: var(--steel);
+  animation: blink 1.05s steps(1) infinite;
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Indicador de scroll del hero */
+.scroll-cue {
+  position: relative;
+  width: 1px;
+  height: 44px;
+  overflow: hidden;
+  background: rgba(147, 160, 181, 0.2);
+}
+.scroll-cue::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -40%;
+  width: 1px;
+  height: 40%;
+  background: var(--paper);
+  animation: cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes cue {
+  to { top: 100%; }
+}
+
+/* Cinta de tecnologías */
+.marquee {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee var(--marquee-dur, 60s) linear infinite;
+}
+.marquee-track.reverse {
+  animation-direction: reverse;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* Trayectoria: línea de progreso y puntos que se encienden */
+.tl-line {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: linear-gradient(180deg, var(--paper), var(--steel));
+  box-shadow: 0 0 10px rgba(147, 160, 181, 0.7);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+}
+.tl-dot {
+  transition: background-color 0.4s ease, box-shadow 0.4s ease, transform 0.4s ease;
+}
+.is-lit > .tl-dot {
+  background-color: var(--paper);
+  box-shadow: 0 0 0 4px rgba(147, 160, 181, 0.18), 0 0 14px rgba(147, 160, 181, 0.9);
+  transform: scale(1.15);
+}
+
+/* Punto «en vivo» */
+.live-dot {
+  animation: live 2.4s ease-in-out infinite;
+}
+@keyframes live {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(147, 160, 181, 0.6); }
+  50% { box-shadow: 0 0 0 5px rgba(147, 160, 181, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-grain,
+  .hero-grid,
+  .portrait-scan::before,
+  .marquee-track,
+  .btn-shine::after,
+  .scroll-cue::after,
+  .caret,
+  .live-dot {
+    animation: none !important;
+  }
+  .portrait-scan {
+    display: none;
+  }
+  .sec-head::after {
+    transform: scaleX(1);
+    transition: none;
   }
 }
 
@@ -96,4 +420,16 @@
     animation-duration: 0.001ms !important;
     transition-duration: 0.001ms !important;
   }
+}
+
+/* Pie: nombre gigante en contorno (decorativo) */
+.footer-mark {
+  font-size: clamp(4rem, 19vw, 13.5rem);
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(147, 160, 181, 0.28);
+  background: linear-gradient(180deg, rgba(237, 238, 242, 0.07), transparent 85%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  margin-bottom: -0.12em;
 }

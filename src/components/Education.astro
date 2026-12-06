@@ -37,7 +37,7 @@ import { education, contact, ui } from '../data/site';
         <ul class="flex flex-col gap-4">
           {
             education.certs.map((c) => (
-              <li class="rounded-md border border-line/70 p-4">
+              <li class="spot rounded-md border border-line/70 p-4 transition-colors duration-300 hover:border-steel/50">
                 <div class="flex items-center justify-between gap-3">
                   <span class="font-body text-sm font-medium text-paper">{c.name}</span>
                   <span
@@ -97,7 +97,7 @@ import { education, contact, ui } from '../data/site';
 
   <!-- Formación insignia: el bootcamp destacado a lo ancho -->
   <div
-    class="mt-12 rounded-lg border border-steel/40 bg-steel/[0.04] p-6 sm:p-8"
+    class="spot mt-12 rounded-lg border border-steel/40 bg-steel/[0.04] p-6 sm:p-8"
     data-reveal
     style="--reveal-delay: 80ms;"
   >
