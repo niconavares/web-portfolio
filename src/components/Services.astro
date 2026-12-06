@@ -1,0 +1,51 @@
+---
+import Section from './Section.astro';
+import { contact, services, ui } from '../data/site';
+
+const mail = (subject: string) => `mailto:${contact.email}?subject=${encodeURIComponent(subject)}`;
+---
+<Section id="services" es={ui.sections.services.es} en={ui.sections.services.en} index="03">
+  <p class="max-w-3xl font-body text-lg leading-relaxed text-paper/90" data-reveal>
+    <span data-lang-es>{services.intro.es}</span>
+    <span data-lang-en>{services.intro.en}</span>
+  </p>
+
+  <ul class="mt-10 grid gap-4 sm:grid-cols-2">
+    {
+      services.items.map((it, i) => (
+        <li
+          class="flex flex-col gap-3 rounded-md border border-line p-5 transition-colors duration-300 hover:border-steel/60 hover:bg-white/[0.02]"
+          data-reveal
+          style={`--reveal-delay: ${i * 70}ms;`}
+        >
+          <span class="font-mono text-xs text-steel">{String(i + 1).padStart(2, '0')}</span>
+          <h3 class="font-display text-xl font-bold text-paper">
+            <span data-lang-es>{it.title.es}</span>
+            <span data-lang-en>{it.title.en}</span>
+          </h3>
+          <p class="font-body text-sm leading-relaxed text-paper/70">
+            <span data-lang-es>{it.desc.es}</span>
+            <span data-lang-en>{it.desc.en}</span>
+          </p>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div class="mt-10 flex flex-col items-start gap-5 border-t border-line pt-8 sm:flex-row sm:items-center sm:justify-between" data-reveal>
+    <p class="max-w-2xl font-body text-sm leading-relaxed text-muted">
+      <span data-lang-es>{services.how.es}</span>
+      <span data-lang-en>{services.how.en}</span>
+    </p>
+    <a
+      data-lang-es
+      href={mail(services.ctaSubject.es)}
+      class="shrink-0 rounded-md border border-steel/60 px-5 py-3 font-mono text-sm text-steel transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/[0.04]"
+    >{services.cta.es} ↗</a>
+    <a
+      data-lang-en
+      href={mail(services.ctaSubject.en)}
+      class="shrink-0 rounded-md border border-steel/60 px-5 py-3 font-mono text-sm text-steel transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/[0.04]"
+    >{services.cta.en} ↗</a>
+  </div>
+</Section>

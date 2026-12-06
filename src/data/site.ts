@@ -15,6 +15,7 @@ export const contact = {
 
 export const nav: { href: string; label: L10n }[] = [
   { href: '#work', label: { es: 'proyectos', en: 'work' } },
+  { href: '#services', label: { es: 'servicios', en: 'services' } },
   { href: '#about', label: { es: 'sobre mí', en: 'about' } },
   { href: '#contact', label: { es: 'contacto', en: 'contact' } },
 ];
@@ -205,8 +206,8 @@ export const education = {
 
 export const contactCta = {
   headline: {
-    es: 'Disponible para SOC L1 / Blue Team.',
-    en: 'Available for SOC L1 / Blue Team.',
+    es: 'Disponible para SOC L1 / Blue Team y auditorías a pymes.',
+    en: 'Available for SOC L1 / Blue Team and SME security audits.',
   } as L10n,
   sub: {
     es: 'Remoto desde Tenerife · turnos 24/7 · incorporación inmediata.',
@@ -218,10 +219,57 @@ export const contactCta = {
   } as L10n,
 };
 
+export const services = {
+  intro: {
+    es: 'Auditorías de ciberseguridad pensadas para pequeñas empresas: sin jerga, con prioridades claras y con la tranquilidad de que todo se hace con tu autorización por escrito.',
+    en: 'Cybersecurity audits built for small businesses: no jargon, clear priorities, and everything done with your written authorization.',
+  } as L10n,
+  items: [
+    {
+      title: { es: 'Diagnóstico de seguridad', en: 'Security assessment' } as L10n,
+      desc: {
+        es: 'Revisión de la red, la web y el correo de tu empresa (SPF, DMARC y DKIM), más una entrevista sobre copias de seguridad, cuentas y equipos. Entrego un informe en PDF con los riesgos ordenados por prioridad.',
+        en: 'A review of your company\'s network, website and email (SPF, DMARC and DKIM), plus an interview on backups, accounts and devices. You get a PDF report with the risks ranked by priority.',
+      } as L10n,
+    },
+    {
+      title: { es: 'Plan de corrección', en: 'Remediation plan' } as L10n,
+      desc: {
+        es: 'Una lista de arreglos explicada sin tecnicismos, con el orden recomendado y los pasos para aplicar cada uno.',
+        en: 'A list of fixes explained in plain language, with the recommended order and the steps to apply each one.',
+      } as L10n,
+    },
+    {
+      title: { es: 'Formación antiphishing', en: 'Phishing awareness training' } as L10n,
+      desc: {
+        es: 'Sesión práctica para el equipo con ejemplos de correos fraudulentos y qué hacer cuando llega uno.',
+        en: 'A hands-on session for your team with examples of fraudulent emails and what to do when one arrives.',
+      } as L10n,
+    },
+    {
+      title: { es: 'Seguimiento', en: 'Follow-up' } as L10n,
+      desc: {
+        es: 'Repetición periódica del análisis para comprobar que lo corregido se mantiene y detectar lo nuevo.',
+        en: 'Periodic re-testing to confirm that fixes hold and to catch anything new.',
+      } as L10n,
+    },
+  ],
+  how: {
+    es: 'Siempre con contrato y autorización firmada, alcance acordado por escrito y tratamiento confidencial de los datos. Trabajo con herramientas propias (VANTAGE, AuditPro) y estándares como CIS Controls e INCIBE.',
+    en: 'Always under contract with signed authorization, a scope agreed in writing and confidential handling of data. I work with my own tooling (VANTAGE, AuditPro) and standards such as CIS Controls and INCIBE.',
+  } as L10n,
+  cta: { es: 'Pide tu diagnóstico', en: 'Request an assessment' } as L10n,
+  ctaSubject: {
+    es: 'Diagnóstico de seguridad para mi empresa',
+    en: 'Security assessment for my business',
+  } as L10n,
+};
+
 export const ui = {
   sections: {
     about: { es: 'Sobre mí', en: 'About' } as L10n,
     work: { es: 'Proyectos destacados', en: 'Selected work' } as L10n,
+    services: { es: 'Servicios para pymes', en: 'Services for small businesses' } as L10n,
     skills: { es: 'Skills', en: 'Skills' } as L10n,
     experience: { es: 'Experiencia', en: 'Experience' } as L10n,
     education: { es: 'Formación y certificaciones', en: 'Education & certifications' } as L10n,
