@@ -1,0 +1,110 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact } from '../data/site';
+import { faq, freeCheckUrl, mailLink, plans, steps, whatsappLink } from '../data/pymes';
+
+const primary = 'btn-shine rounded-md bg-steel px-5 py-3 text-center font-mono text-sm font-bold text-ink hover:bg-paper';
+const secondary = 'rounded-md border border-steel/60 px-5 py-3 text-center font-mono text-sm text-steel hover:bg-white/[0.04] hover:text-paper';
+const h2 = 'font-display text-2xl font-bold tracking-tight text-paper sm:text-4xl';
+const wrap = 'mx-auto max-w-page px-5 sm:px-8';
+---
+<Base
+  title="Seguridad web y correo para pymes en Tenerife · Nicolás Navares"
+  description="Diagnóstico de seguridad por 290 € y cuotas desde 39 €/mes para vigilar la web y el correo de tu empresa. En Tenerife y en remoto, sin permanencia."
+>
+  <div lang="es">
+    <header class="border-b border-line">
+      <div class={`${wrap} flex items-center justify-between gap-4 py-4`}>
+        <a href="/" class="font-display font-bold text-paper hover:text-steel">{contact.name}</a>
+        <a href="#precios" class="font-mono text-sm text-steel hover:text-paper">Precios</a>
+      </div>
+    </header>
+
+    <main>
+      <section class={`${wrap} py-16 sm:py-24`}>
+        <h1 class="max-w-3xl font-display text-4xl font-bold leading-tight tracking-tight text-paper sm:text-6xl">
+          La web y el correo de tu empresa, vigilados todo el año
+        </h1>
+        <p class="mt-6 max-w-2xl font-body text-lg leading-relaxed text-paper/80">
+          Encuentro los fallos, te los explico sin jerga y te aviso si aparecen nuevos. Trato directo conmigo, en Tenerife o en remoto.
+        </p>
+        <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+          <a href={freeCheckUrl} target="_blank" rel="noopener noreferrer" class={primary}>Comprobar mi web gratis</a>
+          {whatsappLink && <a href={whatsappLink} target="_blank" rel="noopener noreferrer" class={secondary}>Escribir por WhatsApp</a>}
+          <a href={mailLink('Seguridad para mi empresa')} class={secondary}>Escribir un correo</a>
+        </div>
+      </section>
+
+      <section class="border-y border-line bg-white/[0.02]">
+        <div class={`${wrap} py-16`}>
+          <h2 class={h2}>Cómo funciona</h2>
+          <ol class="mt-10 grid gap-8 sm:grid-cols-3">
+            {steps.map((s, i) => (
+              <li>
+                <span class="font-mono text-sm text-steel">{i + 1}</span>
+                <h3 class="mt-2 font-display text-xl font-bold text-paper">{s.title}</h3>
+                <p class="mt-2 font-body leading-relaxed text-paper/70">{s.desc}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section id="precios" class={`${wrap} py-16 sm:py-24`}>
+        <h2 class={h2}>Precios</h2>
+        <p class="mt-4 max-w-2xl font-body leading-relaxed text-paper/70">
+          Para empresas con una web y un dominio de correo. Impuestos no incluidos. Si tienes más, te paso un presupuesto cerrado.
+        </p>
+        <ul class="mt-10 grid gap-4 lg:grid-cols-3">
+          {plans.map((p) => (
+            <li class:list={['flex flex-col rounded-md border p-6', p.featured ? 'border-steel bg-white/[0.04]' : 'border-line']}>
+              <h3 class="font-display text-xl font-bold text-paper">{p.name}</h3>
+              <p class="mt-3 flex items-baseline gap-2">
+                <span class="font-display text-4xl font-bold text-paper">{p.price}</span>
+                <span class="font-body text-sm text-paper/70">{p.unit}</span>
+              </p>
+              <p class="mt-3 font-body leading-relaxed text-paper/80">{p.summary}</p>
+              <ul class="mb-8 mt-5 space-y-2 border-t border-line pt-5 font-body text-sm leading-relaxed text-paper/70">
+                {p.features.map((f) => (
+                  <li class="flex gap-2"><span class="text-steel" aria-hidden="true">✓</span><span>{f}</span></li>
+                ))}
+              </ul>
+              <a href={mailLink(`${p.cta}: mi empresa`)} class:list={['mt-auto', p.featured ? primary : secondary]}>{p.cta}</a>
+            </li>
+          ))}
+        </ul>
+        <a href="/informe-ejemplo-pyme.pdf" target="_blank" rel="noopener noreferrer" class="mt-8 inline-block font-body text-steel underline underline-offset-4 hover:text-paper">
+          Ver un informe de diagnóstico de ejemplo (PDF, datos ficticios)
+        </a>
+      </section>
+
+      <section class="border-y border-line bg-white/[0.02]">
+        <div class={`${wrap} grid gap-6 py-16 sm:grid-cols-[1fr_2fr]`}>
+          <h2 class={h2}>Quién hay detrás</h2>
+          <p class="font-body text-lg leading-relaxed text-paper/80">
+            Soy Nicolás Navares. Tuve mi propia tienda de informática, donde atendía a particulares y pymes, y llevo años dando soporte técnico cara al cliente. Hoy me dedico a la ciberseguridad y uso esa experiencia para explicarte las cosas de forma que puedas decidir.
+          </p>
+        </div>
+      </section>
+
+      <section class={`${wrap} py-16 sm:py-24`}>
+        <h2 class={h2}>Preguntas frecuentes</h2>
+        <dl class="mt-10 grid gap-8 sm:grid-cols-2">
+          {faq.map((f) => (
+            <div>
+              <dt class="font-display text-lg font-bold text-paper">{f.q}</dt>
+              <dd class="mt-2 font-body leading-relaxed text-paper/70">{f.a}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    </main>
+
+    <footer class="border-t border-line">
+      <div class={`${wrap} flex flex-col justify-between gap-3 py-8 font-body text-sm text-paper/70 sm:flex-row`}>
+        <a href={`mailto:${contact.email}`} class="hover:text-paper">{contact.email}</a>
+        <a href="/legal" class="hover:text-paper">Aviso legal y privacidad</a>
+      </div>
+    </footer>
+  </div>
+</Base>

@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact } from '../data/site';
+import { business, legalReady } from '../data/pymes';
+
+const h2 = 'mt-10 font-display text-2xl font-bold text-paper';
+---
+<Base title="Aviso legal y privacidad · Nicolás Navares" description="Aviso legal y política de privacidad de los servicios para pymes de Nicolás Navares.">
+  <main lang="es" class="mx-auto max-w-3xl px-5 py-16 font-body leading-relaxed text-paper/80 sm:px-8 [&_a]:text-steel [&_a]:underline [&_p]:mt-4">
+    <a href="/pymes">Volver a servicios para pymes</a>
+    <h1 class="mt-6 font-display text-4xl font-bold text-paper">Aviso legal y privacidad</h1>
+    {!legalReady && (
+      <p class="rounded-md border border-red-400 p-4 text-red-300">
+        Borrador: faltan datos del titular. No publicar hasta completarlos en src/data/pymes.ts y revisar el texto.
+      </p>
+    )}
+
+    <h2 class={h2}>Titular</h2>
+    <ul class="mt-4 space-y-1">
+      <li>Nombre: {contact.name}</li>
+      <li>NIF: {business.nif || '[PENDIENTE]'}</li>
+      <li>Domicilio: {business.address || '[PENDIENTE]'}</li>
+      <li>Correo: <a href={`mailto:${contact.email}`}>{contact.email}</a></li>
+    </ul>
+
+    <h2 class={h2}>Contratación</h2>
+    <p>Esta web es informativa. Los servicios se contratan por escrito, con su alcance, precio e impuestos detallados. Ningún análisis que vaya más allá de la información pública se hace sin autorización firmada.</p>
+
+    <h2 class={h2}>Privacidad</h2>
+    <p>Si me escribes, uso tus datos de contacto para responderte y, si contratas, para prestar y facturar el servicio. La base legal es tu solicitud, el contrato y las obligaciones fiscales.</p>
+    <p>Conservo los mensajes el tiempo necesario para atenderte y los datos de facturación durante los plazos que marca la ley. No vendo tus datos. Solo acceden a ellos los proveedores necesarios para el servicio, como el correo y el alojamiento, o la Administración cuando la ley lo exige.</p>
+    <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación o portabilidad escribiendo al correo indicado. Si crees que no los he tratado bien, puedes reclamar ante la <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a>.</p>
+
+    <h2 class={h2}>Almacenamiento en tu navegador</h2>
+    <p>Esta web guarda en tu navegador únicamente el idioma que eliges. No utiliza cookies de publicidad ni de analítica.</p>
+  </main>
+</Base>
