@@ -1,15 +1,8 @@
 ---
-// Render bilingüe: pinta ambos idiomas; CSS muestra el activo según html[data-lang].
-// Sin flash: el idioma inicial se fija en un script inline del <head> (Base.astro).
-interface Props {
-  es: string;
-  en: string;
-  as?: keyof HTMLElementTagNameMap;
-  class?: string;
-}
-const { es, en, as: Tag = 'span', class: className } = Astro.props;
+// Texto en dos idiomas. Se pintan los dos y el CSS enseña el de html[data-lang];
+// así no hay parpadeo al cargar (el idioma lo fija /idioma.js antes de pintar).
+import type { L10n } from '../data/site';
+interface Props { t: L10n }
+const { t } = Astro.props;
 ---
-<Tag class={className}>
-  <span data-lang-es set:html={es} />
-  <span data-lang-en set:html={en} />
-</Tag>
+<span data-lang-es>{t.es}</span><span data-lang-en lang="en">{t.en}</span>

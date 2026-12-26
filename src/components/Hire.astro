@@ -1,0 +1,122 @@
+---
+// La otra puerta: la de quien busca un analista. Se abre al llegar.
+import { hire } from '../data/home';
+import Icon from './Icon.astro';
+import T from './T.astro';
+---
+
+<section class="hire" id="contratar">
+  <div class="wrap grid">
+    <div class="text">
+      <h2 class="h1" data-split><T t={hire.title} /></h2>
+      <p class="lead" data-in><T t={hire.text} /></p>
+      <p class="go" data-in><a class="btn btn-ink" href="/perfil/"><T t={hire.cta} /><Icon name="arrow" /></a></p>
+    </div>
+    <a class="door" href="/perfil/" data-watch tabindex="-1" aria-hidden="true">
+      <span class="hole"><img src="/nico_cutout.webp" alt="" width="997" height="874" loading="lazy" decoding="async" /></span>
+      <span class="leaf"><i></i><b></b></span>
+    </a>
+  </div>
+</section>
+
+<style>
+  .hire {
+    position: relative;
+    background: var(--ivory);
+    color: var(--ink);
+    overflow: clip;
+  }
+  .hire .lead {
+    margin-top: 1.5rem;
+    color: var(--muted-ink);
+  }
+  .go {
+    margin-top: 2.25rem;
+  }
+  .hire :focus-visible {
+    outline-color: var(--ink);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+    gap: clamp(2rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .text {
+    padding-block: clamp(4rem, 9vw, 8rem);
+  }
+  .door {
+    position: relative;
+    align-self: end;
+    justify-self: center;
+    width: min(100%, 21rem);
+    aspect-ratio: 0.64;
+    margin-top: clamp(3rem, 6vw, 5rem);
+    perspective: 1100px;
+    border: 9px solid #1b1f26;
+    border-bottom: 0;
+  }
+  .hole {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: linear-gradient(#ff8a5f, var(--coral) 65%);
+  }
+  .hole img {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 158%;
+    max-width: none;
+    transform: translateX(-46%) translateY(6%);
+    filter: grayscale(1) contrast(1.12);
+    transition: transform 1.4s var(--ease) 0.35s;
+  }
+  .leaf {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, #2a3039, #343b46);
+    transform-origin: 0 50%;
+    transform: rotateY(-74deg);
+    transition: transform 1.7s cubic-bezier(0.6, 0, 0.15, 1) 0.2s;
+    box-shadow: inset 0 0 0 2px rgb(255 255 255 / 0.04);
+  }
+  .leaf i {
+    position: absolute;
+    inset: 8% 14% auto;
+    height: 36%;
+    border: 3px solid rgb(236 230 217 / 0.1);
+  }
+  .leaf b {
+    position: absolute;
+    right: 8%;
+    top: 53%;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #a9b1bd;
+  }
+  :global(.js) .door:not(.is-in) .leaf {
+    transform: rotateY(-4deg);
+  }
+  :global(.js) .door:not(.is-in) img {
+    transform: translateX(-46%) translateY(34%);
+  }
+  .door:hover .leaf {
+    transform: rotateY(-86deg);
+    transition-duration: 0.7s;
+    transition-delay: 0s;
+  }
+  @media (max-width: 760px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .text {
+      padding-bottom: 0;
+    }
+    .door {
+      width: min(74%, 18rem);
+    }
+  }
+</style>

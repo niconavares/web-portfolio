@@ -1,138 +1,230 @@
 ---
-import { contact, nav } from '../data/site';
+import type { L10n } from '../data/site';
+import Icon from './Icon.astro';
+import Mark from './Mark.astro';
+import T from './T.astro';
+
+const links: { href: string; label: L10n }[] = [
+  { href: '/#servicios', label: { es: 'Servicios', en: 'Services' } },
+  { href: '/#como-trabajo', label: { es: 'Cómo trabajo', en: 'How I work' } },
+  { href: '/proyectos/', label: { es: 'Proyectos', en: 'Projects' } },
+  { href: '/perfil/', label: { es: 'Perfil', en: 'Profile' } },
+];
+const here = (href: string) => (!href.includes('#') && Astro.url.pathname.startsWith(href) ? 'page' : undefined);
 ---
-<header class="fixed inset-x-0 top-0 z-50" data-nav>
-  <nav
-    class="mx-auto flex max-w-page items-center justify-between px-5 py-4 sm:px-8 sm:py-5"
-    aria-label="Principal"
-  >
-    <a
-      href="#top"
-      class="group text-paper transition-colors hover:text-steel"
-      aria-label={`${contact.name} — inicio`}
-    >
-      <!-- Icono ciberseguridad: escudo Blue Team con check de defensa. -->
-      <svg
-        width="26"
-        height="26"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        stroke-width="1.8"
-        stroke-linecap="round"
-        stroke-linejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M12 2.5 L19.5 5.5 V11 C19.5 15.6 16.3 19.6 12 21.5 C7.7 19.6 4.5 15.6 4.5 11 V5.5 Z" />
-        <path d="M8.75 11.75 L11 14 L15.25 9.5" />
-      </svg>
-    </a>
 
-    <div class="flex items-center gap-4 sm:gap-7">
-      <ul class="relative flex items-center gap-4 font-mono text-xs text-muted sm:gap-7 sm:text-sm" data-nav-list>
-        <span class="nav-indicator" data-nav-indicator aria-hidden="true"></span>
-        {
-          nav.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                class="transition-colors hover:text-paper focus-visible:text-paper"
-              >
-                <span data-lang-es>{item.label.es}</span>
-                <span data-lang-en>{item.label.en}</span>
-              </a>
-            </li>
-          ))
-        }
+<header class="nav" data-nav>
+  <div class="bar">
+    <a class="brand" href="/"><Mark /><span>Nicolás Navares</span></a>
+    <nav class="links">
+      <span class="sr"><T t={{ es: 'Menú principal', en: 'Main menu' }} /></span>
+      <ul>
+        {links.map((l) => <li><a href={l.href} aria-current={here(l.href)}><T t={l.label} /></a></li>)}
       </ul>
-
-      <button
-        id="lang-toggle"
-        type="button"
-        data-magnetic="0.4"
-        class="font-mono text-xs font-semibold tracking-wider text-muted transition-colors hover:text-steel sm:text-sm"
-        aria-label="Cambiar idioma / Switch language"
-      >
-        <span data-lang-es>EN</span>
-        <span data-lang-en>ES</span>
-      </button>
-    </div>
-  </nav>
-  <div class="mx-auto h-px max-w-page bg-line/70"></div>
+    </nav>
+    <button class="lang" type="button" data-lang-toggle>
+      <span data-lang-es lang="en"><span class="sr">Switch to </span>English</span>
+      <span data-lang-en lang="es"><span class="sr">Cambiar a </span>Español</span>
+    </button>
+    <a class="btn go" href="/#comprobar"><T t={{ es: 'Comprobar mi web', en: 'Check my website' }} /></a>
+    <button class="burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="menu">
+      <span class="sr"><T t={{ es: 'Menú', en: 'Menu' }} /></span><i></i><i></i>
+    </button>
+  </div>
 </header>
 
-<script>
-  const btn = document.getElementById('lang-toggle');
-  btn?.addEventListener('click', () => {
-    const root = document.documentElement;
-    const next = root.getAttribute('data-lang') === 'en' ? 'es' : 'en';
-    root.setAttribute('data-lang', next);
-    root.setAttribute('lang', next);
-    try {
-      localStorage.setItem('lang', next);
-    } catch (e) {}
-  });
+<div class="menu" id="menu" data-menu inert>
+  <ul>
+    {links.map((l, i) => <li style={`--i:${i}`}><a href={l.href} aria-current={here(l.href)}><T t={l.label} /></a></li>)}
+    <li style={`--i:${links.length}`}><a href="/#contacto"><T t={{ es: 'Contacto', en: 'Contact' }} /></a></li>
+  </ul>
+  <a class="btn" href="/#comprobar" style="--i:5"><T t={{ es: 'Comprobar mi web gratis', en: 'Check my website for free' }} /><Icon name="arrow" /></a>
+</div>
 
-  // Scrollspy: resalta el enlace de la sección activa.
-  const links = Array.from(
-    document.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]')
-  ).filter((a) => a.getAttribute('href') !== '#top');
-  const targets = links
-    .map((a) => ({ a, el: document.querySelector<HTMLElement>(a.getAttribute('href') || '') }))
-    .filter((t) => t.el)
-    .sort((x, y) => x.el!.offsetTop - y.el!.offsetTop);
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 100;
+    view-transition-name: nav;
+    transition: transform 0.6s var(--ease), background-color 0.35s, border-color 0.35s;
+    border-bottom: 1px solid transparent;
+  }
+  .nav.is-solid {
+    background: rgb(11 13 16 / 0.74);
+    -webkit-backdrop-filter: blur(16px) saturate(1.3);
+    backdrop-filter: blur(16px) saturate(1.3);
+    border-color: var(--line);
+  }
+  .nav.is-away {
+    transform: translateY(-102%);
+  }
+  .bar {
+    display: flex;
+    align-items: center;
+    gap: clamp(1rem, 2.4vw, 2.1rem);
+    height: var(--nav-h);
+    max-width: calc(var(--wrap) + var(--gut) * 2);
+    margin-inline: auto;
+    padding-inline: var(--gut);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-right: auto;
+    font-weight: 700;
+    font-size: 1.08rem;
+    letter-spacing: -0.025em;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .brand :global(.mark) {
+    width: 1.45rem;
+    height: 1.45rem;
+  }
+  .brand :global(circle) {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.5s var(--ease);
+  }
+  .brand:hover :global(circle:nth-child(odd)) {
+    transform: scale(0.55);
+  }
+  .links ul {
+    display: flex;
+    gap: clamp(1rem, 2.2vw, 2rem);
+  }
+  .links a,
+  .lang {
+    position: relative;
+    display: inline-block;
+    padding: 0.6rem 0;
+    font-size: 0.97rem;
+    color: var(--ivory);
+    opacity: 0.78;
+    text-decoration: none;
+    transition: opacity 0.25s;
+  }
+  .links a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0.35rem;
+    height: 2px;
+    background: var(--coral);
+    transform: scaleX(0);
+    transform-origin: 100% 0;
+    transition: transform 0.5s var(--ease);
+  }
+  .links a:hover,
+  .links a[aria-current],
+  .lang:hover {
+    opacity: 1;
+  }
+  .links a:hover::after,
+  .links a[aria-current]::after {
+    transform: none;
+    transform-origin: 0 0;
+  }
+  .lang {
+    color: var(--muted);
+    opacity: 1;
+  }
+  .lang:hover {
+    color: var(--ivory);
+  }
+  .go {
+    min-height: 2.6rem;
+    padding: 0.5rem 1.05rem;
+    font-size: 0.95rem;
+  }
+  .burger {
+    display: none;
+    position: relative;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.6rem;
+  }
+  .burger i {
+    position: absolute;
+    left: 0.6rem;
+    right: 0.6rem;
+    top: 50%;
+    height: 2px;
+    background: var(--ivory);
+    transition: transform 0.45s var(--ease);
+  }
+  .burger i:nth-of-type(1) {
+    transform: translateY(-4px);
+  }
+  .burger i:nth-of-type(2) {
+    transform: translateY(4px);
+  }
+  :global(.menu-open) .burger i:nth-of-type(1) {
+    transform: rotate(45deg);
+  }
+  :global(.menu-open) .burger i:nth-of-type(2) {
+    transform: rotate(-45deg);
+  }
 
-  const header = document.querySelector<HTMLElement>('[data-nav]');
-  const indicator = document.querySelector<HTMLElement>('[data-nav-indicator]');
-  const list = document.querySelector<HTMLElement>('[data-nav-list]');
-  let lastY = window.scrollY;
-  let current: HTMLAnchorElement | null = null;
-
-  // Barra que se desliza bajo el enlace activo.
-  const moveIndicator = () => {
-    if (!indicator || !list) return;
-    if (!current) {
-      indicator.style.opacity = '0';
-      return;
+  .menu {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 2rem;
+    padding: calc(var(--nav-h) + 1.5rem) var(--gut) max(1.75rem, env(safe-area-inset-bottom));
+    background: var(--ink) url('/textura.svg');
+    overflow-y: auto;
+    visibility: hidden;
+    clip-path: inset(0 0 100% 0);
+    transition: clip-path 0.6s var(--ease-io), visibility 0s 0.6s;
+  }
+  :global(.menu-open) .menu {
+    visibility: visible;
+    clip-path: inset(0);
+    transition-delay: 0s;
+  }
+  .menu li a {
+    display: block;
+    padding: 0.35rem 0;
+    font-size: clamp(2.3rem, 11vw, 3.6rem);
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+    text-decoration: none;
+  }
+  .menu li a[aria-current] {
+    color: var(--coral);
+  }
+  .menu :is(li, .btn) {
+    opacity: 0;
+    transform: translateY(36px);
+    transition: opacity 0.3s, transform 0.5s var(--ease), background-color 0.25s;
+  }
+  :global(.menu-open) .menu :is(li, .btn) {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.6s, transform 0.9s var(--ease), background-color 0.25s;
+    transition-delay: calc(0.16s + var(--i) * 0.055s), calc(0.16s + var(--i) * 0.055s), 0s;
+  }
+  .menu .btn {
+    justify-content: space-between;
+  }
+  :global(html.menu-open) {
+    overflow: hidden;
+  }
+  @media (max-width: 900px) {
+    .links,
+    .go {
+      display: none;
     }
-    const lr = list.getBoundingClientRect();
-    const r = current.getBoundingClientRect();
-    indicator.style.width = `${r.width}px`;
-    indicator.style.transform = `translateX(${r.left - lr.left}px)`;
-    indicator.style.opacity = '1';
-  };
-
-  let ticking = false;
-  const spy = () => {
-    const y = window.scrollY + window.innerHeight * 0.35;
-    let active: (typeof targets)[number] | null = null;
-    for (const t of targets) if (t.el!.offsetTop <= y) active = t;
-    links.forEach((a) => a.classList.toggle('nav-active', !!active && a === active.a));
-    const next = active ? active.a : null;
-    if (next !== current) {
-      current = next;
-      moveIndicator();
+    .burger {
+      display: block;
     }
-
-    // Fondo al salir del borde superior; se esconde al bajar y reaparece al subir.
-    const sy = window.scrollY;
-    header?.classList.toggle('is-scrolled', sy > 24);
-    const goingDown = sy > lastY + 4;
-    const goingUp = sy < lastY - 4;
-    if (goingDown && sy > window.innerHeight * 0.9) header?.classList.add('is-hidden');
-    else if (goingUp || sy < 80) header?.classList.remove('is-hidden');
-    if (goingDown || goingUp) lastY = sy;
-    ticking = false;
-  };
-  window.addEventListener('resize', moveIndicator, { passive: true });
-  btn?.addEventListener('click', () => requestAnimationFrame(moveIndicator));
-  header?.addEventListener('focusin', () => header.classList.remove('is-hidden'));
-  const onScroll = () => {
-    if (!ticking) {
-      ticking = true;
-      requestAnimationFrame(spy);
-    }
-  };
-  window.addEventListener('scroll', onScroll, { passive: true });
-  spy();
-</script>
+  }
+</style>

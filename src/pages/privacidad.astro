@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import Prose from '../components/Prose.astro';
+import { contact } from '../data/site';
+const mail = `<a href="mailto:${contact.email}">${contact.email}</a>`;
+const out = (href: string, text: string) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
+---
+
+<Base
+  title="Privacidad · Nicolás Navares"
+  titleEn="Privacy · Nicolás Navares"
+  description="Esta web no usa cookies, no lleva analítica y no carga nada de terceros. Aquí está explicado qué pasa con tus datos cuando la visitas o me escribes."
+>
+  <Prose
+    title={{ es: 'Privacidad', en: 'Privacy' }}
+    updated={{ es: 'Última revisión: diciembre de 2026', en: 'Last reviewed: December 2026' }}
+    blocks={[
+      {
+        h: { es: 'En corto', en: 'In short' },
+        p: [{
+          es: 'Esta web no usa cookies, no lleva analítica, no carga nada de otras empresas y no guarda lo que escribes. Puedes comprobarlo con las herramientas de tu navegador.',
+          en: 'This website uses no cookies, has no analytics, loads nothing from other companies and stores nothing you type. You can check that with your browser’s developer tools.',
+        }],
+      },
+      {
+        h: { es: 'Quién responde de tus datos', en: 'Who is responsible for your data' },
+        p: [{
+          es: `${contact.name}, en Santa Cruz de Tenerife. Para cualquier cosa sobre tus datos: ${mail}.`,
+          en: `${contact.name}, in Santa Cruz de Tenerife, Spain. For anything about your data: ${mail}.`,
+        }],
+      },
+      {
+        h: { es: 'Cuando visitas la web', en: 'When you visit the website' },
+        p: [
+          {
+            es: `La web está alojada en Vercel Inc., de Estados Unidos. Para enviarte la página, sus servidores reciben tu dirección IP y datos técnicos de tu navegador, como hace cualquier servidor. Se tratan porque hacen falta para que la web funcione y sea segura (interés legítimo). Vercel está adherida al Marco de Privacidad de Datos entre la Unión Europea y Estados Unidos; ${out('https://vercel.com/legal/privacy-policy', 'su política está aquí')}.`,
+            en: `The website is hosted by Vercel Inc., in the United States. To send you the page, its servers receive your IP address and technical data about your browser, as any server does. This is needed for the website to work and stay secure (legitimate interest). Vercel is certified under the EU–U.S. Data Privacy Framework; ${out('https://vercel.com/legal/privacy-policy', 'here is its policy')}.`,
+          },
+          {
+            es: 'Yo no uso esos datos para saber quién eres ni para seguirte.',
+            en: 'I don’t use that data to find out who you are or to track you.',
+          },
+        ],
+      },
+      {
+        h: { es: 'Si cambias de idioma', en: 'If you switch language' },
+        p: [{
+          es: 'Tu elección se guarda en tu propio navegador (localStorage, con el nombre «lang») para no preguntártelo cada vez. No sale de ahí y puedes borrarla cuando quieras.',
+          en: 'Your choice is kept in your own browser (localStorage, under the name “lang”) so you aren’t asked every time. It never leaves your device and you can delete it whenever you like.',
+        }],
+      },
+      {
+        h: { es: 'Si me escribes', en: 'If you write to me' },
+        p: [
+          {
+            es: 'El formulario de contacto no envía nada a esta web: prepara un correo en tu programa y lo mandas tú.',
+            en: 'The contact form sends nothing to this website: it prepares an email in your own app, and you send it.',
+          },
+          {
+            es: 'Cuando me llega, uso tu dirección y lo que me cuentes para contestarte y, si seguimos adelante, para preparar el trabajo que me pidas. No lo cedo a nadie, salvo que una ley me obligue. Lo guardo mientras haga falta para eso, y después solo lo que la ley mande conservar.',
+            en: 'When it arrives, I use your address and what you tell me to reply and, if we go ahead, to prepare the work you ask for. I don’t share it with anyone unless the law requires it. I keep it for as long as that takes, and afterwards only what the law says must be kept.',
+          },
+          {
+            es: 'Mi correo está en Proton, en Suiza, un país que la Comisión Europea reconoce como seguro para los datos personales.',
+            en: 'My email is with Proton, in Switzerland, a country the European Commission recognises as offering adequate data protection.',
+          },
+        ],
+      },
+      {
+        h: { es: 'Si usas la comprobación gratis', en: 'If you use the free check' },
+        p: [{
+          es: 'Pasas a AuditPro, otra herramienta mía. Recibe la dirección de la web que escribas y guarda el resultado 24 horas para no repetir la comprobación. Tu dirección IP se usa solo en memoria, para limitar cuántas se hacen al día.',
+          en: 'You move to AuditPro, another tool of mine. It receives the website address you type and keeps the result for 24 hours so the check isn’t repeated. Your IP address is only used in memory, to limit how many checks are made per day.',
+        }],
+      },
+      {
+        h: { es: 'Tus derechos', en: 'Your rights' },
+        p: [
+          {
+            es: 'Puedes pedirme que te diga qué datos tuyos tengo, que los corrija o los borre, que limite su uso, que deje de usarlos o que te los entregue. Basta con escribirme.',
+            en: 'You can ask me what data of yours I hold, and to correct it, delete it, restrict its use, stop using it or hand it over to you. Just write to me.',
+          },
+          {
+            es: `Si crees que no lo he hecho bien, puedes reclamar ante la ${out('https://www.aepd.es/', 'Agencia Española de Protección de Datos')}.`,
+            en: `If you think I haven’t handled it properly, you can complain to the ${out('https://www.aepd.es/', 'Spanish Data Protection Agency')}.`,
+          },
+        ],
+      },
+    ]}
+  />
+</Base>

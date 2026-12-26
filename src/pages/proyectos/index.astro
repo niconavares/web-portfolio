@@ -1,0 +1,254 @@
+---
+import Base from '../../layouts/Base.astro';
+import Cover from '../../components/Cover.astro';
+import Icon from '../../components/Icon.astro';
+import T from '../../components/T.astro';
+import { kinds, otherProjects, projects, type Kind } from '../../data/projects';
+import { contact } from '../../data/site';
+const used = (Object.keys(kinds) as Kind[]).map((k) => ({ k, n: projects.filter((p) => p.kind === k).length }));
+---
+
+<Base
+  title="Proyectos de ciberseguridad · Nicolás Navares"
+  titleEn="Cybersecurity projects · Nicolás Navares"
+  description="Honeypot con un millón de ataques, SOC en casa, análisis forense, malware, pentesting y herramientas propias como AuditPro y NetRecon."
+>
+  <section class="wrap top">
+    <h1 class="giant" data-split><T t={{ es: `${projects.length} proyectos`, en: `${projects.length} projects` }} /></h1>
+    <p class="lead" data-in>
+      <T t={{ es: 'Hechos con mis manos: montar, atacar con permiso, defender e investigar. Con capturas y, casi todos, con el código a la vista.', en: 'Hands-on work: building, attacking with permission, defending and investigating. With screenshots and, in most cases, public code.' }} />
+    </p>
+    <div class="filter" role="group" aria-labelledby="f" data-filter data-in>
+      <span class="sr" id="f"><T t={{ es: 'Filtrar por tipo', en: 'Filter by type' }} /></span>
+      <button type="button" data-kind="" aria-pressed="true"><T t={{ es: 'Todos', en: 'All' }} /></button>
+      {used.map(({ k, n }) => <button type="button" data-kind={k} aria-pressed="false"><T t={kinds[k]} /> <span class="n">{n}</span></button>)}
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2 class="sr"><T t={{ es: 'Lista de proyectos', en: 'Project list' }} /></h2>
+    <ul class="cards" data-cards>
+      {
+        projects.map((p, i) => (
+          <li data-kind={p.kind} style={`view-transition-name:c-${p.slug}`} data-in>
+            <a href={`/proyectos/${p.slug}/`}>
+              <span class="pic" style={`view-transition-name:p-${p.slug}`}><Cover project={p} sizes={i ? '(max-width: 760px) 92vw, 44vw' : '(max-width: 760px) 92vw, 88vw'} eager={i < 1} /></span>
+              <span class="cap">
+                <strong class="h2">{p.name}</strong>
+                <span class="tag"><T t={p.tagline} /></span>
+              </span>
+              <Icon name="arrow" class="arrow" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap more">
+    <h2 class="h1" data-split><T t={{ es: 'Y más repositorios', en: 'And more repositories' }} /></h2>
+    <ul>
+      {
+        otherProjects.map((o) => (
+          <li data-in>
+            <a href={o.github} target="_blank" rel="noopener"><strong>{o.name}</strong><span><T t={o.desc} /></span><Icon name="out" /></a>
+          </li>
+        ))
+      }
+    </ul>
+    <p data-in><a class="link" href={contact.github} target="_blank" rel="me noopener"><T t={{ es: 'Todo mi GitHub', en: 'All my GitHub' }} /> <Icon name="out" /></a></p>
+  </section>
+</Base>
+
+<script>
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-filter] button'));
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-cards] > li'));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const apply = (kind: string) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kind === kind)));
+    cards.forEach((c) => {
+      c.hidden = Boolean(kind) && c.dataset.kind !== kind;
+      c.classList.add('is-in');
+    });
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    const run = () => apply(b.dataset.kind!);
+    if (!calm && 'startViewTransition' in document) document.startViewTransition(run);
+    else run();
+  }));
+</script>
+
+<style>
+  .top {
+    padding-top: calc(var(--nav-h) + clamp(3rem, 8vw, 7rem));
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+  .giant {
+    font-size: clamp(3.4rem, 12vw, 11.5rem);
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    line-height: 0.88;
+  }
+  .lead {
+    margin-top: 2rem;
+  }
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.6rem;
+    margin-top: 2.5rem;
+  }
+  .filter button {
+    position: relative;
+    padding: 0.5rem 0;
+    font-size: 1.08rem;
+    font-weight: 500;
+    color: var(--muted);
+    transition: color 0.25s;
+  }
+  .filter button::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 0.2rem;
+    height: 2px;
+    background: var(--coral);
+    transform: scaleX(0);
+    transform-origin: 0 0;
+    transition: transform 0.5s var(--ease);
+  }
+  .filter button:is(:hover, [aria-pressed='true']) {
+    color: var(--ivory);
+  }
+  .filter button[aria-pressed='true']::after {
+    transform: none;
+  }
+  .n {
+    font-size: 0.8em;
+    color: var(--muted);
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(2.5rem, 4.5vw, 4.5rem) clamp(1.25rem, 2.6vw, 2.5rem);
+  }
+  .cards > li[hidden] {
+    display: none;
+  }
+  .cards > li:first-child {
+    grid-column: 1 / -1;
+  }
+  .cards a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 1.1rem 1rem;
+    text-decoration: none;
+  }
+  .pic {
+    grid-column: 1 / -1;
+    display: block;
+    aspect-ratio: 1.6;
+    overflow: hidden;
+    border-radius: 7px;
+    background: var(--ink-3);
+    box-shadow: 0 0 0 1px var(--line);
+  }
+  .cards > li:first-child .pic {
+    aspect-ratio: 2.25;
+  }
+  .pic :global(:is(img, svg)) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+    filter: grayscale(1) contrast(1.08) brightness(0.86);
+    transition: filter 0.6s, transform 1.4s var(--ease);
+  }
+  .cards a:is(:hover, :focus-visible) :global(:is(.pic img, .pic svg)) {
+    filter: none;
+    transform: scale(1.035);
+  }
+  .cap strong {
+    text-wrap: balance;
+  }
+  .cap {
+    display: grid;
+    gap: 0.35rem;
+  }
+  .tag {
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .cards :global(.arrow) {
+    width: 1.7rem;
+    height: 1.7rem;
+    margin-top: 0.4rem;
+    color: var(--coral);
+    transition: transform 0.6s var(--ease);
+  }
+  .cards a:hover :global(.arrow) {
+    transform: translateX(7px);
+  }
+  @media (hover: none) {
+    .pic :global(:is(img, svg)) {
+      filter: none;
+    }
+  }
+  .more {
+    padding-block: var(--sec);
+  }
+  .more ul {
+    margin: clamp(2rem, 4vw, 3.5rem) 0 2rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .more li a {
+    display: grid;
+    grid-template-columns: minmax(9rem, 1fr) 2.4fr auto;
+    gap: 0.2rem 1.5rem;
+    align-items: baseline;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+    transition: padding 0.5s var(--ease), color 0.25s;
+  }
+  .more li a:hover {
+    padding-left: 0.9rem;
+    color: var(--coral);
+  }
+  .more li strong {
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+  .more li span {
+    color: var(--muted);
+  }
+  .more li :global(svg) {
+    width: 1.15rem;
+    height: 1.15rem;
+    align-self: center;
+    color: var(--coral);
+  }
+  @media (max-width: 760px) {
+    .filter {
+      flex-wrap: nowrap;
+      margin-inline: calc(var(--gut) * -1);
+      padding-inline: var(--gut);
+      overflow-x: auto;
+      scrollbar-width: none;
+      white-space: nowrap;
+      -webkit-mask-image: linear-gradient(90deg, #000 86%, transparent);
+      mask-image: linear-gradient(90deg, #000 86%, transparent);
+    }
+    .cards {
+      grid-template-columns: 1fr;
+    }
+    .cards > li:first-child .pic {
+      aspect-ratio: 1.6;
+    }
+    .more li a {
+      grid-template-columns: 1fr auto;
+    }
+    .more li span {
+      grid-row: 2;
+    }
+  }
+</style>

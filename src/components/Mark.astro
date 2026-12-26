@@ -1,0 +1,8 @@
+---
+// Marca: una N hecha de puntos. Uno está encendido.
+const at = [3.4, 9.13, 14.87, 20.6];
+const dots = at.flatMap((y, r) => at.map((x, c) => ({ x, y, r, c }))).filter(({ r, c }) => c === 0 || c === 3 || r === c);
+---
+<svg viewBox="0 0 24 24" aria-hidden="true" class="mark">
+  {dots.map(({ x, y, r, c }) => <circle cx={x} cy={y} r="2.35" fill={r === 2 && c === 2 ? 'var(--coral, #ff5d36)' : 'currentColor'} />)}
+</svg>

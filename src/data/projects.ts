@@ -1,34 +1,43 @@
-// Fuente de verdad: CONTENIDO_WEB.md §4. Orden fijo: SOCEmpire SIEMPRE primero.
-// Enlaces GitHub curados vía `gh repo list` + lectura de READMEs.
+// Fuente de verdad: CONTENIDO_WEB.md §4 y los README de cada repositorio. No inventar cifras.
+// El orden de la lista es el de la web. `slug` es la dirección de la ficha: no cambiarlo una vez publicada.
 import type { L10n } from './site';
 
-export type Shot = { src: string; caption: L10n };
+export type Shot = { src: string; w: number; h: number; caption: L10n };
+export type Kind = 'defensa' | 'investigacion' | 'ataque' | 'herramientas' | 'base';
+
+export const kinds: Record<Kind, L10n> = {
+  defensa: { es: 'Defensa', en: 'Defence' },
+  investigacion: { es: 'Investigación', en: 'Investigation' },
+  ataque: { es: 'Ataque autorizado', en: 'Authorized attack' },
+  herramientas: { es: 'Herramientas propias', en: 'My own tools' },
+  base: { es: 'Sistemas y datos', en: 'Systems and data' },
+};
 
 export type Project = {
-  index: string;
+  slug: string;
+  kind: Kind;
   name: string;
   tagline: L10n;
-  meta: L10n;          // línea de contexto (fecha/tipo)
-  bullets: L10n[];     // párrafos de la tarjeta
-  stack: string[];     // tags mono
-  github?: string;     // undefined = sin tarjeta enlazada
-  flagship?: boolean;
-  // Pruebas visuales. Las que falten en /public se ocultan solas (onerror).
-  shots?: Shot[];
+  meta: L10n;          // fecha y contexto
+  bullets: L10n[];
+  stack: string[];
+  github?: string;
+  link?: { href: string; label: L10n };
+  shots?: Shot[];      // la primera hace de portada
 };
 
 export const projects: Project[] = [
   {
-    index: '01',
+    slug: 'socempire',
+    kind: 'defensa',
     name: 'SOCEmpire',
-    flagship: true,
     tagline: {
       es: 'Honeypot T-Pot en GCP con +1M de ataques reales',
       en: 'T-Pot honeypot on GCP with 1M+ real attacks',
     },
     meta: {
-      es: 'Proyecto Final KeepCoding · Junio 2026',
-      en: 'KeepCoding Final Project · June 2026',
+      es: 'Proyecto final KeepCoding, en equipo de dos · Junio 2026',
+      en: 'KeepCoding final project, team of two · June 2026',
     },
     bullets: [
       {
@@ -47,15 +56,69 @@ export const projects: Project[] = [
     stack: ['T-Pot 24.04', 'Docker', 'Elasticsearch/Logstash/Kibana', 'Suricata', 'Cowrie', 'Dionaea', 'Heralding', 'GCP'],
     github: 'https://github.com/niconavares/Proyecto-Final-Bootcamp-KEEPCODING',
     shots: [
-      { src: '/assets/proyectos/socempire-1.png', caption: { es: 'Mapa de ataques mundial en tiempo real (T-Pot)', en: 'Real-time global attack map (T-Pot)' } },
-      { src: '/assets/proyectos/socempire-2.png', caption: { es: 'Dashboard T-Pot: 1M+ ataques, países y reputación de IPs', en: 'T-Pot dashboard: 1M+ attacks, countries and IP reputation' } },
-      { src: '/assets/proyectos/socempire-3.png', caption: { es: 'Redtail/XMRig — Joe Sandbox: MALICIOUS 76/100, YARA Xmrig', en: 'Redtail/XMRig — Joe Sandbox: MALICIOUS 76/100, YARA Xmrig' } },
-      { src: '/assets/proyectos/socempire-4.png', caption: { es: 'Credenciales probadas por los atacantes (tagclouds de usuario/contraseña)', en: 'Credentials tried by attackers (username/password tag clouds)' } },
-      { src: '/assets/proyectos/socempire-5.png', caption: { es: 'Attack Map en tiempo real: live feed de ataques con IP, reputación, protocolo y honeypot', en: 'Real-time Attack Map: live feed with IP, reputation, protocol and honeypot' } },
+      { src: 'socempire-2', w: 1800, h: 874, caption: { es: 'Dashboard T-Pot: 1M+ ataques, países y reputación de IPs', en: 'T-Pot dashboard: 1M+ attacks, countries and IP reputation' } },
+      { src: 'socempire-1', w: 1800, h: 507, caption: { es: 'Mapa de ataques mundial en tiempo real (T-Pot)', en: 'Real-time global attack map (T-Pot)' } },
+      { src: 'socempire-3', w: 1800, h: 647, caption: { es: 'Redtail/XMRig — Joe Sandbox: MALICIOUS 76/100, YARA Xmrig', en: 'Redtail/XMRig — Joe Sandbox: MALICIOUS 76/100, YARA Xmrig' } },
+      { src: 'socempire-4', w: 1800, h: 571, caption: { es: 'Credenciales probadas por los atacantes (tagclouds de usuario/contraseña)', en: 'Credentials tried by attackers (username/password tag clouds)' } },
+      { src: 'socempire-5', w: 1800, h: 1083, caption: { es: 'Attack Map en tiempo real: live feed de ataques con IP, reputación, protocolo y honeypot', en: 'Real-time Attack Map: live feed with IP, reputation, protocol and honeypot' } },
     ],
   },
   {
-    index: '02',
+    slug: 'auditpro',
+    kind: 'herramientas',
+    name: 'AuditPro',
+    tagline: {
+      es: 'Revisa la seguridad y la parte legal de una web',
+      en: 'Checks a website’s security and legal compliance',
+    },
+    meta: { es: 'Herramienta propia · 2026', en: 'My own tool · 2026' },
+    bullets: [
+      {
+        es: 'Mira una web desde fuera y la puntúa en seguridad, correo, privacidad y cumplimiento legal. Cada fallo lleva la prueba de dónde se ve, la norma que toca y multas reales puestas a empresas por lo mismo, con su expediente.',
+        en: 'Looks at a website from the outside and scores its security, email, privacy and legal compliance. Every flaw comes with proof of where it shows, the rule it breaks and real fines issued to companies for the same thing, with the case number.',
+      },
+      {
+        es: 'Con eso genera un informe en PDF con portada, índice y un plan de arreglo por orden. Hay una versión gratuita en línea que da la nota y el nombre de cada fallo sin registrarse.',
+        en: 'It turns that into a PDF report with a cover, an index and an ordered fix plan. A free online version gives the grade and the name of every flaw, no sign-up needed.',
+      },
+    ],
+    stack: ['Node.js', 'Express', 'Cheerio', 'Vite', 'Docker', 'RGPD', 'LSSI', 'DMARC/SPF'],
+    link: { href: 'https://n0v4r3k-1.tailf13e3c.ts.net/', label: { es: 'Probar la versión gratuita', en: 'Try the free version' } },
+    shots: [
+      { src: 'auditpro-1', w: 1280, h: 800, caption: { es: 'Versión gratuita en línea', en: 'Free online version' } },
+      { src: 'auditpro-2', w: 1100, h: 1557, caption: { es: 'Página del informe con multas reales por fallos parecidos (tienda inventada)', en: 'Report page with real fines for similar flaws (made-up shop)' } },
+      { src: 'auditpro-3', w: 1100, h: 1557, caption: { es: 'Plan de arreglo por orden (tienda inventada)', en: 'Ordered fix plan (made-up shop)' } },
+    ],
+  },
+  {
+    slug: 'netrecon',
+    kind: 'herramientas',
+    name: 'NetRecon',
+    tagline: {
+      es: 'App de Mac para inventariar y revisar una red',
+      en: 'Mac app to inventory and check a network',
+    },
+    meta: { es: 'Herramienta propia · Diciembre 2026', en: 'My own tool · December 2026' },
+    bullets: [
+      {
+        es: 'Descubre los equipos de una red, sus puertos y sus servicios, cruza las versiones con la base de datos de vulnerabilidades del NVD y ordena los hallazgos por riesgo, con su referencia a MITRE ATT&CK. Motor en Python sin dependencias y app nativa en SwiftUI.',
+        en: 'Finds the machines on a network, their ports and services, checks versions against the NVD vulnerability database and ranks the findings by risk, with their MITRE ATT&CK reference. Dependency-free Python engine and native SwiftUI app.',
+      },
+      {
+        es: 'Está pensada para trabajar con permiso: el objetivo siempre es explícito, rechaza cualquier dirección fuera del alcance firmado y de sus fechas, y guarda un registro encadenado con SHA-256 que delata si alguien lo toca. Exporta a Elastic, Wazuh y Splunk.',
+        en: 'It is built for authorized work: the target is always explicit, it rejects any address outside the signed scope and its dates, and it keeps a SHA-256 chained log that shows if anyone tampers with it. Exports to Elastic, Wazuh and Splunk.',
+      },
+    ],
+    stack: ['Python', 'SwiftUI', 'NVD', 'EPSS', 'CISA KEV', 'MITRE ATT&CK', 'ECS'],
+    shots: [
+      { src: 'netrecon-1', w: 1165, h: 666, caption: { es: 'Hallazgos ordenados por riesgo en un laboratorio local', en: 'Findings ranked by risk in a local lab' } },
+      { src: 'netrecon-3', w: 1165, h: 666, caption: { es: 'Escaneo en vivo del laboratorio', en: 'Live scan of the lab' } },
+      { src: 'netrecon-2', w: 1165, h: 666, caption: { es: 'Mapa de la red del laboratorio', en: 'Map of the lab network' } },
+    ],
+  },
+  {
+    slug: 'homelab-soc',
+    kind: 'defensa',
     name: 'Homelab SOC',
     tagline: {
       es: 'Splunk Enterprise + Zero Trust',
@@ -76,14 +139,10 @@ export const projects: Project[] = [
       },
     ],
     stack: ['Splunk Enterprise', 'SPL', 'Splunk UF', 'Tailscale', 'UFW', 'Docker'],
-    // Sin repo público asociado en CONTENIDO_WEB.
-    shots: [
-      { src: '/assets/proyectos/homelab-1.png', caption: { es: 'Dashboard SOC en Splunk (métricas por IP, puertos, timeline)', en: 'SOC dashboard in Splunk (metrics by IP, ports, timeline)' } },
-      { src: '/assets/proyectos/homelab-2.png', caption: { es: 'Alerta SPL disparada (escaneo Nmap detectado)', en: 'SPL alert triggered (Nmap scan detected)' } },
-    ],
   },
   {
-    index: '03',
+    slug: 'siem-empresarial',
+    kind: 'defensa',
     name: 'Infraestructura SIEM Empresarial',
     tagline: {
       es: 'Blue Team',
@@ -102,13 +161,14 @@ export const projects: Project[] = [
     stack: ['pfSense', 'Elastic Stack', 'Elastic Agent', 'Cowrie', 'Suricata', 'Kibana'],
     github: 'https://github.com/niconavares/Blue-Team',
     shots: [
-      { src: '/assets/proyectos/siem-cowrie.png', caption: { es: 'Intrusión SSH real capturada por Cowrie en Kibana', en: 'Real SSH intrusion captured by Cowrie in Kibana' } },
-      { src: '/assets/proyectos/siem-suricata.png', caption: { es: 'Eventos de Suricata IDS/IPS ingeridos en el SIEM (4.642 docs)', en: 'Suricata IDS/IPS events ingested into the SIEM (4,642 docs)' } },
-      { src: '/assets/proyectos/siem-3.png', caption: { es: 'Logs de endpoint Windows (Elastic Agent) correlacionados en el SIEM', en: 'Windows endpoint logs (Elastic Agent) correlated in the SIEM' } },
+      { src: 'siem-cowrie', w: 1364, h: 898, caption: { es: 'Intrusión SSH real capturada por Cowrie en Kibana', en: 'Real SSH intrusion captured by Cowrie in Kibana' } },
+      { src: 'siem-suricata', w: 1597, h: 872, caption: { es: 'Eventos de Suricata IDS/IPS ingeridos en el SIEM (4.642 docs)', en: 'Suricata IDS/IPS events ingested into the SIEM (4,642 docs)' } },
+      { src: 'siem-3', w: 1390, h: 404, caption: { es: 'Logs de endpoint Windows (Elastic Agent) correlacionados en el SIEM', en: 'Windows endpoint logs (Elastic Agent) correlated in the SIEM' } },
     ],
   },
   {
-    index: '04',
+    slug: 'analisis-forense',
+    kind: 'investigacion',
     name: 'Análisis Forense · DFIR',
     tagline: {
       es: 'Forense de disco y memoria + respuesta a incidentes',
@@ -131,12 +191,13 @@ export const projects: Project[] = [
     stack: ['FTK Imager', 'Volatility 3', 'Mimikatz', 'winpmem', 'exiftool', 'Registro Windows', 'Prefetch'],
     github: 'https://github.com/niconavares/DFIR',
     shots: [
-      { src: '/assets/proyectos/dfir-1.png', caption: { es: 'Análisis del disco Win10_PC001.vmdk en FTK Imager (herramientas del atacante)', en: 'Analysis of the Win10_PC001.vmdk disk in FTK Imager (attacker tools)' } },
-      { src: '/assets/proyectos/dfir-2.png', caption: { es: 'Análisis de metadatos EXIF de la evidencia (exiftool)', en: 'EXIF metadata analysis of the evidence (exiftool)' } },
+      { src: 'dfir-1', w: 1284, h: 924, caption: { es: 'Análisis del disco Win10_PC001.vmdk en FTK Imager (herramientas del atacante)', en: 'Analysis of the Win10_PC001.vmdk disk in FTK Imager (attacker tools)' } },
+      { src: 'dfir-2', w: 1576, h: 2894, caption: { es: 'Análisis de metadatos EXIF de la evidencia (exiftool)', en: 'EXIF metadata analysis of the evidence (exiftool)' } },
     ],
   },
   {
-    index: '05',
+    slug: 'malware-yara',
+    kind: 'investigacion',
     name: 'Análisis de Malware · Detección YARA',
     tagline: {
       es: 'Detección estática + análisis de ransomware en sandbox',
@@ -159,13 +220,14 @@ export const projects: Project[] = [
     stack: ['YARA', 'Python', 'MalwareBazaar', 'CAPEv2', 'MISP', 'Threat Intel', 'IOCs'],
     github: 'https://github.com/niconavares/Analisis-de-Malware',
     shots: [
-      { src: '/assets/proyectos/malware-1.png', caption: { es: '1.641 reglas YARA compiladas y 97,03% de detección sobre 101 muestras reales de MalwareBazaar', en: '1,641 YARA rules compiled, 97.03% detection over 101 real MalwareBazaar samples' } },
-      { src: '/assets/proyectos/malware-2.png', caption: { es: 'Cadena de ataque de BadRabbit mapeada a MITRE ATT&CK (análisis dinámico en sandbox CAPEv2)', en: 'BadRabbit attack chain mapped to MITRE ATT&CK (dynamic analysis in CAPEv2 sandbox)' } },
-      { src: '/assets/proyectos/malware-3.png', caption: { es: 'IOCs exportados a MISP y stack de análisis (CAPEv2, KVM, VirusTotal, MITRE ATT&CK)', en: 'IOCs exported to MISP and analysis stack (CAPEv2, KVM, VirusTotal, MITRE ATT&CK)' } },
+      { src: 'malware-1', w: 1686, h: 1546, caption: { es: '1.641 reglas YARA compiladas y 97,03% de detección sobre 101 muestras reales de MalwareBazaar', en: '1,641 YARA rules compiled, 97.03% detection over 101 real MalwareBazaar samples' } },
+      { src: 'malware-2', w: 1750, h: 1364, caption: { es: 'Cadena de ataque de BadRabbit mapeada a MITRE ATT&CK (análisis dinámico en sandbox CAPEv2)', en: 'BadRabbit attack chain mapped to MITRE ATT&CK (dynamic analysis in CAPEv2 sandbox)' } },
+      { src: 'malware-3', w: 1718, h: 1520, caption: { es: 'IOCs exportados a MISP y stack de análisis (CAPEv2, KVM, VirusTotal, MITRE ATT&CK)', en: 'IOCs exported to MISP and analysis stack (CAPEv2, KVM, VirusTotal, MITRE ATT&CK)' } },
     ],
   },
   {
-    index: '06',
+    slug: 'shadow-surge',
+    kind: 'ataque',
     name: 'Operación Shadow Surge',
     tagline: {
       es: 'Red Team con evasión de EDR',
@@ -184,13 +246,14 @@ export const projects: Project[] = [
     stack: ['Havoc C2', 'Proxmox VE', 'shellcode injection', 'Impacket', 'Proxychains'],
     github: 'https://github.com/niconavares/Red-Team',
     shots: [
-      { src: '/assets/proyectos/shadowsurge-1.png', caption: { es: 'GUI de Havoc C2 v0.7: agente activo (healthy) sobre Discord.exe en Windows 10', en: 'Havoc C2 v0.7 GUI: active agent (healthy) on Discord.exe, Windows 10' } },
-      { src: '/assets/proyectos/shadowsurge-2.png', caption: { es: 'Shellcode de la sesión inspeccionado en HxD (víctima Windows 10)', en: 'Session shellcode inspected in HxD (Windows 10 victim)' } },
-      { src: '/assets/proyectos/shadowsurge-3.png', caption: { es: 'Reempaquetado de app.asar: inyección en la app Electron (Discord)', en: 'Repackaging app.asar: injection into the Electron app (Discord)' } },
+      { src: 'shadowsurge-1', w: 1497, h: 946, caption: { es: 'GUI de Havoc C2 v0.7: agente activo (healthy) sobre Discord.exe en Windows 10', en: 'Havoc C2 v0.7 GUI: active agent (healthy) on Discord.exe, Windows 10' } },
+      { src: 'shadowsurge-2', w: 1307, h: 681, caption: { es: 'Shellcode de la sesión inspeccionado en HxD (víctima Windows 10)', en: 'Session shellcode inspected in HxD (Windows 10 victim)' } },
+      { src: 'shadowsurge-3', w: 1294, h: 850, caption: { es: 'Reempaquetado de app.asar: inyección en la app Electron (Discord)', en: 'Repackaging app.asar: injection into the Electron app (Discord)' } },
     ],
   },
   {
-    index: '07',
+    slug: 'metasploitable',
+    kind: 'ataque',
     name: 'Pentesting · Metasploitable 2',
     tagline: {
       es: 'Auditoría caja negra — 13 vulnerabilidades, acceso root',
@@ -213,13 +276,14 @@ export const projects: Project[] = [
     stack: ['Nmap', 'Metasploit', 'Nikto', 'Hydra', 'enum4linux', 'Meterpreter', 'OWASP/PTES'],
     github: 'https://github.com/niconavares/Pentesting',
     shots: [
-      { src: '/assets/proyectos/pentesting-1.png', caption: { es: 'Escaneo de puertos y servicios con Nmap', en: 'Port and service scanning with Nmap' } },
-      { src: '/assets/proyectos/pentesting-2.png', caption: { es: 'Explotación con Metasploit (módulo mysql_login)', en: 'Exploitation with Metasploit (mysql_login module)' } },
-      { src: '/assets/proyectos/pentesting-3.png', caption: { es: 'Acceso root conseguido (uid=0) vía backdoor de vsFTPd 2.3.4', en: 'Root access obtained (uid=0) via vsFTPd 2.3.4 backdoor' } },
+      { src: 'pentesting-1', w: 654, h: 775, caption: { es: 'Escaneo de puertos y servicios con Nmap', en: 'Port and service scanning with Nmap' } },
+      { src: 'pentesting-2', w: 1537, h: 909, caption: { es: 'Explotación con Metasploit (módulo mysql_login)', en: 'Exploitation with Metasploit (mysql_login module)' } },
+      { src: 'pentesting-3', w: 988, h: 280, caption: { es: 'Acceso root conseguido (uid=0) vía backdoor de vsFTPd 2.3.4', en: 'Root access obtained (uid=0) via vsFTPd 2.3.4 backdoor' } },
     ],
   },
   {
-    index: '08',
+    slug: 'bug-bounty',
+    kind: 'ataque',
     name: 'Auditoría Bug Bounty · UPS (HackerOne)',
     tagline: {
       es: 'Reconocimiento y análisis de vulnerabilidades',
@@ -231,18 +295,19 @@ export const projects: Project[] = [
     },
     bullets: [
       {
-        es: 'Reconocimiento sobre *.ups.com: 2.568 subdominios, 76 activos, 730 hallazgos con Nuclei. Críticos: subdomain takeover en albus.ups.com, Telerik RCE (CVE-2017-9248, CVE-2019-18935), 3 API keys expuestas, JWK JSON Leak. Informe profesional de 25 páginas.',
-        en: 'Reconnaissance on *.ups.com: 2,568 subdomains, 76 active, 730 findings with Nuclei. Critical: subdomain takeover on albus.ups.com, Telerik RCE (CVE-2017-9248, CVE-2019-18935), 3 exposed API keys, JWK JSON Leak. Professional 25-page report.',
+        es: 'Reconocimiento dentro del alcance del programa público de UPS en HackerOne: 2.568 subdominios localizados, 76 activos y 730 hallazgos con Nuclei, ordenados por gravedad en un informe profesional de 25 páginas.',
+        en: 'Reconnaissance within the scope of the public UPS programme on HackerOne: 2,568 subdomains found, 76 active and 730 Nuclei findings, ranked by severity in a professional 25-page report.',
+      },
+      {
+        es: 'El detalle de los fallos no se publica aquí: en un programa así, eso le corresponde a la empresa afectada.',
+        en: 'The specifics of the flaws are not published here: in a programme like this, that is up to the affected company.',
       },
     ],
     stack: ['ShuffleDNS', 'HTTPx', 'Nuclei', 'Masscan', 'Nmap', 'Subzy', 'Maltego', 'SpiderFoot'],
-    github: 'https://github.com/niconavares/Recopilacion-de-Informacion',
-    shots: [
-      { src: '/assets/proyectos/ups-1.png', caption: { es: 'Mosaico gowitness: hosts vivos capturados en el recon de *.ups.com', en: 'gowitness montage: live hosts captured during *.ups.com recon' } },
-    ],
   },
   {
-    index: '09',
+    slug: 'criptografia',
+    kind: 'base',
     name: 'Criptografía Aplicada',
     tagline: {
       es: '15 ejercicios prácticos — del cifrado simétrico a firmas digitales',
@@ -265,13 +330,14 @@ export const projects: Project[] = [
     stack: ['Python', 'AES', 'RSA', 'ChaCha20', 'Ed25519', 'JWT', 'GPG', 'HMAC', 'HKDF'],
     github: 'https://github.com/niconavares/criptografia',
     shots: [
-      { src: '/assets/proyectos/cripto-1.png', caption: { es: 'KeyStore JCEKS con claves EC, RSA-4096, AES-256, ChaCha20 y HMAC-SHA256/512', en: 'JCEKS keystore with EC, RSA-4096, AES-256, ChaCha20 and HMAC-SHA256/512 keys' } },
-      { src: '/assets/proyectos/cripto-2.png', caption: { es: 'Cifrado autenticado AES-GCM con datos asociados (AEAD), nonce y MAC', en: 'AES-GCM authenticated encryption with associated data (AEAD), nonce and MAC' } },
-      { src: '/assets/proyectos/cripto-3.png', caption: { es: 'Importación y parseo de un Key Block TR-31 (gestión de claves en entornos bancarios)', en: 'Import and parse of a TR-31 key block (key management in banking environments)' } },
+      { src: 'cripto-1', w: 707, h: 573, caption: { es: 'KeyStore JCEKS con claves EC, RSA-4096, AES-256, ChaCha20 y HMAC-SHA256/512', en: 'JCEKS keystore with EC, RSA-4096, AES-256, ChaCha20 and HMAC-SHA256/512 keys' } },
+      { src: 'cripto-2', w: 1124, h: 767, caption: { es: 'Cifrado autenticado AES-GCM con datos asociados (AEAD), nonce y MAC', en: 'AES-GCM authenticated encryption with associated data (AEAD), nonce and MAC' } },
+      { src: 'cripto-3', w: 1535, h: 1003, caption: { es: 'Importación y parseo de un Key Block TR-31 (gestión de claves en entornos bancarios)', en: 'Import and parse of a TR-31 key block (key management in banking environments)' } },
     ],
   },
   {
-    index: '10',
+    slug: 'machine-learning',
+    kind: 'base',
     name: 'Machine Learning · Ciberseguridad',
     tagline: {
       es: 'Clasificación supervisada sobre 40.000 incidencias de ciberataques',
@@ -294,13 +360,14 @@ export const projects: Project[] = [
     stack: ['Python', 'scikit-learn', 'pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Jupyter'],
     github: 'https://github.com/niconavares/Machine-Learning',
     shots: [
-      { src: '/assets/proyectos/ml-1.png', caption: { es: 'Dataset real de intrusiones de red: puertos, protocolo, anomaly scores y tipo de ataque', en: 'Real network-intrusion dataset: ports, protocol, anomaly scores and attack type' } },
-      { src: '/assets/proyectos/ml-2.png', caption: { es: 'Preprocesamiento: codificación de variables categóricas con LabelEncoder', en: 'Preprocessing: encoding categorical variables with LabelEncoder' } },
-      { src: '/assets/proyectos/ml-3.png', caption: { es: 'Búsqueda de hiperparámetros de KNN con GridSearchCV (accuracy ~0,34: features sin poder predictivo)', en: 'KNN hyperparameter search with GridSearchCV (accuracy ~0.34: features without predictive power)' } },
+      { src: 'ml-1', w: 1632, h: 936, caption: { es: 'Dataset real de intrusiones de red: puertos, protocolo, anomaly scores y tipo de ataque', en: 'Real network-intrusion dataset: ports, protocol, anomaly scores and attack type' } },
+      { src: 'ml-2', w: 1418, h: 930, caption: { es: 'Preprocesamiento: codificación de variables categóricas con LabelEncoder', en: 'Preprocessing: encoding categorical variables with LabelEncoder' } },
+      { src: 'ml-3', w: 1800, h: 1265, caption: { es: 'Búsqueda de hiperparámetros de KNN con GridSearchCV (accuracy ~0,34: features sin poder predictivo)', en: 'KNN hyperparameter search with GridSearchCV (accuracy ~0.34: features without predictive power)' } },
     ],
   },
   {
-    index: '11',
+    slug: 'recon-dashboard',
+    kind: 'herramientas',
     name: 'Recon Dashboard',
     tagline: {
       es: 'Pipeline de reconocimiento automatizado + dashboard Streamlit',
@@ -320,7 +387,8 @@ export const projects: Project[] = [
     github: 'https://github.com/niconavares/recon-dashboard',
   },
   {
-    index: '12',
+    slug: 'nanoclaw',
+    kind: 'herramientas',
     name: 'NanoClaw',
     tagline: {
       es: 'Agente IA multi-plataforma con Anthropic Agents SDK',
@@ -340,7 +408,8 @@ export const projects: Project[] = [
     github: 'https://github.com/niconavares/nanoclaw',
   },
   {
-    index: '13',
+    slug: 'infraestructura',
+    kind: 'base',
     name: 'Infraestructura y Servicios',
     tagline: {
       es: '5 despliegues reales: VPN, cloud, monitorización, gestión y HTTPS',
@@ -379,14 +448,6 @@ export const otherProjects: OtherProject[] = [
       en: 'Full-stack network audit platform with AI (Django + Vue.js + Claude API)',
     },
     github: 'https://github.com/niconavares/vantage',
-  },
-  {
-    name: 'AuditPro',
-    desc: {
-      es: 'Auditoría automática de webs para pymes (Node.js + React Native)',
-      en: 'Automated website auditing for SMEs (Node.js + React Native)',
-    },
-    github: 'https://github.com/niconavares/AuditPro',
   },
   {
     name: 'Auditoría WebGoat',

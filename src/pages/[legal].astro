@@ -1,0 +1,49 @@
+---
+// /aviso-legal/ solo existe cuando src/data/legal.ts tiene NIF y domicilio.
+import Base from '../layouts/Base.astro';
+import Prose from '../components/Prose.astro';
+import { legal } from '../data/legal';
+import { contact } from '../data/site';
+export function getStaticPaths() {
+  return legal.ready ? [{ params: { legal: 'aviso-legal' } }] : [];
+}
+const mail = `<a href="mailto:${contact.email}">${contact.email}</a>`;
+---
+
+<Base
+  title="Aviso legal · Nicolás Navares"
+  titleEn="Legal notice · Nicolás Navares"
+  description="Quién está detrás de esta web y en qué condiciones se usa."
+>
+  <Prose
+    title={{ es: 'Aviso legal', en: 'Legal notice' }}
+    updated={{ es: 'Última revisión: diciembre de 2026', en: 'Last reviewed: December 2026' }}
+    blocks={[
+      {
+        h: { es: 'Titular de la web', en: 'Owner of the website' },
+        p: [{
+          es: `${contact.name}. NIF ${legal.nif}. ${legal.address}. ${mail}.`,
+          en: `${contact.name}. Tax ID ${legal.nif}. ${legal.address}. ${mail}.`,
+        }],
+      },
+      {
+        h: { es: 'Para qué es', en: 'What it is for' },
+        p: [{
+          es: 'Presento mi trabajo y mis servicios de ciberseguridad. Las condiciones de cada encargo (qué se revisa, precio y plazos) van en un contrato aparte.',
+          en: 'It presents my work and my cybersecurity services. The terms of each job (what is checked, price and deadlines) go in a separate contract.',
+        }],
+      },
+      {
+        h: { es: 'Contenidos y enlaces', en: 'Content and links' },
+        p: [{
+          es: 'Los textos, el diseño y las capturas de esta web son míos, salvo las marcas y programas que aparecen en ellas, que son de sus dueños. Los enlaces a otras webs se ponen por utilidad; su contenido es responsabilidad de quien las lleva.',
+          en: 'The text, design and screenshots on this website are mine, except for the brands and software shown in them, which belong to their owners. Links to other websites are there because they are useful; their content is the responsibility of whoever runs them.',
+        }],
+      },
+      {
+        h: { es: 'Ley aplicable', en: 'Applicable law' },
+        p: [{ es: 'La española.', en: 'Spanish law.' }],
+      },
+    ]}
+  />
+</Base>

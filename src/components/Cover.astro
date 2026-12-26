@@ -1,0 +1,25 @@
+---
+// Portada de un proyecto: su primera captura o, si no tiene, un dibujo de puntos propio (siempre el mismo).
+import type { Project } from '../data/projects';
+import Shot from './Shot.astro';
+interface Props { project: Project; sizes: string; eager?: boolean }
+const { project, sizes, eager } = Astro.props;
+const shot = project.shots?.[0];
+
+const cols = 32, rows = 20;
+let seed = [...project.slug].reduce((h, c) => Math.imul(h ^ c.charCodeAt(0), 16777619) >>> 0, 2166136261);
+const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+const waves = Array.from({ length: 3 }, () => ({ x: rnd() * cols, y: rnd() * rows, f: 0.35 + rnd() * 0.5 }));
+const dots = shot ? [] : Array.from({ length: cols * rows }, (_, i) => {
+  const x = i % cols, y = Math.floor(i / cols);
+  const v = waves.reduce((s, w) => s + Math.sin(Math.hypot(x - w.x, y - w.y) * w.f), 0) / 3;
+  return { x: x * 10 + 5, y: y * 10 + 5, r: Math.max(0.5, 2.1 + v * 2.6), hot: v > 0.62 };
+});
+---
+{
+  shot ? <Shot shot={shot} sizes={sizes} alt="" eager={eager} /> : (
+    <svg viewBox={`0 0 ${cols * 10} ${rows * 10}`} preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      {dots.map((d) => <circle cx={d.x} cy={d.y} r={d.r.toFixed(2)} fill={d.hot ? 'var(--coral)' : 'var(--ivory)'} opacity={d.hot ? 1 : 0.5} />)}
+    </svg>
+  )
+}

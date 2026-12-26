@@ -6,34 +6,10 @@ export type L10n = Record<Lang, string>;
 
 export const contact = {
   name: 'Nicolás Navares Sánchez',
-  wordmark: 'NAVARES',
   email: 'njnavares@protonmail.com',
   linkedin: 'https://linkedin.com/in/nicolas-navares-cybersecurity',
   github: 'https://github.com/niconavares',
   credly: 'https://credly.com/users/nicolas-jose-navares-sanchez',
-};
-
-export const nav: { href: string; label: L10n }[] = [
-  { href: '#work', label: { es: 'proyectos', en: 'work' } },
-  { href: '#services', label: { es: 'servicios', en: 'services' } },
-  { href: '#about', label: { es: 'sobre mí', en: 'about' } },
-  { href: '#contact', label: { es: 'contacto', en: 'contact' } },
-];
-
-export const hero = {
-  eyebrow: {
-    es: '// ANALISTA SOC — BLUE TEAM',
-    en: '// SOC ANALYST — BLUE TEAM',
-  } as L10n,
-  sub: {
-    es: 'Santa Cruz de Tenerife · Remoto',
-    en: 'Santa Cruz de Tenerife · Remote',
-  } as L10n,
-  // Status line en mono (datos reales del honeypot).
-  status: {
-    es: '> SOCEmpire · 1.000.000+ ataques capturados · 13.659 IPs únicas · 10+ CVEs en vivo',
-    en: '> SOCEmpire · 1,000,000+ attacks captured · 13,659 unique IPs · 10+ live CVEs',
-  } as L10n,
 };
 
 export const about: L10n = {
@@ -123,17 +99,9 @@ export const experience: ExperienceItem[] = [
 ];
 
 export const education = {
-  bootcamp: {
-    title: 'Bootcamp Full Stack Cybersecurity · Ed. XI — KeepCoding',
-    period: 'Nov 2025 – Jul 2026',
-    modules: {
-      es: 'Módulos: Ciberseguridad 101 · Criptografía · Blue Team · Pentesting · OSINT · IA y Ciberseguridad · Red Team · Análisis de Malware · DFIR · DevSecOps',
-      en: 'Modules: Cybersecurity 101 · Cryptography · Blue Team · Pentesting · OSINT · AI & Cybersecurity · Red Team · Malware Analysis · DFIR · DevSecOps',
-    } as L10n,
-  },
+  bootcamp: { period: 'Nov 2025 – Jul 2026' },
   // Bloque destacado: el bootcamp como formación insignia (fuente: temario oficial KeepCoding).
   bootcampFeatured: {
-    label: { es: 'Formación insignia', en: 'Flagship training' } as L10n,
     title: 'Bootcamp Full Stack Cybersecurity',
     org: 'KeepCoding · Ed. XI',
     lead: {
@@ -192,10 +160,6 @@ export const education = {
     },
   ],
   badges: {
-    intro: {
-      es: 'Badges verificables en Credly:',
-      en: 'Verifiable badges on Credly:',
-    } as L10n,
     groups: [
       { org: 'IBM SkillsBuild', items: 'System & Network Security · Cloud Security · Incident Response & Systems Forensics · Security Operations and Management · Vulnerability Management · Governance, Risk, Compliance & Data Privacy' },
       { org: 'Google (Coursera)', items: 'IT Support Professional Certificate' },
@@ -205,96 +169,13 @@ export const education = {
 };
 
 export const contactCta = {
-  headline: {
-    es: 'Disponible para SOC L1 / Blue Team y auditorías a pymes.',
-    en: 'Available for SOC L1 / Blue Team and SME security audits.',
-  } as L10n,
   sub: {
     es: 'Remoto desde Tenerife · turnos 24/7 · incorporación inmediata.',
     en: 'Remote from Tenerife · 24/7 shifts · immediate availability.',
   } as L10n,
-  available: {
-    es: 'Disponible para SOC L1',
-    en: 'Available for SOC L1',
-  } as L10n,
 };
 
+/** Comprobación gratuita: AuditPro Lite. Si cambia de dirección, cambia también `form-action` en vercel.json. */
 export const services = {
-  intro: {
-    es: 'Auditorías de ciberseguridad pensadas para pequeñas empresas: sin jerga, con prioridades claras y con la tranquilidad de que todo se hace con tu autorización por escrito.',
-    en: 'Cybersecurity audits built for small businesses: no jargon, clear priorities, and everything done with your written authorization.',
-  } as L10n,
-  items: [
-    {
-      title: { es: 'Diagnóstico de seguridad', en: 'Security assessment' } as L10n,
-      desc: {
-        es: 'Revisión de la red, la web y el correo de tu empresa (SPF, DMARC y DKIM), más una entrevista sobre copias de seguridad, cuentas y equipos. Entrego un informe en PDF con los riesgos ordenados por prioridad.',
-        en: 'A review of your company\'s network, website and email (SPF, DMARC and DKIM), plus an interview on backups, accounts and devices. You get a PDF report with the risks ranked by priority.',
-      } as L10n,
-    },
-    {
-      title: { es: 'Plan de corrección', en: 'Remediation plan' } as L10n,
-      desc: {
-        es: 'Una lista de arreglos explicada sin tecnicismos, con el orden recomendado y los pasos para aplicar cada uno.',
-        en: 'A list of fixes explained in plain language, with the recommended order and the steps to apply each one.',
-      } as L10n,
-    },
-    {
-      title: { es: 'Formación antiphishing', en: 'Phishing awareness training' } as L10n,
-      desc: {
-        es: 'Sesión práctica para el equipo con ejemplos de correos fraudulentos y qué hacer cuando llega uno.',
-        en: 'A hands-on session for your team with examples of fraudulent emails and what to do when one arrives.',
-      } as L10n,
-    },
-    {
-      title: { es: 'Seguimiento', en: 'Follow-up' } as L10n,
-      desc: {
-        es: 'Repetición periódica del análisis para comprobar que lo corregido se mantiene y detectar lo nuevo.',
-        en: 'Periodic re-testing to confirm that fixes hold and to catch anything new.',
-      } as L10n,
-    },
-  ],
-  how: {
-    es: 'Siempre con contrato y autorización firmada, alcance acordado por escrito y tratamiento confidencial de los datos. Trabajo con herramientas propias (VANTAGE, AuditPro) y estándares como CIS Controls e INCIBE.',
-    en: 'Always under contract with signed authorization, a scope agreed in writing and confidential handling of data. I work with my own tooling (VANTAGE, AuditPro) and standards such as CIS Controls and INCIBE.',
-  } as L10n,
-  cta: { es: 'Pide tu diagnóstico', en: 'Request an assessment' } as L10n,
-  freeCheck: {
-    url: 'https://n0v4r3k-1.tailf13e3c.ts.net/',
-    title: { es: 'Comprueba gratis tu web y tu correo', en: 'Check your website and email for free' } as L10n,
-    desc: {
-      es: 'En menos de un minuto verás tu nota de riesgo y cuántos problemas tiene tu dominio: suplantación de correo, certificado, cabeceras de seguridad y RGPD. Solo se mira lo que es público.',
-      en: 'In under a minute you get a risk grade and a count of issues on your domain: email spoofing, certificate, security headers and GDPR. Only public information is checked (tool in Spanish).',
-    } as L10n,
-    button: { es: 'Probar AuditPro gratis', en: 'Try AuditPro for free' } as L10n,
-  },
-  sample: {
-    es: 'Ver informe de ejemplo (PDF)',
-    en: 'See a sample report (PDF, in Spanish)',
-  } as L10n,
-  ctaSubject: {
-    es: 'Diagnóstico de seguridad para mi empresa',
-    en: 'Security assessment for my business',
-  } as L10n,
-};
-
-export const ui = {
-  sections: {
-    about: { es: 'Sobre mí', en: 'About' } as L10n,
-    work: { es: 'Proyectos destacados', en: 'Selected work' } as L10n,
-    services: { es: 'Servicios para pymes', en: 'Services for small businesses' } as L10n,
-    skills: { es: 'Skills', en: 'Skills' } as L10n,
-    experience: { es: 'Experiencia', en: 'Experience' } as L10n,
-    education: { es: 'Formación y certificaciones', en: 'Education & certifications' } as L10n,
-    contact: { es: 'Contacto', en: 'Contact' } as L10n,
-  },
-  moreRepos: {
-    es: 'Más proyectos e infraestructura en',
-    en: 'More projects and infrastructure on',
-  } as L10n,
-  otherProjects: {
-    es: 'Otros proyectos',
-    en: 'Other projects',
-  } as L10n,
-  viewRepo: { es: 'GitHub', en: 'GitHub' } as L10n,
+  freeCheck: { url: 'https://n0v4r3k-1.tailf13e3c.ts.net/' },
 };

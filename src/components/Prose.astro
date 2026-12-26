@@ -1,0 +1,57 @@
+---
+// Página de texto (privacidad, aviso legal).
+import type { L10n } from '../data/site';
+import T from './T.astro';
+interface Props { title: L10n; updated: L10n; blocks: { h: L10n; p: L10n[] }[] }
+const { title, updated, blocks } = Astro.props;
+---
+<article class="wrap">
+  <h1 class="h1" data-split><T t={title} /></h1>
+  <p class="small"><T t={updated} /></p>
+  <div class="blocks">
+    {
+      blocks.map((b) => (
+        <section>
+          <h2 class="h3"><T t={b.h} /></h2>
+          <div>
+            {b.p.map((p) => <p><span data-lang-es set:html={p.es} /><span data-lang-en lang="en" set:html={p.en} /></p>)}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</article>
+<style>
+  article {
+    padding-block: calc(var(--nav-h) + clamp(3rem, 8vw, 7rem)) var(--sec);
+  }
+  .small {
+    margin-top: 1.25rem;
+  }
+  .blocks {
+    margin-top: clamp(2.5rem, 6vw, 5rem);
+  }
+  section {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr);
+    gap: 0.75rem clamp(1.5rem, 5vw, 5rem);
+    padding-block: 1.9rem;
+    border-top: 1px solid var(--line);
+  }
+  section > div {
+    display: grid;
+    gap: 0.9rem;
+    max-width: 42em;
+    color: var(--soft);
+  }
+  section :global(a) {
+    color: var(--ivory);
+    text-underline-offset: 0.2em;
+    text-decoration-color: var(--coral);
+  }
+  @media (max-width: 760px) {
+    section {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

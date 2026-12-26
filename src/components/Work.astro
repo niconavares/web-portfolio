@@ -1,0 +1,211 @@
+---
+import { work } from '../data/home';
+import { projects } from '../data/projects';
+import Icon from './Icon.astro';
+import Shot from './Shot.astro';
+import T from './T.astro';
+const picks = work.picks.map((s) => projects.find((p) => p.slug === s)!);
+---
+
+<section class="sec" id="proyectos">
+  <div class="wrap">
+    <header>
+      <h2 class="h1" data-split><T t={work.title} /></h2>
+      <p class="lead" data-in><T t={work.lead} /></p>
+    </header>
+
+    <div class="grid" data-work>
+      <div class="screen" aria-hidden="true">
+        <div class="view">
+          {picks.map((p, i) => <div class:list={['pic', { 'is-on': i === 0 }]}><Shot shot={p.shots![0]} sizes="(max-width: 940px) 1px, 46vw" alt="" /></div>)}
+        </div>
+      </div>
+      <ul>
+        {
+          picks.map((p, i) => (
+            <li class:list={{ 'is-on': i === 0 }}>
+              <a href={`/proyectos/${p.slug}/`}>
+                <span class="thumb"><Shot shot={p.shots![0]} sizes="(max-width: 940px) 92vw, 1px" alt="" /></span>
+                <strong class="h2">{p.name.split(' · ')[0]}</strong>
+                <span class="tag"><T t={p.tagline} /></span>
+                <Icon name="arrow" class="arrow" />
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <p class="all" data-in><a class="btn btn-ghost" href="/proyectos/"><T t={work.all} /><Icon name="arrow" /></a></p>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-work]')!;
+  const items = Array.from(root.querySelectorAll('li'));
+  const pics = Array.from(root.querySelectorAll('.pic'));
+  let z = 1;
+  const show = (i: number) => {
+    if (items[i].classList.contains('is-on')) return;
+    items.forEach((el, k) => el.classList.toggle('is-on', k === i));
+    pics.forEach((el, k) => {
+      const on = k === i;
+      if (on) (el as HTMLElement).style.zIndex = String(++z);
+      el.classList.toggle('is-on', on);
+    });
+  };
+  items.forEach((el, i) => {
+    el.addEventListener('pointerenter', () => show(i));
+    el.addEventListener('focusin', () => show(i));
+  });
+</script>
+
+<style>
+  header,
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    gap: 1.6rem clamp(2rem, 5vw, 5rem);
+  }
+  header {
+    align-items: end;
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .grid {
+    align-items: start;
+  }
+  .screen {
+    position: sticky;
+    top: calc(var(--nav-h) + 1.5rem);
+  }
+  .view {
+    position: relative;
+    aspect-ratio: 1.42;
+    border-radius: 7px;
+    overflow: hidden;
+    background: var(--ink-3);
+    box-shadow: 0 60px 90px -60px #000, 0 0 0 1px var(--line);
+  }
+  .pic {
+    position: absolute;
+    inset: 0;
+    clip-path: inset(100% 0 0 0);
+  }
+  .pic.is-on {
+    clip-path: inset(0);
+    animation: wipe 0.85s var(--ease);
+  }
+  .pic :global(img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+  }
+  .pic.is-on :global(img) {
+    animation: zoom 1.3s var(--ease);
+  }
+  li a {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.25rem 1rem;
+    align-items: center;
+    padding: clamp(0.95rem, 1.5vw, 1.3rem) 0;
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+  }
+  li:last-child a {
+    border-bottom: 1px solid var(--line);
+  }
+  strong {
+    color: var(--muted);
+    transition: color 0.3s, transform 0.6s var(--ease);
+  }
+  .tag {
+    grid-row: 2;
+    font-size: 0.97rem;
+    line-height: 1.4;
+    color: var(--muted);
+    transition: transform 0.6s var(--ease);
+  }
+  li :global(.arrow) {
+    grid-area: 1 / 2 / 3 / 3;
+    width: 1.6rem;
+    height: 1.6rem;
+    color: var(--coral);
+    opacity: 0;
+    transform: translateX(-18px);
+    transition: opacity 0.3s, transform 0.6s var(--ease);
+  }
+  .thumb {
+    display: none;
+  }
+  @media (min-width: 941px) {
+    li.is-on strong {
+      color: var(--ivory);
+    }
+    li.is-on :is(strong, .tag) {
+      transform: translateX(0.9rem);
+    }
+    li.is-on :global(.arrow) {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  .all {
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  @keyframes wipe {
+    from {
+      clip-path: inset(100% 0 0 0);
+    }
+  }
+  @keyframes zoom {
+    from {
+      transform: scale(1.18);
+    }
+  }
+  @media (max-width: 940px) {
+    header,
+    .grid {
+      grid-template-columns: 1fr;
+    }
+    .screen {
+      display: none;
+    }
+    ul {
+      display: grid;
+      gap: 2.4rem;
+    }
+    li a,
+    li:last-child a {
+      padding: 0;
+      border: 0;
+    }
+    .thumb {
+      display: block;
+      grid-column: 1 / -1;
+      aspect-ratio: 1.6;
+      margin-bottom: 0.9rem;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 0 0 1px var(--line);
+    }
+    .thumb :global(img) {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 0 0;
+    }
+    strong {
+      color: var(--ivory);
+    }
+    strong,
+    .tag {
+      grid-column: 1 / -1;
+      grid-row: auto;
+    }
+    li :global(.arrow) {
+      display: none;
+    }
+  }
+</style>

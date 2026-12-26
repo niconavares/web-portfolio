@@ -1,12 +1,12 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
-import tailwind from '@astrojs/tailwind';
 
-// Static output — deploys to Vercel with zero config (framework preset "Astro").
 export default defineConfig({
-  // URL de producción en Vercel. Cámbiala si pones dominio propio.
+  // Dirección pública. Es el único sitio que hay que cambiar al poner dominio propio.
   site: 'https://nicolasnavares.vercel.app',
-  integrations: [
-    tailwind({ applyBaseStyles: false }),
-  ],
+  trailingSlash: 'ignore',
+  devToolbar: { enabled: false },
+  build: { inlineStylesheets: 'never' },
+  // Nada incrustado en el HTML: así la política de seguridad puede prohibir el código suelto.
+  vite: { build: { assetsInlineLimit: 0 } },
 });

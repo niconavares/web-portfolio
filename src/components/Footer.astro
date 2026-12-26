@@ -1,0 +1,72 @@
+---
+import { contact } from '../data/site';
+import { legal } from '../data/legal';
+import Icon from './Icon.astro';
+import T from './T.astro';
+const year = new Date().getFullYear();
+---
+
+<footer class="foot">
+  <div class="wrap">
+    <p class="claim h2">
+      <T t={{ es: 'Esta web no usa cookies ni te rastrea.', en: 'This website uses no cookies and doesn’t track you.' }} />
+      <span class="soft"><T t={{ es: 'Pulsa F12 y míralo.', en: 'Press F12 and see.' }} /></span>
+    </p>
+    <div class="cols">
+      <p class="small">© {year} {contact.name}<br />Santa Cruz de Tenerife</p>
+      <ul>
+        <li><a class="link" href="/proyectos/"><T t={{ es: 'Proyectos', en: 'Projects' }} /></a></li>
+        <li><a class="link" href="/perfil/"><T t={{ es: 'Perfil', en: 'Profile' }} /></a></li>
+        <li><a class="link" href="/#contacto"><T t={{ es: 'Contacto', en: 'Contact' }} /></a></li>
+      </ul>
+      <ul>
+        <li><a class="link" href={contact.linkedin} target="_blank" rel="me noopener">LinkedIn <Icon name="out" /></a></li>
+        <li><a class="link" href={contact.github} target="_blank" rel="me noopener">GitHub <Icon name="out" /></a></li>
+        <li><a class="link" href={contact.credly} target="_blank" rel="noopener">Credly <Icon name="out" /></a></li>
+      </ul>
+      <ul>
+        <li><a class="link" href="/privacidad/"><T t={{ es: 'Privacidad', en: 'Privacy' }} /></a></li>
+        {legal.ready && <li><a class="link" href="/aviso-legal/"><T t={{ es: 'Aviso legal', en: 'Legal notice' }} /></a></li>}
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .foot {
+    position: relative;
+    border-top: 1px solid var(--line);
+    padding-block: clamp(3.5rem, 7vw, 6rem) 2.5rem;
+  }
+  .claim {
+    max-width: 21em;
+  }
+  .soft {
+    color: var(--muted);
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: 1fr repeat(3, auto);
+    gap: 2rem clamp(2rem, 6vw, 5.5rem);
+    margin-top: clamp(3rem, 6vw, 5rem);
+    align-items: start;
+  }
+  ul {
+    display: grid;
+    gap: 0.7rem;
+  }
+  .link {
+    font-weight: 400;
+    font-size: 0.97rem;
+    background-size: 0 1px;
+  }
+  .link:hover {
+    background-size: 100% 1px;
+    background-position: 0 100%;
+  }
+  @media (max-width: 760px) {
+    .cols {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

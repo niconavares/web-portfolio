@@ -1,88 +1,71 @@
 ---
 import '../styles/global.css';
+import Footer from '../components/Footer.astro';
+import Nav from '../components/Nav.astro';
+import T from '../components/T.astro';
 import { contact } from '../data/site';
+import font800 from '@fontsource/geist-sans/files/geist-sans-latin-800-normal.woff2?url';
+import font400 from '@fontsource/geist-sans/files/geist-sans-latin-400-normal.woff2?url';
 
 interface Props {
   title?: string;
+  titleEn?: string;
   description?: string;
+  image?: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 const {
-  title = 'Nicolás Navares · Analista SOC / Blue Team',
-  description = 'Portfolio de Nicolás Navares — analista SOC / Blue Team en Santa Cruz de Tenerife. Homelab SOC con Splunk, honeypot T-Pot SOCEmpire con +1M de ataques reales, threat hunting y DFIR.',
+  title = 'Nicolás Navares · Ciberseguridad para empresas en Tenerife',
+  titleEn = 'Nicolás Navares · Cybersecurity for companies in Tenerife',
+  description = 'Reviso la web, el correo y la red de tu empresa antes de que lo haga otro. Comprueba tu web gratis. Analista SOC / Blue Team en Tenerife.',
+  image = '/og.jpg',
+  noindex = false,
+  schema,
 } = Astro.props;
 
-// URLs absolutas derivadas de `site` en astro.config (un único lugar que cambiar).
-const siteUrl = Astro.site ?? new URL('https://nicolasnavares.vercel.app');
-const canonicalURL = new URL(Astro.url.pathname, siteUrl).href;
-const ogImageURL = new URL('/og.png', siteUrl).href;
+const site = Astro.site ?? new URL('https://nicolasnavares.vercel.app');
+const canonical = new URL(Astro.url.pathname, site).href;
+const og = new URL(image, site).href;
 ---
+
 <!doctype html>
-<html lang="es" data-lang="es">
+<html lang="es" data-lang="es" data-title-en={titleEn}>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={contact.name} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#0A0A0C" />
-    <link rel="canonical" href={canonicalURL} />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0b0d10" />
+    <link rel="preload" href={font800} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={font400} as="font" type="font/woff2" crossorigin />
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={contact.name} />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonicalURL} />
-    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={og} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImageURL} />
 
-    <title>{title}</title>
-
-    <!-- Datos estructurados: Persona (SEO / Google Knowledge) -->
-    <script
-      type="application/ld+json"
-      is:inline
-      set:html={JSON.stringify({
-        '@context': 'https://schema.org',
-        '@type': 'Person',
-        name: contact.name,
-        jobTitle: 'Analista SOC / Blue Team',
-        email: `mailto:${contact.email}`,
-        address: { '@type': 'PostalAddress', addressLocality: 'Santa Cruz de Tenerife', addressCountry: 'ES' },
-        url: siteUrl.href,
-        sameAs: [contact.linkedin, contact.github, contact.credly],
-        knowsAbout: ['SOC', 'Blue Team', 'Splunk', 'Elastic Stack', 'Suricata', 'Threat Hunting', 'DFIR', 'MITRE ATT&CK', 'Incident Response'],
-      })}
-    />
-
-    <!-- Idioma inicial antes de pintar, para evitar flash del idioma equivocado. -->
-    <script is:inline>
-      (function () {
-        try {
-          var stored = localStorage.getItem('lang');
-          var lang = stored === 'en' || stored === 'es'
-            ? stored
-            : (navigator.language || 'es').toLowerCase().startsWith('en') ? 'en' : 'es';
-          document.documentElement.setAttribute('data-lang', lang);
-          document.documentElement.setAttribute('lang', lang);
-        } catch (e) {}
-      })();
-    </script>
+    {schema && <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />}
+    <script is:inline src="/idioma.js"></script>
   </head>
   <body>
-    <div class="fx-progress" data-progress aria-hidden="true"></div>
-    <div class="fx-glow" data-cursor-glow aria-hidden="true"></div>
-    <div class="fx-grain" aria-hidden="true"></div>
-    <slot />
+    <a class="skip" href="#contenido"><T t={{ es: 'Saltar al contenido', en: 'Skip to content' }} /></a>
+    <Nav />
+    <main id="contenido"><slot /></main>
+    <Footer />
     <script>
-      import '../scripts/reveal.ts';
-      import '../scripts/fx.ts';
+      import '../scripts/ui.ts';
     </script>
   </body>
 </html>

@@ -1,0 +1,393 @@
+---
+// Una tienda inventada y, debajo, la misma tienda vista por quien quiere entrar.
+// Las dos capas comparten coordenadas (1000 x 700): la lupa es un recorte circular de la segunda.
+import { lens } from '../data/home';
+import T from './T.astro';
+
+const at: Record<string, [number, number]> = {
+  version: [150, 628],
+  admin: [410, 92],
+  cookies: [838, 610],
+  correo: [348, 336],
+  formulario: [470, 600],
+  datos: [620, 452],
+};
+const goods = [
+  { x: 48, name: { es: 'Queso curado', en: 'Aged cheese' }, price: '14,50 €' },
+  { x: 282, name: { es: 'Vino blanco', en: 'White wine' }, price: '9,80 €' },
+  { x: 516, name: { es: 'Mojo rojo', en: 'Red mojo sauce' }, price: '4,20 €' },
+  { x: 750, name: { es: 'Miel de tajinaste', en: 'Tajinaste honey' }, price: '8,90 €' },
+];
+const S = { es: { 'data-lang-es': true }, en: { 'data-lang-en': true } };
+---
+
+<section class="sec" id="fallos">
+  <div class="wrap">
+    <header>
+      <h2 class="h1" data-split><T t={lens.title} /></h2>
+      <p class="lead" data-in><T t={lens.lead} /> <span class="mouse"><T t={lens.how.mouse} /></span><span class="touch"><T t={lens.how.touch} /></span></p>
+    </header>
+
+    <div class="grid" data-lens>
+      <div class="stick">
+        <div class="frame" data-frame>
+          <svg viewBox="0 0 1000 700" class="shop" data-shop aria-hidden="true">
+            <defs>
+              <clipPath id="lupa"><circle data-hole cx={at.version[0]} cy={at.version[1]} r="0" /></clipPath>
+              <pattern id="rejilla" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r="0.9" fill="#ece6d9" opacity=".2" /></pattern>
+              <filter id="borroso"><feGaussianBlur stdDeviation="10" /></filter>
+            </defs>
+
+            <!-- Lo que ve un cliente -->
+            <g class="face">
+              <rect width="1000" height="700" fill="#fbf5e6" />
+              <rect width="1000" height="44" fill="#e6dfcd" />
+              <circle cx="26" cy="22" r="6" fill="#0b0d10" opacity=".18" /><circle cx="46" cy="22" r="6" fill="#0b0d10" opacity=".18" /><circle cx="66" cy="22" r="6" fill="#0b0d10" opacity=".18" />
+              <rect x="150" y="9" width="700" height="26" rx="13" fill="#fbf5e6" />
+              <text x="170" y="27" class="s13 dim">despensa-ejemplo.test</text>
+
+              <text x="48" y="86" class="logo">La Despensa</text>
+              <text x="660" y="84" class="s16"><tspan {...S.es}>Tienda</tspan><tspan {...S.en}>Shop</tspan></text>
+              <text x="740" y="84" class="s16"><tspan {...S.es}>Recetas</tspan><tspan {...S.en}>Recipes</tspan></text>
+              <text x="832" y="84" class="s16"><tspan {...S.es}>Contacto</tspan><tspan {...S.en}>Contact</tspan></text>
+              <path d="M920 70h6l5 18h15l5-13h-23" fill="none" stroke="#1f4d3a" stroke-width="2.4" stroke-linejoin="round" /><circle cx="933" cy="94" r="2.6" fill="#1f4d3a" /><circle cx="945" cy="94" r="2.6" fill="#1f4d3a" />
+
+              <rect x="24" y="112" width="952" height="256" rx="10" fill="#1f4d3a" />
+              <text x="58" y="176" class="big" {...S.es}><tspan x="58">Quesos y vinos de</tspan><tspan x="58" dy="48">aquí, en tu casa mañana.</tspan></text>
+              <text x="58" y="176" class="big" {...S.en}><tspan x="58">Local cheese and wine,</tspan><tspan x="58" dy="48">at your door tomorrow.</tspan></text>
+              <text x="58" y="262" class="s16 cream" {...S.es}>Envío gratis a toda la isla desde 30 €.</text>
+              <text x="58" y="262" class="s16 cream" {...S.en}>Free delivery across the island over €30.</text>
+              <rect x="58" y="300" width="150" height="44" rx="22" fill="#e3a72f" />
+              <text x="133" y="327.5" class="s16 b" text-anchor="middle"><tspan {...S.es}>Ver la tienda</tspan><tspan {...S.en}>Go to shop</tspan></text>
+              <text x="230" y="327.5" class="s16 cream u">hola@despensa-ejemplo.test</text>
+              <!-- bodegón -->
+              <g transform="translate(690 126)">
+                <ellipse cx="130" cy="222" rx="150" ry="13" fill="#12301f" />
+                <path d="M168 60c0-9 3-14 3-26V6h22v28c0 12 3 17 3 26 0 10 14 18 14 44v104a10 10 0 0 1-10 10h-36a10 10 0 0 1-10-10V104c0-26 14-34 14-44Z" fill="#c9d6a3" />
+                <rect x="169" y="0" width="26" height="24" rx="3" fill="#c8452f" /><rect x="154" y="120" width="56" height="58" fill="#fbf5e6" /><path d="M166 140h32M166 150h22" stroke="#1f4d3a" stroke-width="3" />
+                <path d="M-14 178 118 118a14 14 0 0 1 18 13v82H-14Z" fill="#e3a72f" /><path d="M-14 178 136 178v35H-14Z" fill="#f3c65c" />
+                <circle cx="30" cy="195" r="8" fill="#e3a72f" /><circle cx="78" cy="200" r="5" fill="#e3a72f" /><circle cx="106" cy="190" r="9" fill="#e3a72f" /><circle cx="98" cy="150" r="7" fill="#c98d1d" />
+                <circle cx="238" cy="200" r="17" fill="#c8452f" /><circle cx="264" cy="205" r="13" fill="#d9583f" /><path d="M232 184q6-8 13 0" stroke="#7fa15a" stroke-width="4" fill="none" stroke-linecap="round" />
+              </g>
+
+              {goods.map((g) => (
+                <g transform={`translate(${g.x} 388)`}>
+                  <rect width="202" height="106" rx="8" fill="#efe6d0" />
+                  <text x="2" y="130" class="s15"><tspan {...S.es}>{g.name.es}</tspan><tspan {...S.en}>{g.name.en}</tspan></text>
+                  <text x="200" y="130" class="s15 b" text-anchor="end">{g.price}</text>
+                </g>
+              ))}
+              <path d="M104 476v-34l70-32a10 10 0 0 1 14 10v56Z" fill="#e3a72f" /><path d="M104 476v-22h84v22Z" fill="#f3c65c" />
+              <path d="M374 402h16v20c4 6 8 9 8 20v34h-32v-34c0-11 4-14 8-20Z" fill="#c9d6a3" /><rect x="373" y="398" width="18" height="12" rx="2" fill="#1f4d3a" />
+              <path d="M598 422h38v46a8 8 0 0 1-8 8h-22a8 8 0 0 1-8-8Z" fill="#c8452f" /><rect x="595" y="408" width="44" height="15" rx="3" fill="#3c2a1e" />
+              <path d="M826 420h50v44a12 12 0 0 1-12 12h-26a12 12 0 0 1-12-12Z" fill="#d98a1f" /><rect x="822" y="406" width="58" height="15" rx="3" fill="#fbf5e6" stroke="#d6c9a8" />
+
+              <rect y="542" width="1000" height="118" fill="#f0e7d1" />
+              <text x="48" y="588" class="mid" {...S.es}><tspan x="48">Apúntate y te</tspan><tspan x="48" dy="27">avisamos de ofertas</tspan></text>
+              <text x="48" y="588" class="mid" {...S.en}><tspan x="48">Sign up and we’ll</tspan><tspan x="48" dy="27">tell you about offers</tspan></text>
+              <rect x="330" y="560" width="160" height="38" rx="6" fill="#fff" stroke="#d6c9a8" /><text x="344" y="584" class="s15 dim"><tspan {...S.es}>Nombre</tspan><tspan {...S.en}>Name</tspan></text>
+              <rect x="500" y="560" width="150" height="38" rx="6" fill="#fff" stroke="#d6c9a8" /><text x="514" y="584" class="s15 dim"><tspan {...S.es}>Teléfono</tspan><tspan {...S.en}>Phone</tspan></text>
+              <rect x="330" y="608" width="104" height="36" rx="18" fill="#1f4d3a" /><text x="382" y="631" class="s15 cream b" text-anchor="middle"><tspan {...S.es}>Enviar</tspan><tspan {...S.en}>Send</tspan></text>
+              <rect y="660" width="1000" height="40" fill="#1f4d3a" />
+              <text x="48" y="685" class="s13 cream"><tspan {...S.es}>Hecho con WordPress</tspan><tspan {...S.en}>Made with WordPress</tspan></text>
+              <g><rect x="700" y="562" width="276" height="96" rx="8" fill="#0b0d10" /><text x="722" y="596" class="s15 cream"><tspan {...S.es}>Usamos cookies.</tspan><tspan {...S.en}>We use cookies.</tspan></text><rect x="722" y="612" width="76" height="30" rx="15" fill="#fbf5e6" /><text x="760" y="632" class="s13 b" text-anchor="middle"><tspan {...S.es}>Vale</tspan><tspan {...S.en}>OK</tspan></text></g>
+            </g>
+
+            <!-- Lo que ve quien quiere entrar -->
+            <g clip-path="url(#lupa)" class="ray">
+              <rect width="1000" height="700" fill="#0b0d10" /><rect width="1000" height="700" fill="url(#rejilla)" />
+              <g fill="none" stroke="#ece6d9" stroke-opacity=".34" stroke-width="1.4">
+                <rect x="150" y="9" width="700" height="26" rx="13" /><rect x="24" y="112" width="952" height="256" rx="10" /><rect x="58" y="300" width="150" height="44" rx="22" />
+                {goods.map((g) => <rect x={g.x} y="388" width="202" height="106" rx="8" />)}
+                <rect y="542" width="1000" height="118" /><rect x="330" y="608" width="104" height="36" rx="18" /><path d="M58 150h330M58 176h330M58 200h330M58 224h330M48 72h140v18H48Z" />
+              </g>
+              <!-- puerta del dueño -->
+              <text x="170" y="27" class="m15">despensa-ejemplo.test<tspan class="hot">/wp-admin</tspan></text>
+              <g class="flaw"><path d="M356 35v38" /><rect x="306" y="73" width="224" height="76" rx="6" /></g>
+              <text x="326" y="103" class="m18 hot" {...S.es}>¿Contraseña?</text><text x="326" y="103" class="m18 hot" {...S.en}>Password?</text>
+              <text x="326" y="130" class="m15">admin / 123456</text>
+              <!-- correo -->
+              <text x="230" y="327.5" class="m15 u">hola@despensa-ejemplo.test</text>
+              <g class="flaw"><rect x="220" y="306" width="256" height="34" rx="5" /></g>
+              <text x="236" y="288" class="m18 hot" {...S.es}>DMARC: no existe</text><text x="236" y="288" class="m18 hot" {...S.en}>DMARC: missing</text>
+              <text x="236" y="374" class="m15" {...S.es}>enviar como «hola@…» ✓</text><text x="236" y="374" class="m15" {...S.en}>send as “hola@…” ✓</text>
+              <!-- base de datos -->
+              <g class="flaw"><path d="M578 424c0-9 20-15 42-15s42 6 42 15v52c0 9-20 15-42 15s-42-6-42-15Z" /><path d="M578 424c0 9 20 15 42 15s42-6 42-15M578 450c0 9 20 15 42 15s42-6 42-15" /></g>
+              <text x="620" y="394" class="m18 hot" text-anchor="middle" {...S.es}>3306 abierto</text><text x="620" y="394" class="m18 hot" text-anchor="middle" {...S.en}>3306 open</text>
+              <text x="620" y="524" class="m15" text-anchor="middle" {...S.es}>clientes · pedidos</text><text x="620" y="524" class="m15" text-anchor="middle" {...S.en}>customers · orders</text>
+              <!-- formulario -->
+              <g class="flaw"><rect x="330" y="560" width="160" height="38" rx="6" /><rect x="500" y="560" width="150" height="38" rx="6" /></g>
+              <text x="344" y="585" class="m15" {...S.es}>nombre</text><text x="344" y="585" class="m15" {...S.en}>name</text>
+              <text x="514" y="585" class="m15" {...S.es}>teléfono</text><text x="514" y="585" class="m15" {...S.en}>phone</text>
+              <text x="450" y="632" class="m18 hot" {...S.es}>¿para qué?</text><text x="450" y="632" class="m18 hot" {...S.en}>what for?</text>
+              <!-- versión -->
+              <g class="flaw"><rect x="40" y="664" width="222" height="30" rx="5" /></g>
+              <text x="52" y="685" class="m18 hot">WordPress 5.8</text>
+              <text x="52" y="640" class="m15" {...S.es}>publicada en 2021</text><text x="52" y="640" class="m15" {...S.en}>released in 2021</text>
+              <text x="52" y="612" class="m15" {...S.es}>fallos: conocidos</text><text x="52" y="612" class="m15" {...S.en}>flaws: known</text>
+              <!-- cookies -->
+              <g class="flaw"><rect x="700" y="562" width="276" height="96" rx="8" /></g>
+              <text x="726" y="600" class="m18 hot">_ga  _fbp</text>
+              <text x="726" y="632" class="m15" {...S.es}>antes de decir «Vale»</text><text x="726" y="632" class="m15" {...S.en}>before you say “OK”</text>
+            </g>
+
+            <g class="ring" data-ring transform={`translate(${at.version[0]} ${at.version[1]})`}>
+              <circle data-rim r="0" />
+              <path data-ticks d="M0-1V1M0-1V1" />
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <ol class="spots">
+        {
+          lens.spots.map((s, i) => (
+            <li data-spot data-x={at[s.id][0]} data-y={at[s.id][1]} class={i === 0 ? 'is-on' : undefined}>
+              <button type="button"><T t={s.title} /></button>
+              <p><T t={s.text} /></p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-lens]')!;
+  const frame = root.querySelector<HTMLElement>('[data-frame]')!;
+  const svg = root.querySelector<SVGSVGElement>('[data-shop]')!;
+  const hole = root.querySelector('[data-hole]')!;
+  const ring = root.querySelector('[data-ring]')!;
+  const rim = root.querySelector('[data-rim]')!;
+  const spots = Array.from(root.querySelectorAll<HTMLElement>('[data-spot]')).map((el) => ({ el, x: +el.dataset.x!, y: +el.dataset.y! }));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const narrow = matchMedia('(max-width: 940px)');
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+  let on = 0, tour = !calm, held = false;
+  let tx = spots[0].x, ty = spots[0].y, x = tx, y = ty, r = 0;
+  const pick = (i: number, move = true) => {
+    if (move) { tx = spots[i].x; ty = spots[i].y; }
+    if (i === on) return;
+    on = i;
+    spots.forEach((s, k) => s.el.classList.toggle('is-on', k === i));
+  };
+  spots.forEach((s, i) => s.el.addEventListener('click', () => { tour = false; pick(i); }));
+
+  if (fine) {
+    frame.addEventListener('pointermove', (e) => {
+      if (narrow.matches) return;
+      const b = svg.getBoundingClientRect();
+      tour = false;
+      held = true;
+      tx = ((e.clientX - b.left) / b.width) * 1000;
+      ty = ((e.clientY - b.top) / b.height) * 700;
+      const near = spots.map((s, i) => [Math.hypot(s.x - tx, s.y - ty), i]).sort((a, c) => a[0] - c[0])[0];
+      if (near[0] < 150) pick(near[1], false);
+    }, { passive: true });
+    frame.addEventListener('pointerleave', () => { held = false; pick(on); tx = spots[on].x; ty = spots[on].y; });
+  }
+
+  // En móvil manda la lista: el fallo que pasa por el centro de la pantalla es el que se mira.
+  const mid = new IntersectionObserver((en) => {
+    if (!narrow.matches) return;
+    en.forEach((e) => { if (e.isIntersecting) { tour = false; pick(spots.findIndex((s) => s.el === e.target)); } });
+  }, { rootMargin: '-62% 0px -34% 0px' });
+  spots.forEach((s) => mid.observe(s.el));
+
+  let raf = 0, last = 0, next = 0, seen = false;
+  const loop = (now: number) => {
+    raf = 0;
+    if (!seen) return;
+    const dt = Math.min(0.05, last ? (now - last) / 1000 : 0.016);
+    last = now;
+    if (tour && !narrow.matches) {
+      if (!next) next = now + 3600;
+      else if (now > next) { next = now + 3600; pick((on + 1) % spots.length); }
+    }
+    const k = calm ? 1 : 1 - Math.exp(-dt * (held ? 16 : 5.5));
+    x += (tx - x) * k;
+    y += (ty - y) * k;
+    r += (142 - r) * (calm ? 1 : 1 - Math.exp(-dt * 4));
+    hole.setAttribute('cx', x.toFixed(1));
+    hole.setAttribute('cy', y.toFixed(1));
+    hole.setAttribute('r', r.toFixed(1));
+    rim.setAttribute('r', r.toFixed(1));
+    ring.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)})`);
+    if (narrow.matches) {
+      // La cámara sigue a la lupa: en una pantalla pequeña la tienda se ve de cerca.
+      const f = frame.getBoundingClientRect(), w = svg.clientWidth, h = (w * 700) / 1000;
+      const cx = Math.min(0, Math.max(f.width - w, f.width / 2 - (x / 1000) * w));
+      const cy = Math.min(0, Math.max(f.height - h, f.height / 2 - (y / 700) * h));
+      svg.style.transform = `translate3d(${cx.toFixed(1)}px, ${cy.toFixed(1)}px, 0)`;
+    } else svg.style.transform = '';
+    raf = requestAnimationFrame(loop);
+  };
+  new IntersectionObserver((en) => {
+    seen = en[0].isIntersecting;
+    last = 0;
+    if (seen && !raf) raf = requestAnimationFrame(loop);
+  }).observe(frame);
+</script>
+
+<style>
+  .touch {
+    display: none;
+  }
+  @media (max-width: 940px), (hover: none) {
+    .touch {
+      display: inline;
+    }
+    .mouse {
+      display: none;
+    }
+  }
+  header {
+    display: grid;
+    gap: 1.6rem;
+    max-width: 54rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    gap: clamp(2rem, 4.5vw, 4.5rem);
+    align-items: start;
+  }
+  .stick {
+    position: sticky;
+    top: calc(var(--nav-h) + 1.5rem);
+  }
+  .frame {
+    position: relative;
+    overflow: hidden;
+    border-radius: 9px;
+    box-shadow: 0 70px 110px -60px rgb(0 0 0 / 1), 0 0 0 1px rgb(255 255 255 / 0.08);
+  }
+  @media (hover: hover) and (min-width: 941px) {
+    .frame {
+      cursor: none;
+    }
+  }
+  .shop {
+    width: 100%;
+    max-width: none;
+    font-family: var(--sans);
+    fill: #14241c;
+  }
+  .s13 { font-size: 13.5px; }
+  .s15 { font-size: 15.5px; }
+  .s16 { font-size: 16.5px; }
+  .b { font-weight: 700; }
+  .u { text-decoration: underline; text-underline-offset: 4px; }
+  .dim { fill: #6d6a5c; }
+  .cream { fill: #fbf5e6; }
+  .logo { font-size: 29px; font-weight: 800; letter-spacing: -0.05em; fill: #1f4d3a; }
+  .big { font-size: 41px; font-weight: 700; letter-spacing: -0.04em; fill: #fbf5e6; }
+  .mid { font-size: 23px; font-weight: 700; letter-spacing: -0.03em; }
+  .m15,
+  .m18 {
+    font-family: var(--mono);
+    font-weight: 500;
+    fill: #ece6d9;
+  }
+  .m15 { font-size: 16.5px; }
+  .m18 { font-size: 20px; }
+  .hot { fill: #ff5d36; }
+  .flaw {
+    fill: rgb(255 93 54 / 0.12);
+    stroke: #ff5d36;
+    stroke-width: 2.2;
+  }
+  .ring circle {
+    fill: none;
+    stroke: var(--coral);
+    stroke-width: 5;
+  }
+  .ring path {
+    display: none;
+  }
+
+  .spots {
+    display: grid;
+  }
+  .spots li {
+    position: relative;
+    padding: 1.05rem 0 1.05rem 1.5rem;
+    border-left: 2px solid var(--line);
+    cursor: pointer;
+    transition: opacity 0.4s;
+  }
+  .spots li::before {
+    content: '';
+    position: absolute;
+    left: -2px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--coral);
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+    transition: transform 0.6s var(--ease);
+  }
+  .spots li.is-on::before {
+    transform: none;
+  }
+  .spots button {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    text-align: left;
+    color: var(--muted);
+    transition: color 0.3s;
+  }
+  .spots p {
+    margin-top: 0.3rem;
+    font-size: 0.97rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  .spots li:is(.is-on, :hover) button {
+    color: var(--ivory);
+  }
+  .spots li.is-on p {
+    color: #cfc7b8;
+  }
+  @media (max-width: 940px) {
+    .grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .stick {
+      z-index: 2;
+      top: 0;
+      margin-inline: calc(var(--gut) * -1);
+      padding: calc(var(--nav-h) + 0.25rem) var(--gut) 1rem;
+      background: linear-gradient(var(--ink) 92%, transparent);
+    }
+    .frame {
+      height: min(44svh, 24rem);
+    }
+    .shop {
+      width: max(215%, 62rem);
+      will-change: transform;
+    }
+    .spots li {
+      padding-block: 1.6rem;
+    }
+    .spots li:last-child {
+      margin-bottom: 14svh;
+    }
+    .spots button {
+      font-size: 1.3rem;
+    }
+  }
+  @media (max-width: 940px) and (min-width: 600px) {
+    .shop {
+      width: 140%;
+    }
+  }
+</style>

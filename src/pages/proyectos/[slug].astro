@@ -1,0 +1,305 @@
+---
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Shot from '../../components/Shot.astro';
+import T from '../../components/T.astro';
+import { kinds, projects } from '../../data/projects';
+
+export function getStaticPaths() {
+  return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length] } }));
+}
+const { p, next } = Astro.props;
+const shots = p.shots ?? [];
+---
+
+<Base
+  title={`${p.name} · Nicolás Navares`}
+  titleEn={`${p.name} · Nicolás Navares`}
+  description={`${p.tagline.es}. ${p.meta.es}. Proyecto de Nicolás Navares, analista de ciberseguridad en Tenerife.`.slice(0, 158)}
+>
+  <article class="wrap">
+    <header>
+      <p data-in><a class="link back" href="/proyectos/"><Icon name="arrow" /><T t={{ es: 'Todos los proyectos', en: 'All projects' }} /></a></p>
+      <h1 class="giant" data-split>{p.name}</h1>
+      <p class="h2 tagline" data-in><T t={p.tagline} /></p>
+    </header>
+
+    <div class="body">
+      <aside data-in>
+        <dl>
+          <div><dt><T t={{ es: 'Tipo', en: 'Type' }} /></dt><dd><T t={kinds[p.kind]} /></dd></div>
+          <div><dt><T t={{ es: 'Contexto', en: 'Context' }} /></dt><dd><T t={p.meta} /></dd></div>
+          <div><dt><T t={{ es: 'Con qué', en: 'Built with' }} /></dt><dd class="stack">{p.stack.join(', ')}</dd></div>
+        </dl>
+        {p.link && <a class="btn" href={p.link.href} target="_blank" rel="noopener"><T t={p.link.label} /><Icon name="arrow" /></a>}
+        {p.github && <a class="btn btn-ghost" href={p.github} target="_blank" rel="noopener"><T t={{ es: 'Ver en GitHub', en: 'See on GitHub' }} /><Icon name="out" /></a>}
+      </aside>
+      <div class="text">{p.bullets.map((b) => <p data-in><T t={b} /></p>)}</div>
+    </div>
+
+    {
+      shots.length > 0 && (
+        <ul class="shots" data-shots>
+          {shots.map((s, i) => (
+            <li class:list={{ tall: s.h / s.w > 1.15 }} data-in>
+              <button type="button" data-open={i} style={i === 0 ? `view-transition-name:p-${p.slug}` : undefined}>
+                <Shot shot={s} sizes="(max-width: 760px) 92vw, 80vw" eager={i === 0} />
+                <span class="sr"><T t={{ es: 'Ampliar', en: 'Enlarge' }} /></span>
+              </button>
+              <p class="small"><T t={s.caption} /></p>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </article>
+
+  <a class="next" href={`/proyectos/${next.slug}/`}>
+    <span class="wrap">
+      <span><T t={{ es: 'Siguiente', en: 'Next' }} /></span>
+      <strong class="giant">{next.name.split(' · ')[0]}</strong>
+      <Icon name="arrow" />
+    </span>
+  </a>
+
+  {
+    shots.length > 0 && (
+      <dialog class="box" data-box>
+        <img src="/favicon.svg" alt="" data-big />
+        <p class="small" data-cap></p>
+        <div class="tools">
+          <button type="button" data-prev><Icon name="arrow" /><span class="sr"><T t={{ es: 'Anterior', en: 'Previous' }} /></span></button>
+          <button type="button" data-next><Icon name="arrow" /><span class="sr"><T t={{ es: 'Siguiente', en: 'Next' }} /></span></button>
+          <button type="button" data-close><Icon name="close" /><span class="sr"><T t={{ es: 'Cerrar', en: 'Close' }} /></span></button>
+        </div>
+      </dialog>
+    )
+  }
+</Base>
+
+<script>
+  const box = document.querySelector<HTMLDialogElement>('[data-box]');
+  if (box) {
+    const items = Array.from(document.querySelectorAll('[data-shots] li'));
+    const big = box.querySelector<HTMLImageElement>('[data-big]')!;
+    const cap = box.querySelector('[data-cap]')!;
+    let at = 0;
+    const show = (i: number) => {
+      at = (i + items.length) % items.length;
+      const img = items[at].querySelector('img')!;
+      big.src = img.srcset.split(', ').pop()!.split(' ')[0];
+      big.alt = img.alt;
+      big.width = img.width;
+      big.height = img.height;
+      cap.innerHTML = items[at].querySelector('p')!.innerHTML;
+    };
+    items.forEach((li, i) => li.querySelector('button')!.addEventListener('click', () => { show(i); box.showModal(); }));
+    box.querySelector('[data-prev]')!.addEventListener('click', () => show(at - 1));
+    box.querySelector('[data-next]')!.addEventListener('click', () => show(at + 1));
+    box.querySelector('[data-close]')!.addEventListener('click', () => box.close());
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+    box.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') show(at - 1);
+      if (e.key === 'ArrowRight') show(at + 1);
+    });
+    if (items.length < 2) box.querySelectorAll<HTMLElement>('[data-prev],[data-next]').forEach((b) => (b.hidden = true));
+  }
+</script>
+
+<style>
+  article {
+    padding-top: calc(var(--nav-h) + clamp(2rem, 5vw, 4rem));
+  }
+  .back :global(svg) {
+    transform: rotate(180deg);
+  }
+  .link.back:hover :global(svg) {
+    transform: rotate(180deg) translateX(4px);
+  }
+  .giant {
+    font-size: clamp(2.7rem, 8.6vw, 8.2rem);
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    line-height: 0.92;
+    margin-top: 1.75rem;
+    overflow-wrap: break-word;
+  }
+  .tagline {
+    margin-top: 1.5rem;
+    max-width: 24em;
+    color: var(--coral);
+  }
+  .body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    margin-top: clamp(3rem, 7vw, 6rem);
+  }
+  aside {
+    display: grid;
+    gap: 0.8rem;
+    align-content: start;
+    justify-items: start;
+  }
+  dl {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+  dl > div {
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--line);
+  }
+  dt {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  dd {
+    line-height: 1.45;
+  }
+  .text {
+    display: grid;
+    gap: 1.5rem;
+    align-content: start;
+    font-size: clamp(1.12rem, 1.5vw, 1.4rem);
+    line-height: 1.55;
+    max-width: 36em;
+  }
+  .text p {
+    overflow-wrap: break-word;
+  }
+  .text p + p {
+    color: var(--soft);
+  }
+  .shots {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(1.75rem, 3vw, 3rem) clamp(1.25rem, 2.4vw, 2.25rem);
+    align-items: start;
+    margin-top: clamp(3.5rem, 8vw, 7rem);
+  }
+  .shots li:first-child:not(.tall) {
+    grid-column: 1 / -1;
+  }
+  .shots button {
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 7px;
+    box-shadow: 0 0 0 1px var(--line);
+    cursor: zoom-in;
+  }
+  .shots :global(img) {
+    width: 100%;
+    max-height: 82svh;
+    object-fit: cover;
+    object-position: 0 0;
+    transition: transform 1.2s var(--ease);
+  }
+  .shots button:hover :global(img) {
+    transform: scale(1.02);
+  }
+  .shots .small {
+    margin-top: 0.8rem;
+  }
+
+  .next {
+    display: block;
+    margin-top: var(--sec);
+    padding-block: clamp(3rem, 7vw, 6rem);
+    border-top: 1px solid var(--line);
+    text-decoration: none;
+    background: linear-gradient(var(--coral), var(--coral)) 0 100% / 100% 0 no-repeat;
+    transition: background-size 0.6s var(--ease), color 0.3s;
+  }
+  .next:is(:hover, :focus-visible) {
+    background-size: 100% 100%;
+    color: var(--ink);
+  }
+  .next > span {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 0 2rem;
+  }
+  .next .giant {
+    grid-row: 2;
+    margin-top: 0.4rem;
+  }
+  .next :global(svg) {
+    grid-row: 2;
+    width: clamp(2.4rem, 6vw, 5.5rem);
+    height: auto;
+    transition: transform 0.7s var(--ease);
+  }
+  .next:hover :global(svg) {
+    transform: translateX(12px);
+  }
+
+  .box {
+    width: min(96vw, 110rem);
+    max-width: none;
+    max-height: 96svh;
+    margin: auto;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--ivory);
+    overflow: visible;
+  }
+  .box::backdrop {
+    background: rgb(6 7 9 / 0.93);
+  }
+  .box[open] {
+    display: grid;
+    justify-items: center;
+    gap: 0.9rem;
+    animation: open 0.5s var(--ease);
+  }
+  .box img {
+    width: auto;
+    max-height: 82svh;
+    border-radius: 5px;
+  }
+  .tools {
+    display: flex;
+    gap: 0.5rem;
+  }
+  .tools button {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 1px solid var(--line-2);
+    border-radius: var(--r);
+    transition: background-color 0.25s, color 0.25s;
+  }
+  .tools button[hidden] {
+    display: none;
+  }
+  .tools button:hover {
+    background: var(--ivory);
+    color: var(--ink);
+  }
+  .tools :global(svg) {
+    width: 1.3rem;
+    height: 1.3rem;
+  }
+  .tools [data-prev] :global(svg) {
+    transform: rotate(180deg);
+  }
+  @keyframes open {
+    from {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+  }
+  @media (max-width: 760px) {
+    .body,
+    .shots {
+      grid-template-columns: 1fr;
+    }
+    aside {
+      order: 1;
+    }
+  }
+</style>

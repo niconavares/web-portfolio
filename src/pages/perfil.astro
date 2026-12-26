@@ -1,0 +1,680 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import T from '../components/T.astro';
+import { about, contact, contactCta, education, experience, skills, type L10n } from '../data/site';
+
+const mail = `mailto:${contact.email}?subject=${encodeURIComponent('Oferta para analista SOC / Blue Team')}`;
+const ready: L10n[] = [
+  { es: 'SOC L1 y Blue Team', en: 'SOC L1 and Blue Team' },
+  { es: 'En remoto desde Tenerife', en: 'Remote from Tenerife' },
+  { es: 'Turnos 24/7', en: '24/7 shifts' },
+  { es: 'Incorporación inmediata', en: 'Immediate start' },
+];
+const proof: { n: string; nEn?: string; text: L10n; slug: string }[] = [
+  { n: '1.132.000', nEn: '1,132,000', text: { es: 'ataques reales capturados y analizados', en: 'real attacks captured and analysed' }, slug: 'socempire' },
+  { n: '98 de 101', nEn: '98 of 101', text: { es: 'muestras de malware detectadas con 1.641 reglas YARA', en: 'malware samples detected with 1,641 YARA rules' }, slug: 'malware-yara' },
+  { n: '28', text: { es: 'retos forenses resueltos sobre un disco Windows', en: 'forensic challenges solved on a Windows disk' }, slug: 'analisis-forense' },
+  { n: '6', text: { es: 'vías distintas hasta root en una auditoría de caja negra', en: 'different paths to root in a black-box audit' }, slug: 'metasploitable' },
+];
+const boot = education.bootcampFeatured;
+const paras = (t: string) => t.split(/(?<=\.) (?=Trabajo con|Aporto|I work|I also)/);
+const summary = { es: paras(about.es), en: paras(about.en) };
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  mainEntity: {
+    '@type': 'Person',
+    name: contact.name,
+    jobTitle: 'Analista SOC / Blue Team',
+    url: Astro.site!.href,
+    email: `mailto:${contact.email}`,
+    address: { '@type': 'PostalAddress', addressLocality: 'Santa Cruz de Tenerife', addressCountry: 'ES' },
+    sameAs: [contact.linkedin, contact.github, contact.credly],
+    knowsAbout: skills.flatMap((s) => s.tags),
+  },
+};
+---
+
+<Base
+  title="Nicolás Navares · Analista SOC y Blue Team"
+  titleEn="Nicolás Navares · SOC and Blue Team analyst"
+  description="Analista SOC / Blue Team en Tenerife, en remoto y con incorporación inmediata. Experiencia, formación, certificados y proyectos con datos reales."
+  schema={schema}
+>
+  <section class="hero">
+    <div class="wrap paper-head" aria-hidden="true">
+      <p class="who">{contact.name}</p>
+      <p class="job"><T t={{ es: 'Analista SOC y Blue Team', en: 'SOC and Blue Team analyst' }} /></p>
+      <p>
+        {contact.email} · {contact.linkedin.replace('https://', '')} · {contact.github.replace('https://', '')}<br />
+        Santa Cruz de Tenerife · {contact.credly.replace('https://', '')}
+      </p>
+    </div>
+    <div class="wrap grid">
+      <div class="copy">
+        <h1 class="giant" data-split><T t={{ es: 'Analista SOC', en: 'SOC and' }} /><br /><T t={{ es: 'y Blue Team', en: 'Blue Team analyst' }} /></h1>
+        <p class="lead" data-in>
+          <T t={{ es: 'Monto la infraestructura, la ataco y la defiendo yo mismo. Y después lo explico para que se entienda.', en: 'I build the infrastructure, attack it and defend it myself. Then I explain it so people understand.' }} />
+        </p>
+        <ul class="ready" data-in>{ready.map((r) => <li><Icon name="check" /><T t={r} /></li>)}</ul>
+        <p class="go" data-in>
+          <a class="btn" href={mail}><T t={{ es: 'Escribirme', en: 'Write to me' }} /><Icon name="mail" /></a>
+          <button class="btn btn-ghost" type="button" data-print><T t={{ es: 'Guardar en PDF', en: 'Save as PDF' }} /><Icon name="down" /></button>
+          <a class="link" href={contact.linkedin} target="_blank" rel="me noopener">LinkedIn <Icon name="out" /></a>
+        </p>
+      </div>
+      <canvas class="face" data-dots width="997" height="874" role="img" aria-label="Retrato de Nicolás Navares hecho con puntos"></canvas>
+    </div>
+  </section>
+
+  <section class="on-paper proof">
+    <ul class="wrap">
+      {
+        proof.map((p) => (
+          <li data-in>
+            <a href={`/proyectos/${p.slug}/`}>
+              <b><T t={{ es: p.n, en: p.nEn ?? p.n }} /></b>
+              <span><T t={p.text} /></span>
+              <Icon name="arrow" />
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="wrap block">
+    <h2 class="h1" data-split><T t={{ es: 'En pocas palabras', en: 'In short' }} /></h2>
+    <div class="body summary" data-in>
+      <div data-lang-es>{summary.es.map((p) => <p>{p}</p>)}</div>
+      <div data-lang-en lang="en">{summary.en.map((p) => <p>{p}</p>)}</div>
+    </div>
+  </section>
+
+  <section class="wrap block">
+    <h2 class="h1" data-split><T t={{ es: 'Experiencia', en: 'Experience' }} /></h2>
+    <ol class="body jobs">
+      {
+        experience.map((e) => (
+          <li data-in>
+            <p class="when"><T t={e.period} /></p>
+            <div>
+              <h3 class="h3"><T t={e.role} /></h3>
+              <p class="org">{e.org}</p>
+              <p class="what"><T t={e.body} /></p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <section class="wrap block">
+    <h2 class="h1" data-split><T t={{ es: 'Con qué trabajo', en: 'What I work with' }} /></h2>
+    <dl class="body skills">
+      {skills.map((s) => <div data-in><dt class="h3"><T t={s.title} /></dt><dd>{s.tags.map((t, i) => <><span>{t}</span>{i < s.tags.length - 1 && ' '}</>)}</dd></div>)}
+    </dl>
+  </section>
+
+  <section class="wrap block">
+    <h2 class="h1" data-split><T t={{ es: 'Formación', en: 'Training' }} /></h2>
+    <div class="body study">
+      <article class="boot" data-in>
+        <h3 class="h2">{boot.title}</h3>
+        <p class="org">{boot.org} · {education.bootcamp.period}</p>
+        <p><T t={boot.lead} /></p>
+        <ul class="facts">{boot.facts.map((f) => <li><b>{f.value}</b><span><T t={f.label} /></span></li>)}</ul>
+        <p class="mods">{boot.modules.join(' · ')}</p>
+        <p class="small"><T t={boot.extras} /></p>
+      </article>
+
+      <h3 class="h2" data-in><T t={{ es: 'Certificados', en: 'Certificates' }} /></h3>
+      <ul class="certs">
+        {
+          education.certs.map((c) => (
+            <li class:list={{ soon: !c.done }} data-in>
+              <Icon name={c.done ? 'check' : 'plus'} />
+              <div>
+                <strong>{c.name}</strong>
+                <p><T t={c.status} /></p>
+                {c.detail.es && <p class="small"><T t={c.detail} /></p>}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="two">
+        <div data-in>
+          <h3 class="h3"><T t={{ es: education.previousTraining.title, en: education.previousTraining.titleEn }} /></h3>
+          <p class="org">{education.previousTraining.period}</p>
+          <p class="small"><T t={education.previousTraining.detail} /></p>
+        </div>
+        <div data-in>
+          <h3 class="h3"><T t={{ es: 'Insignias verificables', en: 'Verifiable badges' }} /></h3>
+          {education.badges.groups.map((g) => <p class="small"><strong>{g.org}.</strong> {g.items}</p>)}
+          <p><a class="link" href={contact.credly} target="_blank" rel="noopener"><T t={{ es: 'Validarlas en Credly', en: 'Validate them on Credly' }} /> <Icon name="out" /></a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="end">
+    <div class="wrap">
+      <h2 class="giant" data-split><T t={{ es: '¿Hablamos?', en: 'Shall we talk?' }} /></h2>
+      <p class="lead" data-in><T t={contactCta.sub} /></p>
+      <p class="go" data-in>
+        <a class="btn btn-ink" href={mail}>{contact.email}<Icon name="mail" /></a>
+        <a class="link" href="/proyectos/"><T t={{ es: 'Ver los proyectos', en: 'See the projects' }} /> <Icon name="arrow" /></a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import '../scripts/dots.ts';
+  document.querySelector('[data-print]')!.addEventListener('click', () => print());
+</script>
+
+<style>
+  .paper-head {
+    display: none; /* solo sale al guardar en PDF */
+  }
+  .giant {
+    font-size: clamp(3rem, 8.6vw, 8.4rem);
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    line-height: 0.9;
+  }
+  .hero {
+    position: relative;
+    overflow: clip;
+    padding-top: calc(var(--nav-h) + clamp(2.5rem, 6vw, 5rem));
+  }
+  .hero .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 2rem;
+  }
+  .copy {
+    position: relative;
+    z-index: 1;
+    padding-bottom: clamp(3.5rem, 8vw, 7rem);
+  }
+  .hero .giant {
+    font-size: clamp(3rem, 7.7vw, 7.4rem);
+  }
+  .hero .lead {
+    margin-top: 1.75rem;
+    max-width: 28em;
+  }
+  .face {
+    width: 128%;
+    max-width: none;
+    height: auto;
+    aspect-ratio: 997 / 874;
+    margin-left: -16%;
+    -webkit-mask-image: linear-gradient(#000 78%, transparent);
+    mask-image: linear-gradient(#000 78%, transparent);
+  }
+  .ready {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    gap: 0.55rem 2.25rem;
+    margin-top: 2rem;
+    font-weight: 500;
+  }
+  .ready li {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .ready :global(svg),
+  .certs :global(svg) {
+    width: 1.15rem;
+    height: 1.15rem;
+    color: var(--coral);
+    stroke-width: 2.6;
+  }
+  .go {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 1.25rem;
+    margin-top: 2.5rem;
+  }
+
+  .proof ul {
+    display: grid;
+    grid-template-columns: 1.5fr 1.2fr 0.95fr 0.95fr;
+  }
+  .proof a {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.7rem;
+    height: 100%;
+    padding: clamp(1.75rem, 3vw, 3rem) 1.5rem 3.75rem 0;
+    text-decoration: none;
+    line-height: 1.4;
+  }
+  .proof b {
+    font-size: clamp(2rem, 3.7vw, 3.7rem);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 1;
+    white-space: nowrap;
+    transition: color 0.3s;
+  }
+  .proof span {
+    max-width: 17em;
+  }
+  .proof :global(svg) {
+    position: absolute;
+    left: 0;
+    bottom: 1.6rem;
+    width: 1.4rem;
+    height: 1.4rem;
+    color: var(--coral-ink);
+    transition: transform 0.5s var(--ease);
+  }
+  .proof a:hover b {
+    color: var(--coral-ink);
+  }
+  .proof a:hover :global(svg) {
+    transform: translateX(8px);
+  }
+
+  .block {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+    gap: clamp(1.75rem, 5vw, 5rem);
+    padding-block: clamp(4.5rem, 9vw, 8rem) 0;
+    align-items: start;
+  }
+  .block > h2 {
+    font-size: clamp(2rem, 3.9vw, 3.6rem);
+  }
+  @media (min-width: 941px) {
+    .block > h2 {
+      position: sticky;
+      top: calc(var(--nav-h) + 1.5rem);
+    }
+  }
+  .summary {
+    font-size: clamp(1.1rem, 1.4vw, 1.28rem);
+    line-height: 1.6;
+  }
+  .summary p + p {
+    margin-top: 1.2rem;
+    color: var(--soft);
+  }
+  .jobs li {
+    display: grid;
+    grid-template-columns: 9.5rem 1fr;
+    gap: 0.4rem 1.75rem;
+    padding-block: 1.75rem;
+    border-top: 1px solid var(--line);
+  }
+  .jobs li:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .when {
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+  .org {
+    margin-top: 0.25rem;
+    color: var(--coral);
+    font-weight: 500;
+  }
+  .what {
+    margin-top: 0.8rem;
+    color: var(--soft);
+  }
+  .skills > div {
+    display: grid;
+    grid-template-columns: 13rem 1fr;
+    gap: 0.6rem 1.75rem;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
+  }
+  .skills > div:first-child {
+    padding-top: 0;
+    border-top: 0;
+  }
+  .skills dd {
+    font-size: 1.08rem;
+    line-height: 1.7;
+  }
+  .skills dd span {
+    display: inline-block;
+    margin-right: 1.1rem;
+    white-space: nowrap;
+  }
+  .study {
+    display: grid;
+    gap: 2rem;
+  }
+  .boot {
+    display: grid;
+    gap: 1.1rem;
+    padding: clamp(1.5rem, 3vw, 2.75rem);
+    background: var(--ink-2);
+    border-left: 4px solid var(--coral);
+    border-radius: 0 6px 6px 0;
+  }
+  .boot .org {
+    margin-top: -0.6rem;
+  }
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .facts li {
+    display: grid;
+    font-size: 0.93rem;
+    color: var(--muted);
+    line-height: 1.35;
+  }
+  .facts b {
+    font-size: 1.7rem;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+    color: var(--ivory);
+  }
+  .mods {
+    line-height: 1.7;
+  }
+  .certs {
+    display: grid;
+    border-bottom: 1px solid var(--line);
+  }
+  .certs li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    padding-block: 1.15rem;
+    border-top: 1px solid var(--line);
+  }
+  .certs :global(svg) {
+    margin-top: 0.3rem;
+  }
+  .certs strong {
+    font-size: 1.12rem;
+    letter-spacing: -0.015em;
+  }
+  .certs .small {
+    margin-top: 0.2rem;
+  }
+  .soon {
+    color: var(--muted);
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem clamp(1.5rem, 4vw, 3.5rem);
+  }
+  .two .small,
+  .two .link {
+    margin-top: 0.8rem;
+  }
+  .end {
+    margin-top: var(--sec);
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+    background: var(--coral);
+    color: var(--ink);
+  }
+  .end .lead {
+    margin-top: 1.5rem;
+    color: var(--ink);
+  }
+  .end :is(.link:hover) {
+    color: var(--ink);
+  }
+  .end :focus-visible {
+    outline-color: var(--ink);
+  }
+  @media (max-width: 940px) {
+    .block,
+    .hero .grid {
+      grid-template-columns: 1fr;
+    }
+    .copy {
+      padding-bottom: 0;
+    }
+    .hero .giant {
+      font-size: clamp(2.4rem, 14.4vw, 7rem);
+    }
+    .face {
+      width: 118%;
+      margin-left: -6%;
+    }
+    .proof ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 620px) {
+    .proof ul,
+    .two,
+    .jobs li,
+    .skills > div {
+      grid-template-columns: 1fr;
+    }
+    .proof li + li a {
+      border-top: 1px solid var(--line-ink);
+    }
+    .facts {
+      grid-template-columns: 1fr 1fr;
+    }
+    .ready {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  /* Al guardar en PDF sale un currículum limpio, en blanco. */
+  @media print {
+    @page {
+      size: A4;
+      margin: 11mm 14mm;
+    }
+    :global(html) {
+      color-scheme: light;
+      font-size: 13px;
+    }
+    :global(body) {
+      font-size: 9.1pt !important;
+      line-height: 1.36 !important;
+      background: #fff !important;
+      color: #14171c !important;
+    }
+    :global(.nav),
+    :global(.menu),
+    :global(.foot),
+    :global(.skip),
+    .face,
+    .go,
+    .hero h1,
+    .hero .lead,
+    .proof :global(svg),
+    .end,
+    .two .link,
+    .facts {
+      display: none !important;
+    }
+    .wrap {
+      max-width: none;
+      padding: 0;
+    }
+    .paper-head {
+      display: block;
+      margin-bottom: 4mm;
+      font-size: 9pt;
+      color: #444;
+    }
+    .who {
+      font-size: 24pt;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 1.05;
+      color: #14171c;
+    }
+    .job {
+      margin: 1mm 0 2.5mm;
+      font-size: 13pt;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #b93412;
+    }
+    .hero,
+    .copy {
+      padding: 0 !important;
+    }
+    .hero .grid,
+    .block {
+      display: block;
+    }
+    .ready {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0 6mm;
+      margin: 0 0 4mm;
+      font-size: 9.6pt;
+    }
+    .proof {
+      background: none;
+    }
+    .proof ul {
+      grid-template-columns: repeat(4, 1fr);
+      padding-block: 3mm;
+      border-block: 0.5pt solid #ccc;
+    }
+    .proof a {
+      padding: 0 4mm 0 0;
+      gap: 0.5mm;
+      border: 0 !important;
+      font-size: 8.6pt;
+      line-height: 1.3;
+    }
+    .proof b {
+      font-size: 14pt;
+    }
+    .block {
+      padding: 0;
+      margin: 4.5mm 0 0;
+    }
+    .block > h2 {
+      position: static;
+      margin-bottom: 2.5mm;
+      padding-bottom: 1mm;
+      font-size: 14pt;
+      letter-spacing: -0.03em;
+      border-bottom: 1.2pt solid #ff5d36;
+      break-after: avoid;
+    }
+    h3 {
+      break-after: avoid;
+    }
+    .h2,
+    .h3 {
+      font-size: 10.2pt;
+      letter-spacing: -0.015em;
+    }
+    .jobs li,
+    .certs li,
+    .skills > div {
+      padding-block: 1.45mm;
+      border-color: #ddd;
+      break-inside: avoid;
+    }
+    .jobs li {
+      grid-template-columns: 30mm 1fr;
+      gap: 0 4mm;
+    }
+    .skills > div {
+      grid-template-columns: 38mm 1fr;
+      gap: 0 4mm;
+    }
+    .what {
+      margin-top: 1mm;
+    }
+    .summary,
+    .summary p + p,
+    .skills dd,
+    .certs strong {
+      font-size: 9.1pt;
+      line-height: 1.4;
+    }
+    .summary p + p {
+      margin-top: 1.5mm;
+    }
+    .study {
+      gap: 2.6mm;
+    }
+    .boot {
+      gap: 1.5mm;
+      padding: 0 0 0 4mm;
+      background: none;
+      border-width: 2pt;
+      break-inside: avoid;
+    }
+    .boot .org {
+      margin-top: 0;
+    }
+    .lead,
+    .small,
+    .what,
+    .when,
+    .soon,
+    .summary p + p {
+      color: #444 !important;
+    }
+    .small,
+    .what,
+    .when {
+      font-size: 8.6pt;
+      line-height: 1.36;
+    }
+    .org {
+      margin-top: 0.3mm;
+      color: #b93412;
+    }
+    .certs li {
+      gap: 3mm;
+    }
+    .certs li p {
+      display: inline;
+      margin-right: 1.5mm;
+    }
+    .certs strong {
+      display: block;
+    }
+    .two {
+      grid-template-columns: 1fr 1.3fr;
+      gap: 6mm;
+      break-inside: avoid;
+    }
+    .two .small {
+      margin-top: 1.2mm;
+    }
+    :global(.js [data-in]),
+    :global(.js [data-split]) {
+      opacity: 1 !important;
+      transform: none !important;
+      visibility: visible !important;
+    }
+    :global(.w),
+    :global(.w > span) {
+      display: inline !important;
+      transform: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+  }
+</style>
