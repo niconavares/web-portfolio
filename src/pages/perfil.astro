@@ -64,7 +64,7 @@ const schema = {
           <a class="link" href={contact.linkedin} target="_blank" rel="me noopener">LinkedIn <Icon name="out" /></a>
         </p>
       </div>
-      <canvas class="face" data-dots width="997" height="874" role="img" aria-label="Retrato de Nicolás Navares hecho con puntos"></canvas>
+      <img class="face" src="/nico_cutout.webp" alt="Retrato de Nicolás Navares" width="997" height="874" fetchpriority="high" decoding="async" />
     </div>
   </section>
 
@@ -173,7 +173,6 @@ const schema = {
 </Base>
 
 <script>
-  import '../scripts/dots.ts';
   document.querySelector('[data-print]')!.addEventListener('click', () => print());
 </script>
 
@@ -216,8 +215,11 @@ const schema = {
     height: auto;
     aspect-ratio: 997 / 874;
     margin-left: -16%;
-    -webkit-mask-image: linear-gradient(#000 78%, transparent);
-    mask-image: linear-gradient(#000 78%, transparent);
+    filter: grayscale(1) contrast(1.08) brightness(1.05) sepia(0.12); /* el mismo retrato que la portada */
+    -webkit-mask-image: linear-gradient(to bottom, #000 74%, transparent 99%), linear-gradient(to left, transparent, #000 9%);
+    mask-image: linear-gradient(to bottom, #000 74%, transparent 99%), linear-gradient(to left, transparent, #000 9%);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
   }
   .ready {
     display: grid;
