@@ -1,5 +1,5 @@
 // Textos de la portada. No inventar datos: cada cifra tiene su origen.
-//  · Totales del servidor trampa: informe de SOCEmpire (github.com/niconavares/Proyecto-Final-Bootcamp-KEEPCODING).
+//  · Totales del servidor trampa: informe de SOCEmpire (github.com/niconavares/tpot-honeypot-analysis).
 //  · Muestra de 10.000 registros y sesión be56ade6a502: contadas en cowrie.json, el fichero en bruto del mismo repositorio.
 //  · Técnicas: MITRE ATT&CK Enterprise v20.2 (diciembre de 2026).
 import type { L10n } from './site';
@@ -59,13 +59,13 @@ export const stage = {
   sample: {
     title: t('Me quedé con 10.000 registros.', 'I kept 10,000 records.'),
     text: t(
-      'De dos días distintos, para estudiarlos a fondo. Ahora cada punto es un registro. En naranja, las 85 veces que alguien acertó la contraseña.',
-      'From two different days, to study them closely. Now each dot is one record. In orange, the 85 times someone got the password right.',
+      'De dos días distintos, para estudiarlos a fondo. Ahora cada punto es un registro. En naranja, las 85 veces que alguien consiguió entrar.',
+      'From two different days, to study them closely. Now each dot is one record. In orange, the 85 times someone got in.',
     ),
   },
   /** Sesiones de la muestra. El número baja a la vez que caen los puntos. */
   funnel: [
-    { n: 85, label: t('veces acertaron la contraseña.', 'times they got the password right.') },
+    { n: 85, label: t('veces consiguieron entrar.', 'times they got in.') },
     { n: 47, label: t('escribieron alguna orden.', 'typed a command.') },
     { n: 39, label: t('se dejaron una llave para volver.', 'left themselves a key to come back.') },
     { n: 1, label: t('trajo un minero de criptomonedas.', 'brought a cryptocurrency miner.') },
@@ -381,9 +381,9 @@ export const tactics: { id: string; name: L10n; n: number }[] = [
 /** `lab`: la he ejecutado yo, en laboratorio o con permiso. Si no, la he visto en un ataque o en una muestra. */
 export type Technique = { id: string; name: string; in: string[]; proof: L10n; slug: string; lab?: boolean };
 export const techniques: Technique[] = [
-  { id: 'T1595', name: 'Active Scanning', in: ['TA0043'], lab: true, slug: 'bug-bounty', proof: t('Reconocimiento dentro del programa público de UPS en HackerOne: 76 subdominios activos revisados.', 'Reconnaissance within UPS’s public programme on HackerOne: 76 active subdomains checked.') },
-  { id: 'T1590', name: 'Gather Victim Network Information', in: ['TA0043'], lab: true, slug: 'bug-bounty', proof: t('En el mismo programa: 2.568 subdominios localizados.', 'In the same programme: 2,568 subdomains found.') },
-  { id: 'T1078', name: 'Valid Accounts', in: ['TA0001', 'TA0003', 'TA0004', 'TA0005'], slug: 'socempire', proof: t('85 entradas con contraseñas flojas en la muestra del servidor trampa.', '85 logins with weak passwords in the honeypot sample.') },
+  { id: 'T1595', name: 'Active Scanning', in: ['TA0043'], lab: true, slug: 'bug-bounty', proof: t('Una práctica sobre una empresa con programa público de avisos: 117 máquinas que contestaron.', 'An exercise on a company with a public reporting programme: 117 machines that answered.') },
+  { id: 'T1590', name: 'Gather Victim Network Information', in: ['TA0043'], lab: true, slug: 'bug-bounty', proof: t('En la misma práctica: 2.567 nombres de máquinas localizados.', 'In the same exercise: 2,567 machine names found.') },
+  { id: 'T1078', name: 'Valid Accounts', in: ['TA0001', 'TA0003', 'TA0004', 'TA0005'], slug: 'socempire', proof: t('85 entradas en la muestra del servidor trampa.', '85 logins in the honeypot sample.') },
   { id: 'T1190', name: 'Exploit Public-Facing Application', in: ['TA0001'], lab: true, slug: 'metasploitable', proof: t('vsFTPd, Samba y Java RMI explotados en Metasploitable 2, hasta llegar a root.', 'vsFTPd, Samba and Java RMI exploited on Metasploitable 2, all the way to root.') },
   { id: 'T1059', name: 'Command and Scripting Interpreter', in: ['TA0002'], slug: 'socempire', proof: t('780 órdenes de atacantes registradas, desde un simple uname hasta scripts completos.', '780 attacker commands on record, from a plain uname to whole scripts.') },
   { id: 'T1053', name: 'Scheduled Task/Job', in: ['TA0002', 'TA0003', 'TA0004'], slug: 'malware-yara', proof: t('BadRabbit crea una tarea programada para sobrevivir al reinicio. Visto en CAPEv2.', 'BadRabbit creates a scheduled task to survive a reboot. Seen in CAPEv2.') },
@@ -392,22 +392,21 @@ export const techniques: Technique[] = [
   { id: 'T1547', name: 'Boot or Logon Autostart Execution', in: ['TA0003', 'TA0004'], slug: 'malware-yara', proof: t('Arranque automático de BadRabbit, visto en CAPEv2.', 'BadRabbit’s automatic start, seen in CAPEv2.') },
   { id: 'T1543', name: 'Create or Modify System Process', in: ['TA0003', 'TA0004'], slug: 'malware-yara', proof: t('BadRabbit se instala como servicio de Windows. Visto en CAPEv2.', 'BadRabbit installs itself as a Windows service. Seen in CAPEv2.') },
   { id: 'T1055', name: 'Process Injection', in: ['TA0004', 'TA0005'], slug: 'malware-yara', proof: t('rundll32 inyecta código en otro proceso durante el ataque de BadRabbit.', 'rundll32 injects code into another process during the BadRabbit attack.') },
-  { id: 'T1548', name: 'Abuse Elevation Control Mechanism', in: ['TA0004'], slug: 'malware-yara', proof: t('BadRabbit consigue permisos de SYSTEM en el sandbox.', 'BadRabbit gets SYSTEM privileges in the sandbox.') },
   { id: 'T1070', name: 'Indicator Removal', in: ['TA0005'], slug: 'socempire', proof: t('Redtail borra sus propios scripts; BadRabbit vacía los registros con wevtutil.', 'Redtail deletes its own scripts; BadRabbit clears the logs with wevtutil.') },
   { id: 'T1036', name: 'Masquerading', in: ['TA0005'], slug: 'analisis-forense', proof: t('Un svchost.exe colgando de explorer.exe: malware con nombre de confianza, encontrado en la memoria con Volatility.', 'A svchost.exe hanging from explorer.exe: malware under a trusted name, found in memory with Volatility.') },
   { id: 'T1222', name: 'File and Directory Permissions Modification', in: ['TA0112'], slug: 'socempire', proof: t('Redtail bloquea su llave con chattr +ai para que no se pueda borrar.', 'Redtail locks its key with chattr +ai so it can’t be deleted.') },
-  { id: 'T1685', name: 'Disable or Modify Tools', in: ['TA0112'], slug: 'malware-yara', proof: t('BadRabbit estorba a las defensas del equipo. En mi informe sale con su código antiguo, T1562.', 'BadRabbit gets in the way of the machine’s defences. My report lists it under its old code, T1562.') },
+  { id: 'T1685', name: 'Disable or Modify Tools', in: ['TA0112'], slug: 'malware-yara', proof: t('BadRabbit intenta quitarse de encima la vigilancia de CAPEv2. En mi informe sale con su código antiguo, T1562.', 'BadRabbit tries to shake off CAPEv2’s monitoring. My report lists it under its old code, T1562.') },
   { id: 'T1110', name: 'Brute Force', in: ['TA0006'], slug: 'socempire', proof: t('1.873 contraseñas falladas en la muestra, 629 de ellas desde una sola dirección.', '1,873 failed passwords in the sample, 629 of them from a single address.') },
   { id: 'T1003', name: 'OS Credential Dumping', in: ['TA0006'], slug: 'analisis-forense', proof: t('Contraseñas sacadas de los ficheros SAM y SYSTEM de un disco Windows de prácticas.', 'Passwords recovered from the SAM and SYSTEM files of a practice Windows disk.') },
   { id: 'T1082', name: 'System Information Discovery', in: ['TA0007'], slug: 'socempire', proof: t('38 sesiones preguntan por el procesador y la memoria nada más entrar.', '38 sessions ask about the processor and memory as soon as they get in.') },
   { id: 'T1033', name: 'System Owner/User Discovery', in: ['TA0007'], slug: 'socempire', proof: t('whoami y w: las mismas 38 sesiones miran quién más hay conectado.', 'whoami and w: the same 38 sessions check who else is logged in.') },
   { id: 'T1057', name: 'Process Discovery', in: ['TA0007'], slug: 'socempire', proof: t('También con top, para ver qué hay en marcha.', 'With top too, to see what’s running.') },
   { id: 'T1046', name: 'Network Service Discovery', in: ['TA0007'], slug: 'homelab-soc', proof: t('Escaneos de Nmap que lanzo desde Kali y detecto en Splunk en tiempo real.', 'Nmap scans I launch from Kali and detect in Splunk in real time.') },
-  { id: 'T1021', name: 'Remote Services', in: ['TA0008'], slug: 'malware-yara', proof: t('488 intentos de BadRabbit de saltar a otros equipos por SMB.', '488 attempts by BadRabbit to jump to other machines over SMB.') },
+  { id: 'T1021', name: 'Remote Services', in: ['TA0008'], slug: 'malware-yara', proof: t('488 intentos de BadRabbit de saltar a otros equipos por SMB. Fallaron todos: en el laboratorio no había más.', '488 attempts by BadRabbit to jump to other machines over SMB. They all failed: the lab had no others.') },
   { id: 'T1105', name: 'Ingress Tool Transfer', in: ['TA0011'], slug: 'socempire', proof: t('Seis ficheros subidos por SFTP en el caso de Redtail.', 'Six files uploaded over SFTP in the Redtail case.') },
   { id: 'T1071', name: 'Application Layer Protocol', in: ['TA0011'], lab: true, slug: 'shadow-surge', proof: t('Sesión de Havoc C2 por HTTPS en mi laboratorio.', 'Havoc C2 session over HTTPS in my lab.') },
   { id: 'T1496', name: 'Resource Hijacking', in: ['TA0040'], slug: 'socempire', proof: t('Lo que venía a hacer Redtail: minar con la luz de otro.', 'What Redtail came to do: mine on someone else’s electricity.') },
-  { id: 'T1486', name: 'Data Encrypted for Impact', in: ['TA0040'], slug: 'malware-yara', proof: t('BadRabbit, un ransomware, analizado en CAPEv2.', 'BadRabbit, a ransomware, analysed in CAPEv2.') },
+  { id: 'T1486', name: 'Data Encrypted for Impact', in: ['TA0040'], slug: 'malware-yara', proof: t('Lo que venía a hacer BadRabbit. Vi cómo lo dejaba preparado para el siguiente arranque, no el cifrado.', 'What BadRabbit came to do. I saw it get ready for the next boot, not the encryption itself.') },
 ];
 
 export const map = {
@@ -489,7 +488,7 @@ export const work = {
     'Defender, investigar lo que ha pasado y atacar donde me dejan, para saber cómo piensa quien está al otro lado.',
     'Defending, investigating what happened, and attacking where I’m allowed to, to know how the other side thinks.',
   ),
-  all: t('Ver los 15 proyectos', 'See all 15 projects'),
+  all: t('Ver los 14 proyectos', 'See all 14 projects'),
   picks: ['siem-empresarial', 'analisis-forense', 'malware-yara', 'netrecon', 'socempire', 'shadow-surge'],
 };
 

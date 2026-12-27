@@ -15,8 +15,8 @@ export const contact = {
 };
 
 export const about: L10n = {
-  es: `Analista de ciberseguridad junior, orientado a Blue Team y operaciones SOC. Vengo de 4 años con negocio propio de informática y de 18 años en el sector tecnológico, y me he reconvertido a ciberseguridad con el Bootcamp Full Stack de KeepCoding (Ed. XI). Trabajo con enfoque hands-on: monto la infraestructura, la ataco y la defiendo yo mismo. Tengo un homelab SOC en producción con Splunk bajo arquitectura Zero Trust, y proyectos con datos reales — como SOCEmpire, un honeypot T-Pot que capturó más de un millón de ataques reales de Internet. Aporto además madurez profesional, diagnóstico y triaje de incidencias, y comunicación técnica con clientes de casi dos décadas de trato directo. Ahora mismo preparo la certificación BTL1.`,
-  en: `Junior cybersecurity analyst focused on Blue Team and SOC operations. I come from 4 years running my own IT business and 18 years in the tech sector, and I have retrained into cybersecurity through KeepCoding's Full Stack Bootcamp (Ed. XI). I work hands-on: I build the infrastructure, then attack and defend it myself. I run a production SOC homelab with Splunk under a Zero Trust architecture, plus projects with real data — like SOCEmpire, a T-Pot honeypot that captured over a million real attacks from the Internet. I also bring professional maturity, incident diagnosis and triage, and nearly two decades of hands-on technical communication with customers. I am currently preparing the BTL1 certification.`,
+  es: `Analista de ciberseguridad junior, orientado a Blue Team y operaciones SOC. Vengo de 4 años con negocio propio de informática y de 18 años en el sector tecnológico, y me he reconvertido a ciberseguridad con el Bootcamp Full Stack de KeepCoding (Ed. XI). Trabajo con enfoque hands-on: monto la infraestructura, la ataco y la defiendo yo mismo. Tengo un SOC en casa con Splunk bajo arquitectura Zero Trust, y proyectos con datos reales — como SOCEmpire, un honeypot T-Pot que capturó más de un millón de ataques reales de Internet. Aporto además madurez profesional, diagnóstico y triaje de incidencias, y comunicación técnica con clientes de casi dos décadas de trato directo. Ahora mismo preparo la certificación BTL1.`,
+  en: `Junior cybersecurity analyst focused on Blue Team and SOC operations. I come from 4 years running my own IT business and 18 years in the tech sector, and I have retrained into cybersecurity through KeepCoding's Full Stack Bootcamp (Ed. XI). I work hands-on: I build the infrastructure, then attack and defend it myself. I run a SOC homelab with Splunk under a Zero Trust architecture, plus projects with real data — like SOCEmpire, a T-Pot honeypot that captured over a million real attacks from the Internet. I also bring professional maturity, incident diagnosis and triage, and nearly two decades of hands-on technical communication with customers. I am currently preparing the BTL1 certification.`,
 };
 
 export type SkillGroup = { title: L10n; tags: (string | L10n)[] };
@@ -24,7 +24,7 @@ export type SkillGroup = { title: L10n; tags: (string | L10n)[] };
 export const skills: SkillGroup[] = [
   {
     title: { es: 'Blue Team / SOC', en: 'Blue Team / SOC' },
-    tags: ['Splunk (SPL)', 'Elastic Stack (ELK)', 'Wazuh', 'Suricata IDS/IPS', 'pfSense', 'T-Pot/Cowrie/Dionaea', 'Tailscale', 'Zero Trust', 'UFW', 'Threat Hunting', { es: 'Triaje', en: 'Triage' }, 'DFIR', { es: 'Análisis de malware', en: 'Malware analysis' }, 'MITRE ATT&CK', 'OSINT'],
+    tags: ['Splunk (SPL)', 'Elastic Stack (ELK)', 'Wazuh', 'Suricata', 'pfSense', 'T-Pot/Cowrie/Dionaea', 'Tailscale', 'Zero Trust', 'UFW', 'Threat Hunting', { es: 'Triaje', en: 'Triage' }, 'DFIR', { es: 'Análisis de malware', en: 'Malware analysis' }, 'MITRE ATT&CK', 'OSINT'],
   },
   {
     title: { es: 'Red Team / Pentest', en: 'Red Team / Pentest' },
@@ -166,7 +166,7 @@ export const education = {
     groups: [
       { org: 'IBM SkillsBuild', items: 'System & Network Security · Cloud Security · Incident Response & Systems Forensics · Security Operations and Management · Vulnerability Management · Governance, Risk, Compliance & Data Privacy' },
       { org: 'Google (Coursera)', items: 'IT Support Professional Certificate' },
-      { org: 'Cisco', items: 'Introduction to Cybersecurity · Networking Basics · Networking Devices and Initial Configuration' },
+      { org: 'Cisco', items: 'Endpoint Security · Introduction to Cybersecurity · Networking Basics · Networking Devices and Initial Configuration' },
     ],
   },
 };

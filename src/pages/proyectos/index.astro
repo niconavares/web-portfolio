@@ -41,7 +41,7 @@ const used = (Object.keys(kinds) as Kind[]).map((k) => ({ k, n: projects.filter(
             <a href={`/proyectos/${p.slug}/`}>
               <span class="pic" style={`view-transition-name:p-${p.slug}`}><Cover project={p} sizes={i ? '(max-width: 760px) 92vw, 44vw' : '(max-width: 760px) 92vw, 88vw'} eager={i < 1} /></span>
               <span class="cap">
-                <strong class="h2"><T t={nameOf(p)} /></strong>
+                <strong class="h2"><T t={nameOf(p, true)} /></strong>
                 <span class="tag"><T t={p.tagline} /></span>
               </span>
               <Icon name="arrow" class="arrow" />

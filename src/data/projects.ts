@@ -52,16 +52,16 @@ export const projects: Project[] = [
         en: 'A T-Pot 24.04 honeypot on Google Cloud (Debian 12, 35 Docker containers) left open to the Internet for 16 days: more than a million attacks from 13,659 addresses. Two of us did it, with a 34-page report. My part was the cloud deployment, the data analysis and the malware.',
       },
       {
-        es: 'Estudio a fondo de una muestra de 10.000 registros de Cowrie de dos días distintos: 85 entradas con contraseñas flojas, 780 órdenes de los atacantes y 39 sesiones que dejaron su propia llave SSH para volver. Una de ellas trajo el minero Redtail, y está contada paso a paso en la portada de esta web, con la regla que la detecta.',
-        en: 'In-depth study of a sample of 10,000 Cowrie records from two different days: 85 logins with weak passwords, 780 attacker commands and 39 sessions that left their own SSH key to come back. One of them brought the Redtail miner, and it is told step by step on this site’s home page, with the rule that detects it.',
+        es: 'Estudio a fondo de una muestra de 10.000 registros de Cowrie de dos días distintos: 85 entradas, 780 órdenes de los atacantes y 39 sesiones que dejaron una llave SSH para volver. Una trajo el minero Redtail y está contada paso a paso en la portada de esta web, con la regla que la detecta. Las otras 38 dejan todas la misma llave, la que SANS relaciona con la botnet Outlaw.',
+        en: 'In-depth study of a sample of 10,000 Cowrie records from two different days: 85 logins, 780 attacker commands and 39 sessions that left an SSH key to come back. One brought the Redtail miner and is told step by step on this site’s home page, with the rule that detects it. The other 38 all leave the same key, the one SANS links to the Outlaw botnet.',
       },
       {
-        es: 'Técnicas clasificadas con MITRE ATT&CK, reputación de las direcciones en AbuseIPDB y VirusTotal, y comparación del minero con un informe público de Joe Sandbox de la misma familia. Suricata marcó firmas de más de diez CVE: son intentos registrados, no explotaciones confirmadas.',
-        en: 'Techniques classified with MITRE ATT&CK, address reputation in AbuseIPDB and VirusTotal, and a comparison of the miner with a public Joe Sandbox report on the same family. Suricata flagged signatures for more than ten CVEs: those are logged attempts, not confirmed exploitation.',
+        es: 'Técnicas clasificadas con MITRE ATT&CK, reputación de las direcciones en AbuseIPDB y VirusTotal, y comparación del minero con un informe público de Joe Sandbox de la misma familia. Suricata marcó firmas de más de diez CVE. La más repetida, en los 99 registros que pude abrir, la provocaba mi propio señuelo: antes de contar una alerta hay que mirar quién la causa.',
+        en: 'Techniques classified with MITRE ATT&CK, address reputation in AbuseIPDB and VirusTotal, and a comparison of the miner with a public Joe Sandbox report on the same family. Suricata flagged signatures for more than ten CVEs. The most frequent one, in the 99 records I could open, was triggered by my own decoy: before counting an alert, look at who causes it.',
       },
     ],
     stack: ['T-Pot 24.04', 'Docker', 'Elasticsearch/Logstash/Kibana', 'Suricata', 'Cowrie', 'Dionaea', 'Heralding', 'GCP'],
-    github: 'https://github.com/niconavares/Proyecto-Final-Bootcamp-KEEPCODING',
+    github: 'https://github.com/niconavares/tpot-honeypot-analysis',
     shots: [
       { src: 'socempire-2', w: 1800, h: 874, caption: { es: 'Dashboard T-Pot: 1M+ ataques, países y reputación de IPs', en: 'T-Pot dashboard: 1M+ attacks, countries and IP reputation' } },
       { src: 'socempire-1', w: 1800, h: 507, caption: { es: 'Mapa de ataques mundial en tiempo real (T-Pot)', en: 'Real-time global attack map (T-Pot)' } },
@@ -75,40 +75,45 @@ export const projects: Project[] = [
     kind: 'herramientas',
     name: 'AuditPro',
     tagline: {
-      es: 'Enseña lo que una web deja a la vista, y cómo se arregla',
-      en: 'Shows what a website leaves in plain sight, and how to fix it',
+      es: 'Audita una web de arriba abajo, y dice cómo se arregla',
+      en: 'Audits a website from top to bottom, and says how to fix it',
     },
     meta: { es: 'Proyecto personal, abierto a cualquiera · 2026', en: 'Personal project, open to anyone · 2026' },
     bullets: [
       {
-        es: 'Escribes un dominio y lo mira desde fuera, como haría cualquiera: correo, certificado, cabeceras, librerías, cookies y textos legales. Cada fallo sale con su prueba, la orden para comprobarlo tú mismo, el arreglo para copiar y sus referencias de OWASP, CWE y MITRE ATT&CK.',
-        en: 'You type a domain and it looks at it from the outside, as anyone could: email, certificate, headers, libraries, cookies and legal texts. Every flaw comes with its proof, the command to check it yourself, the fix to copy and its OWASP, CWE and MITRE ATT&CK references.',
+        es: 'Escribes un dominio y recorre hasta 40 páginas de la web en trece áreas: seguridad, ley y negocio. Cada fallo sale con su prueba, cómo comprobarlo tú mismo, el arreglo para copiar y sus referencias de OWASP, CWE y MITRE ATT&CK.',
+        en: 'You type a domain and it goes through up to 40 pages of the site in thirteen areas: security, law and business. Every flaw comes with its proof, how to check it yourself, the fix to copy and its OWASP, CWE and MITRE ATT&CK references.',
+      },
+      {
+        es: 'Para saber si acierta tiene un laboratorio: una web con 107 fallos puestos a propósito, desde un puerto abierto hasta una copia de seguridad olvidada. Los encuentra todos, y el primer día sacó a la luz dos errores de la propia herramienta. Cualquiera puede lanzar esa auditoría y verla en directo.',
+        en: 'To know whether it gets things right it has a lab: a website with 107 flaws planted on purpose, from an open port to a forgotten backup. It finds them all, and on day one it exposed two bugs in the tool itself. Anyone can launch that audit and watch it live.',
       },
       {
         es: 'Con esos fallos dibuja el camino que seguiría un atacante y dice, en cada paso, qué vería quien vigila. Si el paso deja rastro en los registros, trae la búsqueda de Splunk para encontrarlo. El resultado se descarga en PDF, CSV, JSON o como eventos en el formato de Elastic (ECS).',
         en: 'With those flaws it draws the path an attacker would follow and says, at every step, what a defender would see. If the step leaves a trace in the logs, it brings the Splunk search to find it. The result can be downloaded as PDF, CSV, JSON or as events in Elastic’s format (ECS).',
       },
       {
-        es: 'Una página que visita la dirección que le digas es un blanco fácil, así que está escrita contando con que alguien intente abusar de ella: no puede conectarse a redes internas, cada análisis va aislado, con tiempo y memoria limitados, y hay un tope de usos. Antes de publicar un cambio pasa 112 pruebas automáticas; si falla una, no sale.',
-        en: 'A page that visits whatever address you give it is an easy target, so it is written expecting someone to abuse it: it cannot connect to internal networks, each analysis runs isolated with limited time and memory, and usage is capped. Before a change goes live it runs 112 automated tests; if one fails, it does not ship.',
+        es: 'Una página que visita la dirección que le digas es un blanco fácil, así que está escrita contando con que alguien intente abusar de ella: no puede conectarse a redes internas, cada análisis va aislado, con tiempo y memoria limitados, y hay un tope de usos. Antes de publicar un cambio pasa 132 pruebas automáticas; si falla una, no sale.',
+        en: 'A page that visits whatever address you give it is an easy target, so it is written expecting someone to abuse it: it cannot connect to internal networks, each analysis runs isolated with limited time and memory, and usage is capped. Before a change goes live it runs 132 automated tests; if one fails, it does not ship.',
       },
       {
-        es: 'La versión completa, que también mira puertos, ficheros olvidados y OSINT del dominio, corre solo en mi servidor de casa. La uso en webs mías o con permiso de su dueño.',
-        en: 'The full version, which also looks at ports, forgotten files and domain OSINT, runs only on my home server. I use it on my own websites or with the owner’s permission.',
+        es: 'En la web de otro solo lee lo público. Los puertos, los ficheros olvidados y los subdominios piden permiso: eso lo hace la versión completa, que corre en mi servidor de casa y uso en webs mías o con permiso de su dueño.',
+        en: 'On someone else’s site it only reads what is public. Ports, forgotten files and subdomains need permission: that is for the full version, which runs on my home server and which I use on my own websites or with the owner’s permission.',
       },
     ],
     stack: ['Node.js', 'Express', 'Docker', 'WebGL', 'MITRE ATT&CK', 'OWASP Top 10', 'OSV', 'EPSS', 'CISA KEV', 'Splunk SPL', 'ECS'],
     link: { href: services.freeCheck.url, label: { es: 'Probarla con cualquier web', en: 'Try it on any website' } },
     more: [
-      { href: '/informe-ejemplo.pdf', label: { es: 'Ver un informe de ejemplo en PDF', en: 'See a sample report as a PDF (in Spanish)' } },
+      { href: `${services.freeCheck.url}#/laboratorio`, label: { es: 'Ver en directo cómo audita el laboratorio', en: 'Watch it audit the lab, live (in Spanish)' } },
+      { href: '/informe-ejemplo.pdf', label: { es: 'El informe del laboratorio, en PDF', en: 'The lab’s report, as a PDF (in Spanish)' } },
       { href: `${services.freeCheck.url}por-dentro/`, label: { es: 'Cómo está protegida por dentro', en: 'How it is protected inside (in Spanish)' } },
     ],
     shots: [
-      { src: 'auditpro-1', w: 1800, h: 1125, caption: { es: 'La versión completa: la huella de una tienda inventada, con una marca por cada comprobación', en: 'The full version: the fingerprint of a made-up shop, with one mark per check' } },
-      { src: 'auditpro-2', w: 1800, h: 1125, caption: { es: 'Un paso del ataque, con lo que vería quien vigila y su búsqueda de Splunk', en: 'One step of the attack, with what a defender would see and its Splunk search' } },
+      { src: 'auditpro-1', w: 1800, h: 1125, caption: { es: 'El informe del laboratorio: 107 de 107 fallos encontrados, con una marca por cada comprobación', en: 'The lab’s report: 107 of 107 flaws found, with one mark per check' } },
+      { src: 'auditpro-2', w: 1800, h: 1125, caption: { es: 'La auditoría en directo: cada consulta sale en pantalla según se hace', en: 'The audit, live: every request shows on screen as it is made' } },
       { src: 'auditpro-3', w: 1800, h: 1125, caption: { es: 'Un fallo abierto: qué se ha visto, cómo comprobarlo y el arreglo para copiar', en: 'One flaw, open: what was seen, how to check it and the fix to copy' } },
-      { src: 'auditpro-4', w: 1800, h: 1125, caption: { es: 'La versión abierta, para mirar cualquier web', en: 'The open version, to look at any website' } },
-      { src: 'auditpro-5', w: 1100, h: 1556, caption: { es: 'El resumen del informe en PDF (tienda inventada)', en: 'The PDF report’s summary page (made-up shop)' } },
+      { src: 'auditpro-4', w: 1800, h: 1125, caption: { es: 'Un paso del ataque, con lo que vería quien vigila y su búsqueda de Splunk', en: 'One step of the attack, with what a defender would see and its Splunk search' } },
+      { src: 'auditpro-5', w: 1100, h: 1556, caption: { es: 'El resumen del informe en PDF', en: 'The PDF report’s summary page' } },
     ],
   },
   {
@@ -164,10 +169,10 @@ export const projects: Project[] = [
   {
     slug: 'siem-empresarial',
     kind: 'defensa',
-    name: { es: 'Infraestructura SIEM Empresarial', en: 'Enterprise SIEM Infrastructure' },
+    name: { es: 'Laboratorio SIEM · pfSense y Elastic', en: 'SIEM lab · pfSense and Elastic' },
     tagline: {
-      es: 'Blue Team',
-      en: 'Blue Team',
+      es: 'Una red en cuatro zonas, vigilada desde Elastic',
+      en: 'A network in four zones, watched from Elastic',
     },
     meta: {
       es: 'Proyecto KeepCoding · Enero 2026',
@@ -175,16 +180,20 @@ export const projects: Project[] = [
     },
     bullets: [
       {
-        es: 'Red corporativa segmentada en 3 zonas sobre pfSense 2.7.2 (LAN, DMZ, DMZ2). Elastic Stack con Elastic Agent en endpoints Windows, honeypot Cowrie capturando intrusiones SSH reales y Suricata IDS/IPS. Dashboards en Kibana con correlación multifuente.',
-        en: 'Corporate network segmented into 3 zones on pfSense 2.7.2 (LAN, DMZ, DMZ2). Elastic Stack with Elastic Agent on Windows endpoints, Cowrie honeypot capturing real SSH intrusions and Suricata IDS/IPS. Kibana dashboards with multi-source correlation.',
+        es: 'Una red separada en cuatro con pfSense: un señuelo SSH (Cowrie) en una zona, un detector de intrusos (Suricata) en otra y un Windows 10 en la tercera, los tres mandando sus registros a Elastic. Es un laboratorio cerrado: las conexiones al señuelo las hice yo para comprobar que todo llegaba.',
+        en: 'A network split into four with pfSense: an SSH decoy (Cowrie) in one zone, an intrusion detector (Suricata) in another and a Windows 10 in the third, all three sending their logs to Elastic. It is a closed lab: I made the connections to the decoy myself, to check that everything arrived.',
+      },
+      {
+        es: 'Meses después repasé las reglas del cortafuegos y encontré dos caminos abiertos que creía cerrados. En el repositorio explico por qué pasó y cómo lo cerraría hoy.',
+        en: 'Months later I went over the firewall rules and found two open paths I thought were closed. The repository explains why it happened and how I would close them today.',
       },
     ],
     stack: ['pfSense', 'Elastic Stack', 'Elastic Agent', 'Cowrie', 'Suricata', 'Kibana'],
     github: 'https://github.com/niconavares/Blue-Team',
     shots: [
-      { src: 'siem-cowrie', w: 1364, h: 898, caption: { es: 'Intrusión SSH real capturada por Cowrie en Kibana', en: 'Real SSH intrusion captured by Cowrie in Kibana' } },
-      { src: 'siem-suricata', w: 1597, h: 872, caption: { es: 'Eventos de Suricata IDS/IPS ingeridos en el SIEM (4.642 docs)', en: 'Suricata IDS/IPS events ingested into the SIEM (4,642 docs)' } },
-      { src: 'siem-3', w: 1390, h: 404, caption: { es: 'Logs de endpoint Windows (Elastic Agent) correlacionados en el SIEM', en: 'Windows endpoint logs (Elastic Agent) correlated in the SIEM' } },
+      { src: 'siem-cowrie', w: 1364, h: 898, caption: { es: 'Mi sesión de prueba en el señuelo, orden a orden, en Elastic', en: 'My test session on the decoy, command by command, in Elastic' } },
+      { src: 'siem-suricata', w: 1597, h: 872, caption: { es: 'Los eventos de Suricata entrando en el SIEM, 4.642 documentos', en: 'Suricata events reaching the SIEM, 4,642 documents' } },
+      { src: 'siem-3', w: 1390, h: 404, caption: { es: 'Los registros del Windows, con Elastic Agent', en: 'The Windows logs, through Elastic Agent' } },
     ],
   },
   {
@@ -192,28 +201,28 @@ export const projects: Project[] = [
     kind: 'investigacion',
     name: { es: 'Análisis Forense · DFIR', en: 'Forensic Analysis · DFIR' },
     tagline: {
-      es: 'Forense de disco y memoria + respuesta a incidentes',
-      en: 'Disk & memory forensics + incident response',
+      es: 'Un disco y una memoria: qué está probado y qué no',
+      en: 'A disk and a memory dump: what is proven and what is not',
     },
     meta: {
-      es: 'Proyecto KeepCoding · Mayo 2026',
-      en: 'KeepCoding Project · May 2026',
+      es: 'Proyecto KeepCoding · Junio 2026',
+      en: 'KeepCoding Project · June 2026',
     },
     bullets: [
       {
-        es: 'Investigación forense de un incidente sobre una imagen de disco Windows (Win10_PC001.vmdk): identificación del equipo comprometido vía registro (hive SYSTEM), herramientas del atacante (nbtscan, xCmd, WMIBackdoor.ps1), recuperación de ficheros de la papelera y extracción/crackeo de credenciales de los hives SAM/SYSTEM con Mimikatz. Línea temporal del ataque con Prefetch y verificación de hash SHA-256. CTF de 28 retos completado.',
-        en: 'Forensic investigation of an incident on a Windows disk image (Win10_PC001.vmdk): identifying the compromised host via the registry (SYSTEM hive), attacker tools (nbtscan, xCmd, WMIBackdoor.ps1), recovering files from the Recycle Bin and extracting/cracking credentials from the SAM/SYSTEM hives with Mimikatz. Attack timeline via Prefetch and SHA-256 hash verification. 28-challenge CTF completed.',
+        es: 'Dos casos de práctica. En el disco de un Windows 10 reconstruí 61 segundos con el registro, Prefetch y los ficheros de TeamViewer: el instalador llega, se ejecuta y arranca su servicio, y en su registro hay una conexión entrante. También había herramientas de ataque (nbtscan, xCmd, WMIBackdoor.ps1), pero no encontré que se ejecutaran, y así lo cuento.',
+        en: 'Two training cases. On a Windows 10 disk I rebuilt 61 seconds from the registry, Prefetch and TeamViewer’s own files: the installer lands, runs and starts its service, and its log shows an incoming connection. There were attack tools too (nbtscan, xCmd, WMIBackdoor.ps1), but I found no sign that they were run, and I say so.',
       },
       {
-        es: 'Adquisición y análisis de memoria RAM con winpmem y Volatility 3: procesos (pslist/pstree), conexiones de red (netscan) y código inyectado (malfind). Detección de un proceso malicioso (svchost.exe lanzado desde explorer.exe) y su conexión C2, con extracción del binario (dumpfiles) y su hash. Análisis de metadatos EXIF de la evidencia.',
-        en: 'RAM acquisition and analysis with winpmem and Volatility 3: processes (pslist/pstree), network connections (netscan) and injected code (malfind). Detection of a malicious process (svchost.exe spawned from explorer.exe) and its C2 connection, extracting the binary (dumpfiles) and its hash. EXIF metadata analysis of the evidence.',
+        es: 'En un volcado de memoria, con Volatility 3, encontré un svchost.exe que no lo era: colgaba de explorer.exe, estaba en Descargas, tenía una consola debajo y una conexión abierta al puerto 8888. De ahí sale una regla de detección en Sigma, aún sin probar en un equipo real.',
+        en: 'In a memory dump, with Volatility 3, I found an svchost.exe that was not one: it hung from explorer.exe, sat in Downloads, had a console below it and an open connection to port 8888. A Sigma detection rule comes out of it, not yet tested on a real machine.',
       },
     ],
     stack: ['FTK Imager', 'Volatility 3', 'Mimikatz', 'winpmem', 'exiftool', 'Windows Registry', 'Prefetch'],
     github: 'https://github.com/niconavares/DFIR',
     shots: [
-      { src: 'dfir-1', w: 1284, h: 924, caption: { es: 'Análisis del disco Win10_PC001.vmdk en FTK Imager (herramientas del atacante)', en: 'Analysis of the Win10_PC001.vmdk disk in FTK Imager (attacker tools)' } },
-      { src: 'dfir-2', w: 1576, h: 2894, caption: { es: 'Análisis de metadatos EXIF de la evidencia (exiftool)', en: 'EXIF metadata analysis of the evidence (exiftool)' } },
+      { src: 'dfir-1', w: 1284, h: 924, caption: { es: 'El disco en FTK Imager, con las herramientas que había en C:\\TMP', en: 'The disk in FTK Imager, with the tools found in C:\\TMP' } },
+      { src: 'dfir-2', w: 1576, h: 2894, caption: { es: 'Los datos que esconde una foto, con exiftool', en: 'The data hidden inside a photo, with exiftool' } },
     ],
   },
   {
@@ -221,8 +230,8 @@ export const projects: Project[] = [
     kind: 'investigacion',
     name: { es: 'Análisis de Malware · Detección YARA', en: 'Malware Analysis · YARA Detection' },
     tagline: {
-      es: 'Detección estática + análisis de ransomware en sandbox',
-      en: 'Static detection + ransomware sandbox analysis',
+      es: 'BadRabbit paso a paso, y 101 muestras contra reglas YARA',
+      en: 'BadRabbit step by step, and 101 samples against YARA rules',
     },
     meta: {
       es: 'Proyecto KeepCoding · Mayo 2026',
@@ -230,20 +239,20 @@ export const projects: Project[] = [
     },
     bullets: [
       {
-        es: 'Sistema de detección estática que compila 1.641 reglas YARA de 5 fuentes de inteligencia (CAPEv2, Reversing Labs, Yara-Rules Project, BartBlaze, Elastic Security) mediante un script en Python, y las ejecuta sobre 101 muestras reales de MalwareBazaar. Resultado: 98/101 detectadas (97,03%), clasificando familias concretas — WannaCry, AsyncRAT, NjRAT, RedLine, IcedID, XWorm, DCRat, Stealc y Cobalt Strike.',
-        en: 'Static detection system that compiles 1,641 YARA rules from 5 threat-intel sources (CAPEv2, Reversing Labs, Yara-Rules Project, BartBlaze, Elastic Security) via a Python script, and runs them against 101 real MalwareBazaar samples. Result: 98/101 detected (97.03%), classifying specific families — WannaCry, AsyncRAT, NjRAT, RedLine, IcedID, XWorm, DCRat, Stealc and Cobalt Strike.',
+        es: 'BadRabbit, un programa de rescate de 2017, ejecutado en el laboratorio del curso con CAPEv2: qué hace paso a paso y tres reglas Sigma probadas contra las órdenes que quedaron registradas. Al repasarlo encontré dos huellas que no valían y seis direcciones y dominios de Microsoft, Akamai y DigiCert que había marcado como malos.',
+        en: 'BadRabbit, a 2017 ransomware, run in the course’s CAPEv2 lab: what it does step by step, and three Sigma rules tested against the commands it left on record. Going over it again I found two hashes that were useless and six addresses and domains of Microsoft, Akamai and DigiCert that I had marked as malicious.',
       },
       {
-        es: 'Complementado con análisis dinámico de una muestra de ransomware en sandbox profesional (CAPEv2), documentando comportamiento e IOCs.',
-        en: 'Complemented with dynamic analysis of a ransomware sample in a professional sandbox (CAPEv2), documenting behavior and IOCs.',
+        es: '1.641 ficheros de reglas YARA públicas contra 101 muestras reales de MalwareBazaar. En 98 saltó alguna regla, y en la práctica lo conté como un 97 %. Al mirar qué decía cada una, solo 33 nombran una familia: una de cada tres.',
+        en: '1,641 public YARA rule files against 101 real samples from MalwareBazaar. Some rule fired on 98 of them, and in the assignment I counted that as 97%. When I looked at what each rule said, only 33 name a family: one in three.',
       },
     ],
-    stack: ['YARA', 'Python', 'MalwareBazaar', 'CAPEv2', 'MISP', 'Threat Intel', 'IOCs'],
+    stack: ['YARA', 'CAPEv2', 'Sigma', 'MISP', 'Python', 'MalwareBazaar'],
     github: 'https://github.com/niconavares/Analisis-de-Malware',
     shots: [
-      { src: 'malware-1', w: 1686, h: 1546, caption: { es: '1.641 reglas YARA compiladas y 97,03% de detección sobre 101 muestras reales de MalwareBazaar', en: '1,641 YARA rules compiled, 97.03% detection over 101 real MalwareBazaar samples' } },
-      { src: 'malware-2', w: 1750, h: 1364, caption: { es: 'Cadena de ataque de BadRabbit mapeada a MITRE ATT&CK (análisis dinámico en sandbox CAPEv2)', en: 'BadRabbit attack chain mapped to MITRE ATT&CK (dynamic analysis in CAPEv2 sandbox)' } },
-      { src: 'malware-3', w: 1718, h: 1520, caption: { es: 'IOCs exportados a MISP y stack de análisis (CAPEv2, KVM, VirusTotal, MITRE ATT&CK)', en: 'IOCs exported to MISP and analysis stack (CAPEv2, KVM, VirusTotal, MITRE ATT&CK)' } },
+      { src: 'malware-arbol', w: 1000, h: 600, caption: { es: 'El árbol de procesos de BadRabbit, en CAPE', en: 'BadRabbit’s process tree, in CAPE' } },
+      { src: 'malware-huella', w: 1221, h: 561, caption: { es: 'La pista: un programa que CAPE llama «data». La huella era la de un fichero lleno de ceros', en: 'The clue: a program CAPE calls “data”. The hash was that of a file full of zeros' } },
+      { src: 'malware-dns', w: 1708, h: 666, caption: { es: 'Las consultas de red eran del propio Windows: OneNote y certificados', en: 'The network lookups were Windows itself: OneNote and certificates' } },
     ],
   },
   {
@@ -276,8 +285,8 @@ export const projects: Project[] = [
     kind: 'ataque',
     name: 'Pentesting · Metasploitable 2',
     tagline: {
-      es: 'Auditoría caja negra — 13 vulnerabilidades, acceso root',
-      en: 'Black-box audit — 13 vulnerabilities, root access',
+      es: '13 formas de entrar, y qué habría visto un SOC',
+      en: '13 ways in, and what a SOC would have seen',
     },
     meta: {
       es: 'Proyecto KeepCoding · Febrero 2026',
@@ -285,45 +294,46 @@ export const projects: Project[] = [
     },
     bullets: [
       {
-        es: 'Auditoría de seguridad de caja negra sobre Metasploitable 2 siguiendo OWASP, PTES y OSSTMM. Se identificaron y explotaron 13 vulnerabilidades (8 críticas, CVSS 9.0–10.0), obteniendo acceso root por 6 vectores distintos (vsFTPd 2.3.4 backdoor, Samba, Java-RMI 1099, NFS, entre otros).',
-        en: 'Black-box security audit of Metasploitable 2 following OWASP, PTES and OSSTMM. 13 vulnerabilities identified and exploited (8 critical, CVSS 9.0–10.0), obtaining root access through 6 different vectors (vsFTPd 2.3.4 backdoor, Samba, Java-RMI 1099, NFS, and more).',
+        es: 'Metasploitable 2 es una máquina que se hace vulnerable a propósito para aprender. En mi propia red encontré 30 puertos abiertos, entré de 13 maneras y en 5 acabé siendo administrador: vsFTPd, Samba, Java RMI, UnrealIRCd y una consola abierta sin contraseña.',
+        en: 'Metasploitable 2 is a machine made vulnerable on purpose, for learning. On my own network I found 30 open ports, got in 13 ways and ended up as administrator in 5 of them: vsFTPd, Samba, Java RMI, UnrealIRCd and an open shell with no password.',
       },
       {
-        es: 'Reconocimiento con Nmap y Nikto, explotación con Metasploit y sesiones meterpreter, y documentación del impacto en el negocio y la remediación en un informe profesional.',
-        en: 'Reconnaissance with Nmap and Nikto, exploitation with Metasploit and meterpreter sessions, and documentation of business impact and remediation in a professional report.',
+        es: 'El repositorio mira esos mismos ataques desde el otro lado: qué rastro deja cada uno y dos reglas de detección, para Suricata y en Sigma, todavía sin probar en marcha. También corregí las gravedades del informe con las de NVD.',
+        en: 'The repository looks at those same attacks from the other side: the trace each one leaves, and two detection rules, for Suricata and in Sigma, not yet tried on live traffic. I also corrected the report’s severities against NVD.',
       },
     ],
-    stack: ['Nmap', 'Metasploit', 'Nikto', 'Hydra', 'enum4linux', 'Meterpreter', 'OWASP/PTES'],
+    stack: ['Nmap', 'Metasploit', 'Nikto', 'enum4linux', 'Suricata', 'Sigma'],
     github: 'https://github.com/niconavares/Pentesting',
     shots: [
-      { src: 'pentesting-1', w: 654, h: 775, caption: { es: 'Escaneo de puertos y servicios con Nmap', en: 'Port and service scanning with Nmap' } },
-      { src: 'pentesting-2', w: 1537, h: 909, caption: { es: 'Explotación con Metasploit (módulo mysql_login)', en: 'Exploitation with Metasploit (mysql_login module)' } },
+      { src: 'pentesting-1', w: 654, h: 775, caption: { es: 'Los 30 puertos abiertos, con Nmap', en: 'The 30 open ports, with Nmap' } },
+      { src: 'pentesting-samba', w: 989, h: 652, caption: { es: 'Samba: el servidor llama a mi puerto 4444 y me da una consola de administrador', en: 'Samba: the server calls my port 4444 and hands me an administrator shell' } },
       { src: 'pentesting-3', w: 988, h: 280, caption: { es: 'Acceso root conseguido (uid=0) vía backdoor de vsFTPd 2.3.4', en: 'Root access obtained (uid=0) via vsFTPd 2.3.4 backdoor' } },
     ],
   },
   {
     slug: 'bug-bounty',
     kind: 'ataque',
-    name: { es: 'Auditoría Bug Bounty · UPS (HackerOne)', en: 'Bug Bounty Audit · UPS (HackerOne)' },
+    name: { es: 'Reconocimiento · Bug bounty', en: 'Reconnaissance · Bug bounty' },
     tagline: {
-      es: 'Reconocimiento y análisis de vulnerabilidades',
-      en: 'Reconnaissance and vulnerability analysis',
+      es: 'Qué se averigua de una empresa sin entrar en ella',
+      en: 'What you can learn about a company without going in',
     },
     meta: {
-      es: 'Programa Bug Bounty · Feb – Mar 2026',
-      en: 'Bug Bounty Program · Feb – Mar 2026',
+      es: 'Proyecto KeepCoding · Feb – Mar 2026',
+      en: 'KeepCoding Project · Feb – Mar 2026',
     },
     bullets: [
       {
-        es: 'Reconocimiento dentro del alcance del programa público de UPS en HackerOne: 2.568 subdominios localizados, 76 activos y 730 hallazgos con Nuclei, ordenados por gravedad en un informe profesional de 25 páginas.',
-        en: 'Reconnaissance within the scope of the public UPS programme on HackerOne: 2,568 subdomains found, 76 active and 730 Nuclei findings, ranked by severity in a professional 25-page report.',
+        es: 'Reconocimiento de una empresa que tiene un programa público para que le avisen de fallos: 2.567 nombres de máquinas, 117 que contestaron alguna vez y 729 avisos de Nuclei, 727 de ellos informativos. No digo cuál es ni publico los detalles: eso le corresponde a ella.',
+        en: 'Reconnaissance of a company with a public programme for reporting flaws: 2,567 machine names, 117 that answered at least once and 729 Nuclei alerts, 727 of them informational. I don’t say which one it is or publish the details: that is up to them.',
       },
       {
-        es: 'El detalle de los fallos no se publica aquí: en un programa así, eso le corresponde a la empresa afectada.',
-        en: 'The specifics of the flaws are not published here: in a programme like this, that is up to the affected company.',
+        es: 'Meses después volví a contar los datos y encontré tres errores míos: 854 nombres perdidos al limpiar la lista, una sola vuelta que di por buena y avisos que llamé «críticos» sin haberlos comprobado.',
+        en: 'Months later I counted the data again and found three mistakes of my own: 854 names lost while cleaning the list, a single pass I took as good, and alerts I called “critical” without checking them.',
       },
     ],
     stack: ['ShuffleDNS', 'HTTPx', 'Nuclei', 'Masscan', 'Nmap', 'Subzy', 'Maltego', 'SpiderFoot'],
+    github: 'https://github.com/niconavares/Recopilacion-de-Informacion',
   },
   {
     slug: 'criptografia',
@@ -334,17 +344,17 @@ export const projects: Project[] = [
       en: '15 hands-on exercises — from symmetric encryption to digital signatures',
     },
     meta: {
-      es: 'Proyecto KeepCoding · Enero 2026',
-      en: 'KeepCoding Project · January 2026',
+      es: 'Proyecto KeepCoding · Diciembre 2025',
+      en: 'KeepCoding Project · December 2025',
     },
     bullets: [
       {
-        es: '15 retos resueltos en Python cubriendo el espectro completo de criptografía aplicada: AES-CBC y AES-GCM (cifrado simétrico), ChaCha20-Poly1305 (AEAD), RSA-OAEP (asimétrico), firmas digitales (RSA y Ed25519), JWT (seguridad de tokens), HMAC, HKDF (derivación de claves), hashing (SHA-2/SHA-3, efecto avalancha), PGP/GPG y bloques TR-31 (entornos bancarios).',
-        en: '15 challenges solved in Python covering the full applied cryptography spectrum: AES-CBC and AES-GCM (symmetric), ChaCha20-Poly1305 (AEAD), RSA-OAEP (asymmetric), digital signatures (RSA and Ed25519), JWT (token security), HMAC, HKDF (key derivation), hashing (SHA-2/SHA-3, avalanche effect), PGP/GPG and TR-31 key blocks (banking environments).',
+        es: '15 ejercicios con Python y GPG: AES, ChaCha20-Poly1305, RSA-OAEP, firmas con RSA y Ed25519, JWT, HMAC, HKDF, huellas, correo firmado y cifrado, y los bloques de claves TR-31 que usan los bancos.',
+        en: '15 exercises with Python and GPG: AES, ChaCha20-Poly1305, RSA-OAEP, signatures with RSA and Ed25519, JWT, HMAC, HKDF, hashes, signed and encrypted email, and the TR-31 key blocks that banks use.',
       },
       {
-        es: 'Incluye análisis de seguridad de contraseñas (Argon2 vs SHA-1), diseño de API REST segura con AES-GCM, y un escenario corporativo de correo cifrado y firmado con GPG.',
-        en: 'Includes password security analysis (Argon2 vs SHA-1), secure REST API design with AES-GCM, and a corporate email scenario with encrypted and signed messages using GPG.',
+        es: 'Un año después volví a pasar los programas y a leer mis respuestas. Seis tenían errores: cada ficha explica el suyo, y un comprobador repite de una vez todo lo que se puede verificar.',
+        en: 'A year later I ran the programs and read my answers again. Six had mistakes: each page explains its own, and a checker repeats everything that can be verified in one go.',
       },
     ],
     stack: ['Python', 'AES', 'RSA', 'ChaCha20', 'Ed25519', 'JWT', 'GPG', 'HMAC', 'HKDF'],
@@ -360,27 +370,27 @@ export const projects: Project[] = [
     kind: 'base',
     name: { es: 'Machine Learning · Ciberseguridad', en: 'Machine Learning · Cybersecurity' },
     tagline: {
-      es: 'Clasificación supervisada sobre 40.000 incidencias de ciberataques',
-      en: 'Supervised classification on 40,000 cyber-attack incidents',
+      es: 'Cuatro modelos, 40.000 incidencias y por qué no aprendieron nada',
+      en: 'Four models, 40,000 incidents, and why they learned nothing',
     },
     meta: {
-      es: 'Proyecto KeepCoding · Abril 2026',
-      en: 'KeepCoding Project · April 2026',
+      es: 'Proyecto KeepCoding · Marzo 2026',
+      en: 'KeepCoding Project · March 2026',
     },
     bullets: [
       {
-        es: 'Problema de clasificación supervisada sobre un dataset real de 40.000 incidencias y 25 columnas: predecir la acción tomada (Blocked, Ignored, Logged) ante un ciberataque. Exploración de datos, preprocesamiento (eliminación de columnas, nulos a binarios, LabelEncoder), análisis visual con histogramas y heatmaps de correlación.',
-        en: 'Supervised classification on a real dataset of 40,000 incidents and 25 columns: predicting the action taken (Blocked, Ignored, Logged) against a cyber-attack. Data exploration, preprocessing (column removal, null-to-binary, LabelEncoder), visual analysis with histograms and correlation heatmaps.',
+        es: 'La pregunta del curso: ¿se puede adivinar si una incidencia acabó bloqueada, ignorada o solo registrada? Probé vecinos más cercanos, regresión logística, árbol de decisión y Random Forest con 40.000 incidencias y 14 de sus 25 columnas.',
+        en: 'The course’s question: can you guess whether an incident ended up blocked, ignored or just logged? I tried nearest neighbours, logistic regression, a decision tree and a Random Forest on 40,000 incidents and 14 of their 25 columns.',
       },
       {
-        es: '4 modelos entrenados: KNN, Regresión Logística, Árbol de Decisión y Random Forest. Se aplicó GridSearchCV, StandardScaler, Feature Importance y visualización del árbol. Conclusión documentada: las features del dataset no contenían información predictiva suficiente (~33% = azar con 3 clases), demostrando pensamiento crítico sobre los datos.',
-        en: '4 models trained: KNN, Logistic Regression, Decision Tree and Random Forest. Applied GridSearchCV, StandardScaler, Feature Importance and tree visualization. Documented conclusion: the dataset features did not contain sufficient predictive information (~33% = chance with 3 classes), demonstrating critical thinking about data quality.',
+        es: 'La respuesta es que no. El Random Forest se aprende de memoria lo que estudió, y en lo que no ha visto acierta una de cada tres, igual que quien contesta siempre lo mismo. Los datos son sintéticos, y en el repositorio se comprueba con una orden.',
+        en: 'The answer is no. The Random Forest memorises what it studied and, on what it has not seen, gets one in three right, the same as always giving the same answer. The data is synthetic, and the repository lets you check it with one command.',
       },
     ],
     stack: ['Python', 'scikit-learn', 'pandas', 'NumPy', 'Matplotlib', 'Seaborn', 'Jupyter'],
     github: 'https://github.com/niconavares/Machine-Learning',
     shots: [
-      { src: 'ml-1', w: 1632, h: 936, caption: { es: 'Dataset real de intrusiones de red: puertos, protocolo, anomaly scores y tipo de ataque', en: 'Real network-intrusion dataset: ports, protocol, anomaly scores and attack type' } },
+      { src: 'ml-1', w: 1632, h: 936, caption: { es: 'Los datos, sintéticos, de Incribo: puertos, protocolo, nivel de anomalía y tipo de ataque', en: 'The data, synthetic, by Incribo: ports, protocol, anomaly score and attack type' } },
       { src: 'ml-2', w: 1418, h: 930, caption: { es: 'Preprocesamiento: codificación de variables categóricas con LabelEncoder', en: 'Preprocessing: encoding categorical variables with LabelEncoder' } },
       { src: 'ml-3', w: 1800, h: 1265, caption: { es: 'Búsqueda de hiperparámetros de KNN con GridSearchCV (accuracy ~0,34: features sin poder predictivo)', en: 'KNN hyperparameter search with GridSearchCV (accuracy ~0.34: features without predictive power)' } },
     ],
@@ -390,8 +400,8 @@ export const projects: Project[] = [
     kind: 'herramientas',
     name: 'Recon Dashboard',
     tagline: {
-      es: 'Pipeline de reconocimiento automatizado + dashboard Streamlit',
-      en: 'Automated recon pipeline + Streamlit dashboard',
+      es: 'Un panel de reconocimiento, y el fallo que encontré en mi código',
+      en: 'A recon panel, and the flaw I found in my own code',
     },
     meta: {
       es: 'Herramienta propia · 2026',
@@ -399,54 +409,50 @@ export const projects: Project[] = [
     },
     bullets: [
       {
-        es: 'Pipeline de reconocimiento automatizado para Bug Bounty y Red Team: un solo comando lanza 20+ herramientas (subfinder, nuclei, ffuf, nmap, masscan, httpx…) y alimenta un dashboard Streamlit interactivo para gestionar campañas completas.',
-        en: 'Automated recon pipeline for Bug Bounty and Red Team: a single command launches 20+ tools (subfinder, nuclei, ffuf, nmap, masscan, httpx…) and feeds an interactive Streamlit dashboard to manage full campaigns.',
+        es: 'Una orden encadena 21 herramientas conocidas (subfinder, httpx, nmap, nuclei…) y deja un resumen: qué nombres tiene un dominio, qué hay en cada uno y qué habría que arreglar. No empieza si no confirmas que tienes permiso.',
+        en: 'One command chains 21 well-known tools (subfinder, httpx, nmap, nuclei…) and leaves a summary: what names a domain has, what is on each one and what needs fixing. It will not start unless you confirm you have permission.',
+      },
+      {
+        es: 'En diciembre lo repasé como si fuera de otro. El fallo más serio: una orden escondida en el nombre del dominio se ejecutaba. Está arreglado, y nueve pruebas lo vigilan.',
+        en: 'In December I went over it as if it were someone else’s. The most serious flaw: a command hidden in the domain name would run. It is fixed, and nine tests keep watch.',
       },
     ],
     stack: ['Bash', 'Python', 'Streamlit', 'Docker', 'Subfinder', 'Nuclei', 'FFuf', 'Nmap'],
     github: 'https://github.com/niconavares/recon-dashboard',
-  },
-  {
-    slug: 'nanoclaw',
-    kind: 'herramientas',
-    name: 'NanoClaw',
-    tagline: {
-      es: 'Agente IA multi-plataforma con Anthropic Agents SDK',
-      en: 'Multi-platform AI agent with Anthropic Agents SDK',
-    },
-    meta: {
-      es: 'Proyecto personal · 2026',
-      en: 'Personal project · 2026',
-    },
-    bullets: [
-      {
-        es: 'Alternativa ligera a OpenClaw que ejecuta agentes IA en contenedores aislados por seguridad. Se conecta a WhatsApp, Telegram, Slack, Discord y Gmail, con memoria persistente y tareas programadas. Construido sobre el SDK de Agentes de Anthropic.',
-        en: 'Lightweight alternative to OpenClaw that runs AI agents in isolated containers for security. Connects to WhatsApp, Telegram, Slack, Discord and Gmail, with persistent memory and scheduled jobs. Built on Anthropic\'s Agents SDK.',
-      },
+    shots: [
+      { src: 'recon-panel', w: 1400, h: 840, caption: { es: 'El panel rechaza un dominio que lleva una orden dentro', en: 'The panel rejects a domain with a command inside it' } },
     ],
-    stack: ['Python', 'Anthropic SDK', 'Docker', 'WhatsApp', 'Telegram', 'Slack', 'Discord'],
-    github: 'https://github.com/niconavares/nanoclaw',
   },
   {
     slug: 'infraestructura',
     kind: 'base',
     name: { es: 'Infraestructura y Servicios', en: 'Infrastructure and Services' },
     tagline: {
-      es: '5 despliegues reales: VPN, cloud, monitorización, gestión y HTTPS',
-      en: '5 real deployments: VPN, cloud, monitoring, management and HTTPS',
+      es: 'Cinco servidores paso a paso: VPN, nube propia, vigilancia, gestión y HTTPS',
+      en: 'Five servers step by step: VPN, private cloud, monitoring, management and HTTPS',
     },
     meta: {
-      es: 'Proyectos KeepCoding · 2025–2026',
-      en: 'KeepCoding Projects · 2025–2026',
+      es: 'Proyectos KeepCoding · Noviembre 2025',
+      en: 'KeepCoding Projects · November 2025',
     },
     bullets: [
       {
-        es: 'Servidor OpenVPN completo con CA propia, certificados de servidor/cliente y pruebas de conexión. Nextcloud con MySQL en Docker Compose (almacenamiento cloud self-hosted). Zabbix 7.0 con MySQL 8 para monitorización de infraestructura. Redmine 6.1 instalación manual con Ruby/rbenv/MariaDB/Passenger. Apache con HTTPS, Let\'s Encrypt y dominio DuckDNS accesible desde Internet.',
-        en: 'Full OpenVPN server with custom CA, server/client certificates and connection tests. Nextcloud with MySQL on Docker Compose (self-hosted cloud storage). Zabbix 7.0 with MySQL 8 for infrastructure monitoring. Redmine 6.1 manual installation with Ruby/rbenv/MariaDB/Passenger. Apache with HTTPS, Let\'s Encrypt and DuckDNS domain accessible from the Internet.',
+        es: 'Una VPN con su propia autoridad de certificados (OpenVPN), una nube propia (Nextcloud) y un vigilante de equipos (Zabbix) con Docker Compose, un gestor de proyectos instalado a mano (Redmine) y un servidor Apache con HTTPS y dominio de DuckDNS.',
+        en: 'A VPN with its own certificate authority (OpenVPN), a private cloud (Nextcloud) and a machine monitor (Zabbix) on Docker Compose, a project manager installed by hand (Redmine) and an Apache server with HTTPS and a DuckDNS domain.',
+      },
+      {
+        es: 'Un año después repasé las cinco guías: faltaban pasos y había contraseñas escritas. Ahora cada una trae sus ficheros, inventa las claves al montarla y lleva una prueba que GitHub repite en cada cambio.',
+        en: 'A year later I went over the five guides: steps were missing and passwords were written in them. Now each one brings its files, generates its keys when set up, and carries a test that GitHub repeats on every change.',
       },
     ],
     stack: ['OpenVPN', 'Docker', 'Nextcloud', 'Zabbix', 'Redmine', 'Apache', 'Let\'s Encrypt'],
-    github: 'https://github.com/niconavares/openvpn-server',
+    more: [
+      { href: 'https://github.com/niconavares/openvpn-server', label: { es: 'OpenVPN', en: 'OpenVPN' } },
+      { href: 'https://github.com/niconavares/nextcloud-docker', label: { es: 'Nextcloud', en: 'Nextcloud' } },
+      { href: 'https://github.com/niconavares/zabbix-docker', label: { es: 'Zabbix', en: 'Zabbix' } },
+      { href: 'https://github.com/niconavares/redmine-manual-install', label: { es: 'Redmine', en: 'Redmine' } },
+      { href: 'https://github.com/niconavares/apache-https-duckdns', label: { es: 'Apache y HTTPS', en: 'Apache and HTTPS' } },
+    ],
   },
 ];
 
@@ -454,67 +460,35 @@ export type OtherProject = { name: string | L10n; desc: L10n; github: string };
 
 export const otherProjects: OtherProject[] = [
   {
-    name: 'VULNES',
+    name: 'VulnES',
     desc: {
-      es: 'Plataforma web de CVEs en español con IA local (Ollama + gemma2:2b) · Next.js + Supabase',
-      en: 'Spanish-language CVE web platform with local AI (Ollama + gemma2:2b) · Next.js + Supabase',
+      es: 'Los fallos graves del día en español: primero los que ya se usan en ataques · Python y Next.js',
+      en: 'The day’s serious flaws in Spanish: first those already used in attacks · Python and Next.js',
     },
     github: 'https://github.com/niconavares/vulnes',
   },
   {
-    name: 'VANTAGE',
-    desc: {
-      es: 'Plataforma full-stack de auditoría de redes con IA (Django + Vue.js + Claude API)',
-      en: 'Full-stack network audit platform with AI (Django + Vue.js + Claude API)',
-    },
-    github: 'https://github.com/niconavares/vantage',
-  },
-  {
     name: { es: 'Auditoría WebGoat', en: 'WebGoat Audit' },
     desc: {
-      es: 'Ejercicios de seguridad web sobre la plataforma OWASP WebGoat',
-      en: 'Web security exercises on the OWASP WebGoat platform',
+      es: 'Cinco ataques web hechos a mano en la plataforma de prácticas de OWASP, y qué vería un SOC',
+      en: 'Five web attacks done by hand on OWASP’s practice platform, and what a SOC would see',
     },
     github: 'https://github.com/niconavares/Auditoria-WebGoat-KeepCoding',
   },
   {
     name: 'DevSecOps Lab',
     desc: {
-      es: 'App Python para laboratorio de DevSecOps (CI/CD seguro)',
-      en: 'Python app for DevSecOps lab (secure CI/CD)',
+      es: 'La cadena de publicación de clase: qué rompí al ponerla en marcha y qué aprendí',
+      en: 'The class’s release pipeline: what I broke when I got it running, and what I learned',
     },
     github: 'https://github.com/niconavares/python-app-devsecops-ed11-niconavares',
   },
   {
-    name: 'Nextcloud Docker',
+    name: 'Nova Linux',
     desc: {
-      es: 'Despliegue de Nextcloud + MySQL con Docker Compose',
-      en: 'Nextcloud + MySQL deployment with Docker Compose',
+      es: 'Un Ubuntu a mi manera, construido de principio a fin por un guion cada semana',
+      en: 'An Ubuntu my own way, built from start to finish by a script every week',
     },
-    github: 'https://github.com/niconavares/nextcloud-docker',
-  },
-  {
-    name: 'Zabbix Docker',
-    desc: {
-      es: 'Zabbix 7.0 + MySQL 8 con Docker Compose (monitorización)',
-      en: 'Zabbix 7.0 + MySQL 8 with Docker Compose (monitoring)',
-    },
-    github: 'https://github.com/niconavares/zabbix-docker',
-  },
-  {
-    name: 'Redmine',
-    desc: {
-      es: 'Instalación manual de Redmine 6.1 con Ruby, rbenv, MariaDB y Passenger',
-      en: 'Manual Redmine 6.1 install with Ruby, rbenv, MariaDB and Passenger',
-    },
-    github: 'https://github.com/niconavares/redmine-manual-install',
-  },
-  {
-    name: 'Apache HTTPS',
-    desc: {
-      es: 'Servidor Apache con HTTPS, Let\'s Encrypt y dominio DuckDNS',
-      en: 'Apache server with HTTPS, Let\'s Encrypt and DuckDNS domain',
-    },
-    github: 'https://github.com/niconavares/apache-https-duckdns',
+    github: 'https://github.com/niconavares/nova-linux',
   },
 ];
