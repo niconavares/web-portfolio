@@ -3,14 +3,26 @@
 // Hay 11.320 puntos y cada uno son 100 ataques del servidor trampa. Son siempre los mismos:
 // pasan de una figura a la siguiente según se baja por la página.
 //
-//   0 retrato · 1 servidor solo · 2 pantalla llena · 3 planeta · 4 barras · 5 «123456» · 6 escudo
+//   0 retrato · 1 servidor solo · 2 pantalla llena · 3 planeta · 4 barras · 5 «123456»
+//   6 los 10.000 registros de la muestra · 7 quedan los 85 que entraron · 8 queda uno
+//
+// En las tres últimas cada punto es un registro, no 100 ataques: sobran 1.320 y se apartan.
 //
 // Cada figura es un bloque de memoria con la posición de los 11.320 puntos. El sombreador mezcla
 // dos figuras vecinas; la CPU solo decide cuáles y en qué momento.
 
 export const GROUPS = [4650, 4570, 1230, 750, 120]; // = barras de src/data/home.ts / 100
 export const COUNT = GROUPS.reduce((a, b) => a + b, 0);
-export const LAST = 6;
+export const LAST = 8;
+/** La muestra: 100 x 100 registros. Los que entran se van cayendo por grupos (cuentas en src/data/home.ts). */
+const SIDE = 100, SAMPLE = SIDE * SIDE;
+const DROPS = [38, 8, 38]; // de 85 a 47, de 47 a 39 y de 39 a 1
+const MARKS = DROPS.reduce((a, b) => a + b, 1);
+/** En qué parte del último tramo empieza a caer cada grupo (de 0 a 1) y en cuál se mueve el que queda. */
+const FALLS: [number, number][] = [[0.08, 0.18], [0.4, 0.44], [0.62, 0.72]];
+const STAY = 0.84, STAG = 9;
+/** Momento del último tramo en que cambia la cuenta: 85, 47, 39, 1. */
+export const COUNTS_AT = [0, 0.17, 0.46, 0.7];
 
 const FLOATS = 6; // x, y, z, diámetro, opacidad, tono (0 marfil · 1 coral)
 const TAU = Math.PI * 2;
@@ -24,7 +36,8 @@ export type Slots = {
   globe: Rect;
   bars: Rect[];
   key: Rect;
-  shield: Rect;
+  sample: Rect;
+  one: Rect;
 };
 type Globe = [number, number, number]; // centro x, centro y, radio
 
@@ -35,7 +48,7 @@ attribute vec3 aPosB; attribute vec3 aFxB;
 attribute vec4 aRnd;
 attribute float aEdge;
 uniform vec2 uRes; uniform float uDpr; uniform float uTime;
-uniform float uT; uniform float uStag; uniform float uEdge; uniform float uSwirl;
+uniform float uT; uniform float uStag; uniform float uEdge; uniform float uSwirl; uniform float uDrop; uniform float uPulse;
 uniform vec4 uGlobeA; uniform vec4 uGlobeB; uniform float uTilt;
 uniform float uHits; uniform float uWave; uniform float uTrail; uniform float uFade;
 uniform vec4 uPtr;
@@ -53,9 +66,9 @@ vec3 globo(vec3 p, vec4 g) {
 float cara(vec3 p, vec4 g) { return g.z < 1. ? 1. : mix(.04, 1., smoothstep(-.12, .5, p.z / g.z)); }
 
 void main() {
-  float delay = mix(aRnd.x, aEdge * .82 + aRnd.x * .18, uEdge);
-  float t = clamp(uT * (1. + uStag) - delay * uStag, 0., 1.);
-  t = t * t * t * (t * (t * 6. - 15.) + 10.);
+  float delay = mix(aRnd.x, aEdge, uEdge);
+  float raw = clamp(uT * (1. + uStag) - delay * uStag, 0., 1.);
+  float t = raw * raw * raw * (raw * (raw * 6. - 15.) + 10.);
 
   vec3 a = globo(aPosA, uGlobeA), b = globo(aPosB, uGlobeB);
   float alA = aFxA.y * cara(a, uGlobeA), alB = aFxB.y * cara(b, uGlobeB);
@@ -69,13 +82,15 @@ void main() {
   }
 
   vec3 p = mix(a, b, t);
+  p.y = mix(p.y, mix(a.y, b.y, raw * raw), uDrop); // al caer pesan: empiezan despacio y aceleran
   float mid = sin(3.14159 * t);
   float ang = aRnd.y * 6.2831 + p.y * .006 + uTime * .3;
   p.xy += vec2(cos(ang), sin(ang)) * mid * uSwirl * (.25 + aRnd.z);
 
   float size = mix(aFxA.x, aFxB.x, t);
-  float alpha = mix(alA, alB, t);
+  float alpha = mix(alA, alB, mix(t, raw * raw * raw * raw, uDrop));
   float tone = mix(aFxA.z, aFxB.z, t);
+  size *= 1. + uPulse * tone * .3 * sin(uTime * 2.6 + aRnd.y * 6.28);
 
   // Impactos: de vez en cuando un punto se enciende.
   float hit = pow(.5 + .5 * sin(uTime * (.5 + aRnd.z * .9) + aRnd.y * 80.), 240.) * uHits;
@@ -193,6 +208,12 @@ function fill(n: number, area: number, box: Rect, inside: (x: number, y: number)
   return { pts: best, step: bestStep };
 }
 
+const make = () => new Float32Array(COUNT * FLOATS);
+const set = (d: Float32Array, i: number, x: number, y: number, z: number, size: number, alpha: number, tone: number) => {
+  const o = i * FLOATS;
+  d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = size; d[o + 4] = alpha; d[o + 5] = tone;
+};
+
 export class Field {
   private gl: WebGLRenderingContext;
   private prog!: WebGLProgram;
@@ -204,7 +225,10 @@ export class Field {
   private bufs: WebGLBuffer[] = [];
   private chaos!: WebGLBuffer;
   private rndBuf!: WebGLBuffer;
-  private edgeBuf!: WebGLBuffer;
+  private edgeBuf!: WebGLBuffer;  // orden de salida del retrato, de izquierda a derecha
+  private rainBuf!: WebGLBuffer;  // orden en que cae la muestra
+  private dropBuf!: WebGLBuffer;  // orden en que caen los 85
+  private marks: number[] = [];   // casillas de los que entraron; la primera es la que se queda
   private arcBuf!: WebGLBuffer;
   private arcCount = 0;
   private w = 1;
@@ -225,10 +249,27 @@ export class Field {
     if (!gl) throw new Error('sin WebGL');
     this.gl = gl;
     this.perm = shuffled(COUNT, this.rnd);
+    this.pickMarks();
     canvas.addEventListener('webglcontextlost', (e) => {
       e.preventDefault();
       this.lost = true;
     });
+  }
+
+  /** Los 85, repartidos sin que se amontonen: cada uno es el candidato más alejado de los ya elegidos. */
+  private pickMarks() {
+    const rnd = seeded(85);
+    const put = (c: number, r: number) => this.marks.push(r * SIDE + c);
+    put(64, 38);
+    while (this.marks.length < MARKS) {
+      let best = [0, 0], far = -1;
+      for (let k = 0; k < 14; k++) {
+        const c = 4 + ((rnd() * (SIDE - 8)) | 0), r = 4 + ((rnd() * (SIDE - 8)) | 0);
+        const d = Math.min(...this.marks.map((m) => Math.hypot((m % SIDE) - c, Math.floor(m / SIDE) - r)));
+        if (d > far) { far = d; best = [c, r]; }
+      }
+      put(best[0], best[1]);
+    }
   }
 
   async load() {
@@ -262,7 +303,7 @@ export class Field {
     this.prog = make(VERT, FRAG);
     this.arcProg = make(ARC_VERT, ARC_FRAG);
     for (const n of ['aPosA', 'aFxA', 'aPosB', 'aFxB', 'aRnd', 'aEdge']) this.loc[n] = gl.getAttribLocation(this.prog, n);
-    for (const n of ['uRes', 'uDpr', 'uTime', 'uT', 'uStag', 'uEdge', 'uSwirl', 'uGlobeA', 'uGlobeB', 'uTilt', 'uHits', 'uWave', 'uTrail', 'uFade', 'uPtr'])
+    for (const n of ['uRes', 'uDpr', 'uTime', 'uT', 'uStag', 'uEdge', 'uSwirl', 'uDrop', 'uPulse', 'uGlobeA', 'uGlobeB', 'uTilt', 'uHits', 'uWave', 'uTrail', 'uFade', 'uPtr'])
       this.uni[n] = gl.getUniformLocation(this.prog, n);
     for (const n of ['aFrom', 'aTo', 'aP']) this.arcLoc[n] = gl.getAttribLocation(this.arcProg, n);
     for (const n of ['uRes', 'uDpr', 'uTime', 'uGlobe', 'uTilt', 'uShow']) this.arcUni[n] = gl.getUniformLocation(this.arcProg, n);
@@ -272,6 +313,8 @@ export class Field {
     this.rndBuf = this.buffer(rnd);
     this.chaos = gl.createBuffer()!;
     this.edgeBuf = gl.createBuffer()!;
+    this.rainBuf = gl.createBuffer()!;
+    this.dropBuf = gl.createBuffer()!;
     for (let i = 0; i <= LAST; i++) this.bufs.push(gl.createBuffer()!);
     this.buildArcs();
   }
@@ -340,7 +383,7 @@ export class Field {
   }
 
   // ---------- Figuras ----------
-  resize(w: number, h: number, slots: Slots) {
+  private size(w: number, h: number) {
     this.w = w;
     this.h = h;
     this.dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -348,12 +391,37 @@ export class Field {
     this.canvas.height = Math.round(h * this.dpr);
     this.gl.viewport(0, 0, this.canvas.width, this.canvas.height);
     this.trail = Math.min(w * 0.24, 340);
+  }
 
-    const make = () => new Float32Array(COUNT * FLOATS);
-    const set = (d: Float32Array, i: number, x: number, y: number, z: number, size: number, alpha: number, tone: number) => {
-      const o = i * FLOATS;
-      d[o] = x; d[o + 1] = y; d[o + 2] = z; d[o + 3] = size; d[o + 4] = alpha; d[o + 5] = tone;
+  /** Punto `k` del retrato, ya colocado en su caja. */
+  private portrait(k: number, P: Rect) {
+    const f = this.face, o = k * 4, l = f[o + 3] / 255, u = P.w / 1400;
+    return {
+      x: P.x + (((f[o] << 4) | (f[o + 1] >> 4)) / 4095) * P.w,
+      y: P.y + ((((f[o + 1] & 15) << 8) | f[o + 2]) / 4095) * P.h,
+      size: u * (2 + 3.2 * l),
+      alpha: 0.34 + 0.66 * l,
     };
+  }
+
+  /** Cierre de la página: solo hacen falta el polvo y la cara. Se dibuja con draw(0, tiempo, avance). */
+  resizeFace(w: number, h: number, P: Rect) {
+    this.size(w, h);
+    this.trail *= 0.6;
+    const face = make(), dust = make(), rnd = seeded(11);
+    for (let i = 0; i < COUNT; i++) {
+      const p = this.portrait(i, P);
+      set(face, i, p.x, p.y, 0, p.size, p.alpha, 0);
+      set(dust, i, rnd() * w * 1.1 - w * 0.05, rnd() * h * 1.1 - h * 0.05, 0, 1.2 + rnd() * 1.6, 0.1 + rnd() * 0.5, rnd() < 0.0075 ? 1 : 0);
+    }
+    this.put(this.chaos, dust);
+    this.put(this.edgeBuf, new Float32Array(COUNT));
+    this.put(this.bufs[0], face);
+    this.put(this.bufs[1], face);
+  }
+
+  resize(w: number, h: number, slots: Slots) {
+    this.size(w, h);
     const rnd = seeded(77);
 
     // 3 · Planeta. El orden de los puntos (de norte a sur) manda en las demás figuras.
@@ -384,19 +452,17 @@ export class Field {
 
     // 0 · Retrato. Se empareja por ángulo con la pantalla llena: la cara estalla hacia fuera, sin cruces.
     const P = slots.portrait;
-    const fx = (k: number) => P.x + (((this.face[k * 4] << 4) | (this.face[k * 4 + 1] >> 4)) / 4095) * P.w;
-    const fy = (k: number) => P.y + ((((this.face[k * 4 + 1] & 15) << 8) | this.face[k * 4 + 2]) / 4095) * P.h;
+    const F = Array.from({ length: COUNT }, (_, k) => this.portrait(k, P));
     const pcx = P.x + P.w * 0.48, pcy = P.y + P.h * 0.42;
     const S = slots.server, scx = S.x + S.w / 2, scy = S.y + S.h / 2;
-    const byFace = Array.from({ length: COUNT }, (_, k) => k).sort((p, q) => Math.atan2(fy(p) - pcy, fx(p) - pcx) - Math.atan2(fy(q) - pcy, fx(q) - pcx));
+    const byFace = Array.from({ length: COUNT }, (_, k) => k).sort((p, q) => Math.atan2(F[p].y - pcy, F[p].x - pcx) - Math.atan2(F[q].y - pcy, F[q].x - pcx));
     const byCell = Array.from({ length: COUNT }, (_, k) => k).sort((p, q) => Math.atan2(cellOf[p][1] - scy, cellOf[p][0] - scx) - Math.atan2(cellOf[q][1] - scy, cellOf[q][0] - scx));
     const face = make();
     const edge = new Float32Array(COUNT);
-    const k0 = P.w / 1400;
     for (let i = 0; i < COUNT; i++) {
-      const id = byCell[i], k = byFace[i], l = this.face[k * 4 + 3] / 255;
-      set(face, id, fx(k), fy(k), 0, k0 * (2 + 3.2 * l), 0.34 + 0.66 * l, 0);
-      edge[id] = Math.min(1, Math.max(0, (fx(k) - P.x - P.w * 0.12) / (P.w * 0.8)));
+      const id = byCell[i], p = F[byFace[i]];
+      set(face, id, p.x, p.y, 0, p.size, p.alpha, 0);
+      edge[id] = Math.min(1, Math.max(0, (p.x - P.x - P.w * 0.12) / (P.w * 0.8)));
     }
     this.put(this.edgeBuf, edge);
 
@@ -463,20 +529,52 @@ export class Field {
       else set(key, id, rnd() * w, rnd() * h, 0, 1.4, 0.13, 0);
     }
 
-    // 6 · Escudo con el visto bueno.
-    const shield = make();
-    const E = slots.shield;
-    const sh = this.shieldTest(E);
-    const sf = fill(COUNT, sh.area, E, (x, y) => sh.shield(x, y));
-    const sp = sf.pts;
-    while (sp.length > COUNT) sp.splice((rnd() * sp.length) | 0, 1);
-    for (let i = 0; i < COUNT; i++) {
-      const p = sp[i] ?? [E.x + E.w / 2, E.y + E.h / 2];
-      const ok = sh.check(p[0], p[1]);
-      set(shield, i, p[0], p[1], 0, sf.step * (ok ? 0.92 : 0.44), ok ? 1 : 0.5, ok ? 1 : 0);
+    // 6 · La muestra: un cuadrado de 100 x 100, un punto por registro. Los 85 que entraron, encendidos.
+    const sample = make(), funnel = make(), one = make();
+    const rain = new Float32Array(COUNT), drop = new Float32Array(COUNT);
+    const Q = slots.sample, side = Math.min(Q.w, Q.h), cell = side / SIDE;
+    const qx = Q.x + (Q.w - side) / 2, qy = Q.y + (Q.h - side) / 2;
+    const at = (c: number) => [qx + ((c % SIDE) + 0.5) * cell, qy + (Math.floor(c / SIDE) + 0.5) * cell];
+    // Cada punto va a la columna que le pilla más cerca desde «123456»: así no se cruzan.
+    const near = this.perm.slice(0, SAMPLE).sort((p, q) => key[p * FLOATS] - key[q * FLOATS]);
+    const who = new Int32Array(SAMPLE);
+    for (let c = 0; c < SIDE; c++) shuffled(SIDE, rnd).forEach((r, k) => (who[r * SIDE + c] = near[c * SIDE + k]));
+    const hot = new Map(this.marks.map((c, k) => [c, k]));
+    const O = slots.one, big1 = Math.min(26, w * 0.05), mid = Math.max(8, Math.min(15, cell * 1.9));
+    for (let c = 0; c < SAMPLE; c++) {
+      const id = who[c], k = hot.get(c), [x, y] = at(c);
+      const under = h + 40 + rnd() * h * 0.25, slide = x + (rnd() - 0.5) * 60;
+      rain[id] = 0.75 * (1 - Math.floor(c / SIDE) / SIDE) + rnd() * 0.25;
+      if (k === undefined) {
+        set(sample, id, x, y, 0, Math.max(1.3, cell * 0.5), 0.62, 0);
+        set(funnel, id, slide, under, 0, Math.max(1.3, cell * 0.5), 0, 0);
+        set(one, id, slide, under, 0, 1, 0, 0);
+        continue;
+      }
+      set(sample, id, x, y, 0, Math.max(3, cell * 1.02), 1, 1);
+      // 7 · Los demás caen y estos se quedan donde estaban, más grandes.
+      set(funnel, id, x, y, 0, mid, 1, 1);
+      // 8 · Van cayendo por grupos hasta que queda uno, que se coloca en su sitio.
+      if (k === 0) {
+        set(one, id, O.x + O.w / 2, O.y + O.h / 2, 0, big1, 1, 1);
+        drop[id] = (STAY * (1 + STAG)) / STAG;
+      } else {
+        set(one, id, slide, under, 0, mid, 0, 1);
+        let g = 0, n = k - 1;
+        while (n >= DROPS[g]) n -= DROPS[g++];
+        const [from, to] = FALLS[g];
+        drop[id] = ((from + (to - from) * (n / Math.max(1, DROPS[g] - 1))) * (1 + STAG)) / STAG;
+      }
     }
+    for (let i = SAMPLE; i < COUNT; i++) {
+      const id = this.perm[i], o = id * FLOATS;
+      for (const d of [sample, funnel, one]) set(d, id, key[o], h + 60, 0, 1, 0, 0);
+      rain[id] = rnd();
+    }
+    this.put(this.rainBuf, rain);
+    this.put(this.dropBuf, drop);
 
-    [face, alone, full, globe, bars, key, shield].forEach((d, i) => this.put(this.bufs[i], d));
+    [face, alone, full, globe, bars, key, sample, funnel, one].forEach((d, i) => this.put(this.bufs[i], d));
   }
 
   /** Dibuja un texto en un lienzo aparte y devuelve qué píxeles quedan dentro de las letras. */
@@ -507,34 +605,8 @@ export class Field {
     };
   }
 
-  private shieldTest(E: Rect) {
-    const c = document.createElement('canvas');
-    const q = 400 / E.w;
-    c.width = 400;
-    c.height = Math.round(E.h * q);
-    const x = c.getContext('2d', { willReadFrequently: true })!;
-    // Mismo escudo que el logotipo (lienzo de 24 x 24, recortado a su caja).
-    const k = 400 / 15;
-    x.setTransform(k, 0, 0, c.height / 19, -4.5 * k, (-2.5 * c.height) / 19);
-    x.fillStyle = '#f00';
-    x.fill(new Path2D('M12 2.5 L19.5 5.5 V11 C19.5 15.6 16.3 19.6 12 21.5 C7.7 19.6 4.5 15.6 4.5 11 V5.5 Z'));
-    x.strokeStyle = '#ff0';
-    x.lineWidth = 1.75;
-    x.lineCap = 'round';
-    x.lineJoin = 'round';
-    x.stroke(new Path2D('M8.6 11.9 L11 14.3 L15.4 9.6'));
-    const d = x.getImageData(0, 0, c.width, c.height).data;
-    let area = 0;
-    for (let i = 0; i < d.length; i += 4) if (d[i] > 127) area++;
-    const at = (px: number, py: number, ch: number) => {
-      const X = Math.round((px - E.x) * q), Y = Math.round((py - E.y) * q);
-      return X >= 0 && Y >= 0 && X < c.width && Y < c.height && d[(Y * c.width + X) * 4 + ch] > 127;
-    };
-    return { area: area / (q * q), shield: (a: number, b: number) => at(a, b, 0), check: (a: number, b: number) => at(a, b, 1) };
-  }
-
   // ---------- Dibujo ----------
-  /** `s` va de 0 a 6 (figuras). `intro` de 0 a 1 mientras los puntos llegan por primera vez. */
+  /** `s` va de 0 a 8 (figuras). `intro` de 0 a 1 mientras los puntos llegan por primera vez. */
   draw(s: number, time: number, intro: number) {
     const gl = this.gl;
     if (this.lost) return;
@@ -543,7 +615,8 @@ export class Field {
     const entering = intro < 1;
     const A = entering ? this.chaos : this.bufs[i];
     const B = entering ? this.bufs[0] : this.bufs[i + 1];
-    const t = entering ? intro : Field.hold(f);
+    const falling = !entering && i === LAST - 1; // el último tramo va por partes: sin pausa al principio ni al final
+    const t = entering ? intro : falling ? f : Field.hold(f);
     const near = (k: number) => Math.max(0, 1 - Math.abs(s - k));
 
     gl.clearColor(0, 0, 0, 0);
@@ -564,7 +637,7 @@ export class Field {
     bind(B, 'aPosB', 3, 24, 0);
     bind(B, 'aFxB', 3, 24, 12);
     bind(this.rndBuf, 'aRnd', 4, 0, 0);
-    bind(this.edgeBuf, 'aEdge', 1, 0, 0);
+    bind(i === 6 ? this.rainBuf : falling ? this.dropBuf : this.edgeBuf, 'aEdge', 1, 0, 0);
 
     const spin = -0.35 + (s - 3) * 0.9 + time * 0.035;
     const g = (k: number) => (!entering && k === 3 ? [this.globe[0], this.globe[1], this.globe[2], spin] : [0, 0, 0, 0]) as [number, number, number, number];
@@ -573,9 +646,11 @@ export class Field {
     gl.uniform1f(u.uDpr, this.dpr);
     gl.uniform1f(u.uTime, time);
     gl.uniform1f(u.uT, t);
-    gl.uniform1f(u.uStag, entering ? 0.9 : i === 0 ? 1.5 : i === 1 ? 1.4 : 0.65);
-    gl.uniform1f(u.uEdge, !entering && i === 0 ? 1 : 0);
-    gl.uniform1f(u.uSwirl, (entering ? 0.1 : i === 0 ? 0.05 : i === 1 ? 0.02 : 0.09) * Math.min(this.w, 1200));
+    gl.uniform1f(u.uStag, entering ? 0.9 : i === 0 ? 1.5 : i === 1 ? 1.4 : i === 6 ? 2.2 : falling ? STAG : 0.65);
+    gl.uniform1f(u.uEdge, entering ? 0 : i === 0 ? 0.82 : i >= 6 ? 1 : 0);
+    gl.uniform1f(u.uDrop, !entering && i >= 6 ? 1 : 0);
+    gl.uniform1f(u.uPulse, Math.min(1, Math.max(0, s - 5.6)));
+    gl.uniform1f(u.uSwirl, (entering ? 0.1 : i === 0 ? 0.05 : i === 1 ? 0.02 : i >= 6 ? 0 : 0.09) * Math.min(this.w, 1200));
     gl.uniform4f(u.uGlobeA, ...g(i));
     gl.uniform4f(u.uGlobeB, ...g(i + 1));
     gl.uniform1f(u.uTilt, -0.5);

@@ -1,67 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
-import Check from '../components/Check.astro';
+import AttackMap from '../components/AttackMap.astro';
+import Brief from '../components/Brief.astro';
+import Case from '../components/Case.astro';
 import Contact from '../components/Contact.astro';
-import Faq from '../components/Faq.astro';
-import Hire from '../components/Hire.astro';
+import Finale from '../components/Finale.astro';
 import Lens from '../components/Lens.astro';
-import Method from '../components/Method.astro';
-import Services from '../components/Services.astro';
+import Path from '../components/Path.astro';
+import Shift from '../components/Shift.astro';
 import Stage from '../components/Stage.astro';
-import Trust from '../components/Trust.astro';
 import Work from '../components/Work.astro';
-import { faq, services } from '../data/home';
-import { contact } from '../data/site';
+import { both, contact, education, skills } from '../data/site';
 
 const site = Astro.site!.href;
-const schema = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    '@id': `${site}#nicolas`,
-    name: contact.name,
-    url: site,
-    image: `${site}og.jpg`,
-    jobTitle: 'Analista de ciberseguridad',
-    email: `mailto:${contact.email}`,
-    address: { '@type': 'PostalAddress', addressLocality: 'Santa Cruz de Tenerife', addressCountry: 'ES' },
-    sameAs: [contact.linkedin, contact.github, contact.credly],
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'ProfessionalService',
-    '@id': `${site}#servicio`,
-    name: 'Nicolás Navares · Ciberseguridad para empresas',
-    description: services.lead.es,
-    url: site,
-    image: `${site}og.jpg`,
-    email: `mailto:${contact.email}`,
-    founder: { '@id': `${site}#nicolas` },
-    address: { '@type': 'PostalAddress', addressLocality: 'Santa Cruz de Tenerife', addressRegion: 'Canarias', addressCountry: 'ES' },
-    areaServed: ['Tenerife', 'Canarias', 'España'],
-    hasOfferCatalog: {
-      '@type': 'OfferCatalog',
-      name: services.title.es,
-      itemListElement: services.items.map((s) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.title.es, description: s.text.es } })),
-    },
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: faq.items.map((f) => ({ '@type': 'Question', name: f.q.es, acceptedAnswer: { '@type': 'Answer', text: f.a.es } })),
-  },
-];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  '@id': `${site}#nicolas`,
+  name: contact.name,
+  url: site,
+  image: `${site}og.jpg`,
+  jobTitle: 'Analista SOC / Blue Team junior',
+  email: `mailto:${contact.email}`,
+  address: { '@type': 'PostalAddress', addressLocality: 'Santa Cruz de Tenerife', addressCountry: 'ES' },
+  sameAs: [contact.linkedin, contact.github, contact.credly],
+  knowsAbout: skills[0].tags.map((t) => both(t).es),
+  hasCredential: education.certs.filter((c) => c.done).map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c.name })),
+};
 ---
 
 <Base schema={schema}>
   <Stage />
-  <Check />
+  <Case />
+  <Brief />
+  <Shift />
+  <AttackMap />
   <Lens />
-  <Services />
-  <Method />
-  <Trust />
   <Work />
-  <Hire />
-  <Faq />
+  <Path />
+  <Finale />
   <Contact />
 </Base>

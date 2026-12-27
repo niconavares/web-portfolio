@@ -1,6 +1,6 @@
 ---
 import { work } from '../data/home';
-import { projects } from '../data/projects';
+import { nameOf, projects } from '../data/projects';
 import Icon from './Icon.astro';
 import Shot from './Shot.astro';
 import T from './T.astro';
@@ -26,7 +26,7 @@ const picks = work.picks.map((s) => projects.find((p) => p.slug === s)!);
             <li class:list={{ 'is-on': i === 0 }}>
               <a href={`/proyectos/${p.slug}/`}>
                 <span class="thumb"><Shot shot={p.shots![0]} sizes="(max-width: 940px) 92vw, 1px" alt="" /></span>
-                <strong class="h2">{p.name.split(' · ')[0]}</strong>
+                <strong class="h2"><T t={nameOf(p, true)} /></strong>
                 <span class="tag"><T t={p.tagline} /></span>
                 <Icon name="arrow" class="arrow" />
               </a>

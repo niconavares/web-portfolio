@@ -1,0 +1,709 @@
+---
+// El caso: una intrusión real del servidor trampa. Primero a velocidad real y después paso a paso,
+// la regla que la detecta y lo que quedaría escrito en el ticket. Datos en src/data/home.ts.
+import { intrusion as c, iocs } from '../data/home';
+import Icon from './Icon.astro';
+import Term from './Term.astro';
+import T from './T.astro';
+
+const repo = 'https://github.com/niconavares/Proyecto-Final-Bootcamp-KEEPCODING';
+// La regla: 39 x 20 = 780 órdenes. Las que tocan las llaves van repartidas; la última en pie es la del caso.
+const COLS = 39, ROWS = 20;
+const hits = [8 * COLS + 25];
+for (let seed = 7; hits.length < c.rule.code[1].left; ) {
+  seed = (seed * 16807) % 2147483647;
+  const i = seed % (COLS * ROWS), near = (h: number) => Math.hypot((h % COLS) - (i % COLS), Math.floor(h / COLS) - Math.floor(i / COLS)) < 2.2;
+  if (!hits.some(near)) hits.push(i);
+}
+const zoom = c.lines.filter((l) => l.at >= c.length - c.burst - 1 && l.time);
+const pct = (at: number) => `${(((at - (c.length - c.burst - 1)) / (c.burst + 1)) * 100).toFixed(1)}%`;
+const letters = (h: string) => String.fromCharCode(parseInt(h, 16));
+---
+
+<section class="case" id="caso">
+  <!-- A velocidad real -->
+  <div class="open" data-replay data-length={c.length}>
+    <div class="wrap">
+      <h2 class="clock">
+        <span class="sr"><T t={{ es: '7,8 segundos', en: '7.8 seconds' }} /></span>
+        <span aria-hidden="true"><b data-clock>7,8</b> <span class="unit"><T t={c.title} /></span></span>
+      </h2>
+      <i class="ruler" aria-hidden="true"><i data-fill></i></i>
+      <div class="say">
+        <p class="lead"><T t={c.lead} /></p>
+        <button class="again" type="button" data-again><Icon name="replay" /><T t={c.again} /></button>
+      </div>
+      <Term live />
+    </div>
+  </div>
+
+  <!-- Paso a paso -->
+  <div class="slow">
+    <div class="halftone" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 class="giant" data-split><T t={c.slow} /></h2>
+      <div class="grid" data-slow>
+        <div class="stick" aria-hidden="true"><Term /></div>
+        <ol class="steps">
+          {
+            c.steps.map((s, i) => (
+              <li data-step={i} class:list={{ 'is-on': i === 0 }}>
+                <h3 class="h2"><T t={s.title} /></h3>
+                <p><T t={s.text} /></p>
+                {s.hex && (
+                  <p class="hex mono" aria-hidden="true">
+                    {s.hex.map((h, k) => <span style={`--i:${k}`}><i>\x{h}</i><b>{letters(h)}</b></span>)}
+                  </p>
+                )}
+                {i === c.steps.length - 1 && (
+                  <div class="zoom" aria-hidden="true">
+                    <i class="all"><i style={`width:${((c.burst / c.length) * 100).toFixed(2)}%`}></i></i>
+                    <svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M99.1 0 L0 20 H100 V0Z" /></svg>
+                    <i class="near">{zoom.map((l, k) => <i style={`left:${pct(l.at)};--i:${k}`} />)}</i>
+                    <p class="mono"><span>0 ms</span><span>{c.burst} ms</span></p>
+                  </div>
+                )}
+                {s.tags.length > 0 && <ul class="tags mono">{s.tags.map((x) => <li>{x}</li>)}</ul>}
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+  </div>
+
+  <!-- La regla -->
+  <div class="rule" data-rule>
+    <div class="wrap grid">
+      <div>
+        <h3 class="h1" data-split><T t={c.rule.title} /></h3>
+        <p class="lead" data-in><T t={c.rule.lead} /></p>
+        <ol class="code">
+          {
+            c.rule.code.map((l, i) => (
+              <li style={`--i:${i}`} data-part={i}>
+                <code class="mono">{l.text}</code>
+                <p><b>{l.left}</b> <T t={l.note} /></p>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="small"><T t={c.rule.foot} /></p>
+      </div>
+      <svg class="sieve" viewBox={`0 0 ${COLS * 10} ${ROWS * 10}`} aria-hidden="true">
+        <defs><pattern id="ordenes" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="5" cy="5" r="2.4" fill="#ece6d9" /></pattern></defs>
+        <rect class="rest" width={COLS * 10} height={ROWS * 10} fill="url(#ordenes)" />
+        <g class="keys">{hits.slice(1).map((h) => <circle cx={(h % COLS) * 10 + 5} cy={Math.floor(h / COLS) * 10 + 5} r="3.2" />)}</g>
+        <g class="it" transform={`translate(${(hits[0] % COLS) * 10 + 5} ${Math.floor(hits[0] / COLS) * 10 + 5})`}><circle class="ring" r="11" /><circle class="dot" r="3.2" /></g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- El ticket -->
+  <div class="ticket on-paper">
+    <div class="wrap">
+      <header>
+        <h3 class="h1" data-split><T t={c.ticket.title} /></h3>
+        <p class="lead" data-in><T t={c.ticket.lead} /></p>
+      </header>
+      <div class="sheet">
+        <div class="verdict" data-watch>
+          <p class="stamp"><T t={c.ticket.verdict} /></p>
+          <p class="kind"><T t={c.ticket.kind} /></p>
+          <p class="id mono">{c.session}<br />2026-06-28 02:16:28 UTC</p>
+        </div>
+        <div class="body">
+          <div data-in><h4 class="h3"><T t={c.ticket.what.h} /></h4><p><T t={c.ticket.what.p} /></p></div>
+          <div data-in><h4 class="h3"><T t={c.ticket.todo.h} /></h4><ol>{c.ticket.todo.items.map((x) => <li><T t={x} /></li>)}</ol></div>
+          <div data-in><h4 class="h3"><T t={c.ticket.unknown.h} /></h4><p><T t={c.ticket.unknown.p} /></p></div>
+        </div>
+        <div class="iocs" data-in>
+          <h4 class="h3"><T t={c.ticket.iocs.h} /></h4>
+          <ul class="mono">
+            {
+              iocs.map((x) => (
+                <li>
+                  <span class="type">{x.type}</span>
+                  <button type="button" data-copy={x.value}>
+                    <span class="val">{x.type === 'IP' ? x.value.replace(/\.(\d+)$/, '[.]$1') : x.value}</span>
+                    <Icon name="copy" class="a" /><Icon name="check" class="b" /><span class="sr"><T t={{ es: 'Copiar', en: 'Copy' }} /></span>
+                  </button>
+                  <span class="note"><T t={x.note} /></span>
+                </li>
+              ))
+            }
+          </ul>
+          <p class="more">
+            <a class="link" href="/datos/redtail-indicadores.csv" download><T t={c.ticket.iocs.more} /> <Icon name="down" /></a>
+            <a class="link" href={repo} target="_blank" rel="noopener"><T t={c.ticket.iocs.source} /> <Icon name="out" /></a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/case.ts';
+</script>
+
+<style>
+  /* ---------- A velocidad real ---------- */
+  .open {
+    background: var(--coral);
+    color: var(--ink);
+    padding-block: max(calc(var(--nav-h) + 1.25rem), 11svh) clamp(4rem, 9vw, 8rem);
+  }
+  .open :focus-visible {
+    outline-color: var(--ink);
+  }
+  .clock {
+    font-size: clamp(4.2rem, min(17.5vw, 24svh), 17rem);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 0.82;
+    white-space: nowrap;
+    margin-left: -0.04em;
+  }
+  .clock b {
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+  }
+  .unit {
+    font-size: 0.5em;
+    letter-spacing: -0.055em;
+  }
+  .ruler {
+    display: block;
+    height: 26px;
+    margin-top: clamp(1.4rem, min(3vw, 3.4svh), 2.6rem);
+    background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px calc((100% - 2px) / 78)) 0 0 / 100% 100%;
+    -webkit-mask-image: linear-gradient(#000 40%, transparent 40%);
+    mask-image: linear-gradient(#000 40%, transparent 40%);
+    position: relative;
+  }
+  .ruler > i {
+    position: absolute;
+    inset: 0 auto auto 0;
+    height: 40%;
+    width: 100%;
+    background: var(--ink);
+    transform-origin: 0 0;
+  }
+  .say {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 1.25rem 3rem;
+    margin-block: 0.4rem clamp(1.4rem, 3.4svh, 2.6rem);
+  }
+  .open .lead {
+    color: var(--ink);
+    font-weight: 500;
+    max-width: 31em;
+  }
+  .again {
+    display: none;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.5rem 0;
+    font-weight: 700;
+    transition: opacity 0.3s;
+  }
+  .again :global(svg) {
+    width: 1.2rem;
+    height: 1.2rem;
+    transition: transform 0.7s var(--ease);
+  }
+  .again:hover :global(svg) {
+    transform: rotate(-180deg);
+  }
+  .again:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+  :global(.js) .again {
+    display: inline-flex;
+  }
+
+  /* ---------- Paso a paso ---------- */
+  .slow {
+    position: relative;
+    padding-block: clamp(9rem, 16vw, 14rem) var(--sec);
+  }
+  /* El coral se deshace en puntos cada vez más pequeños. */
+  .halftone {
+    --s: clamp(14px, 1.7vw, 24px);
+    position: absolute;
+    inset: -1px 0 auto;
+    height: calc(var(--s) * 8);
+    background-image:
+      radial-gradient(circle, var(--coral) 68%, transparent 70%), radial-gradient(circle, var(--coral) 60%, transparent 62%),
+      radial-gradient(circle, var(--coral) 51%, transparent 53%), radial-gradient(circle, var(--coral) 42%, transparent 44%),
+      radial-gradient(circle, var(--coral) 33%, transparent 35%), radial-gradient(circle, var(--coral) 24%, transparent 26%),
+      radial-gradient(circle, var(--coral) 16%, transparent 18%), radial-gradient(circle, var(--coral) 9%, transparent 11%);
+    background-size: var(--s) var(--s);
+    background-repeat: repeat-x;
+    background-position: 0 0, 0 var(--s), 0 calc(var(--s) * 2), 0 calc(var(--s) * 3), 0 calc(var(--s) * 4), 0 calc(var(--s) * 5), 0 calc(var(--s) * 6), 0 calc(var(--s) * 7);
+  }
+  .giant {
+    font-size: clamp(2.9rem, 9vw, 8.6rem);
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    line-height: 0.92;
+  }
+  .slow .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    margin-top: clamp(2rem, 4vw, 3.5rem);
+  }
+  .stick {
+    position: sticky;
+    top: calc(50svh - 15.5rem);
+    align-self: start;
+    padding-block: 2rem;
+  }
+  .steps > li {
+    display: grid;
+    align-content: center;
+    gap: 1.1rem;
+    min-height: 78svh;
+    transition: opacity 0.5s;
+  }
+  .steps > li:last-child {
+    min-height: 90svh;
+  }
+  :global(.js) .steps > li:not(.is-on) {
+    opacity: 0.22;
+  }
+  .steps p {
+    font-size: 1.14rem;
+    line-height: 1.55;
+    color: var(--soft);
+  }
+  .tags {
+    display: grid;
+    gap: 0.45rem;
+    margin-top: 0.4rem;
+    color: var(--ivory);
+  }
+  .tags li {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+  }
+  .tags li::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--coral);
+  }
+
+  /* El hexadecimal se da la vuelta y se lee. */
+  .steps .hex {
+    display: flex;
+    gap: 6px;
+    margin-block: 0.5rem;
+    font-size: clamp(1.05rem, 1.5vw, 1.35rem);
+    perspective: 700px;
+  }
+  .hex span {
+    position: relative;
+    display: grid;
+    width: 2.75em;
+    height: 3.1em;
+    transform-style: preserve-3d;
+    transition: transform 0.75s var(--ease) calc(0.5s + var(--i) * 0.09s);
+  }
+  .hex span > * {
+    grid-area: 1 / 1;
+    display: grid;
+    place-items: center;
+    border-radius: 4px;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    font-style: normal;
+  }
+  .hex i {
+    font-size: 0.72em;
+    background: var(--ink-3);
+    color: var(--muted);
+  }
+  .hex b {
+    font-size: 1.5em;
+    background: var(--coral);
+    color: var(--ink);
+    transform: rotateX(180deg);
+  }
+  .is-on .hex span,
+  :global(html:not(.js)) .hex span {
+    transform: rotateX(180deg);
+  }
+
+  /* Los 70 milisegundos, ampliados. */
+  .zoom {
+    margin-top: 0.75rem;
+  }
+  .zoom > i {
+    position: relative;
+    display: block;
+    height: 12px;
+    background: rgb(236 230 217 / 0.16);
+  }
+  .zoom .all i {
+    position: absolute;
+    inset: 0 0 0 auto;
+    background: var(--coral);
+  }
+  .zoom svg {
+    width: 100%;
+    height: 54px;
+    fill: rgb(255 93 54 / 0.16);
+    transform: scaleY(0);
+    transform-origin: 50% 0;
+    transition: transform 0.9s var(--ease) 0.35s;
+  }
+  .zoom .near {
+    height: 46px;
+    background: var(--coral);
+    clip-path: inset(0 0 0 100%);
+    transition: clip-path 1s var(--ease) 0.5s;
+  }
+  .zoom .near i {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    margin-left: -1.5px;
+    background: var(--ink);
+    transform: scaleY(0);
+    transform-origin: 50% 100%;
+    transition: transform 0.4s var(--ease) calc(1s + var(--i) * 0.07s);
+  }
+  .is-on .zoom svg,
+  .is-on .zoom .near i,
+  :global(html:not(.js)) .zoom :is(svg, .near i) {
+    transform: none;
+  }
+  .is-on .zoom .near,
+  :global(html:not(.js)) .zoom .near {
+    clip-path: inset(0);
+  }
+  .zoom p {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 0.5rem;
+    font-size: var(--t-mono);
+  }
+
+  /* ---------- La regla ---------- */
+  .rule {
+    padding-block: 0 calc(var(--sec) * 1.05);
+  }
+  .rule .grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    gap: clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+  }
+  .rule .lead {
+    margin-top: 1.4rem;
+  }
+  .code {
+    margin-block: 2.25rem 1.5rem;
+  }
+  .code li {
+    padding-block: 1rem;
+    border-top: 1px solid var(--line);
+  }
+  .code li:last-child {
+    border-bottom: 1px solid var(--line);
+  }
+  .code code {
+    display: block;
+    width: fit-content;
+    max-width: 100%;
+    font-size: clamp(0.86rem, 1.15vw, 1rem);
+    overflow-wrap: anywhere;
+  }
+  .code p {
+    margin-top: 0.35rem;
+    color: var(--muted);
+    line-height: 1.3;
+  }
+  .code b {
+    font-size: 1.7rem;
+    font-weight: 800;
+    letter-spacing: -0.045em;
+    color: var(--ivory);
+    font-variant-numeric: tabular-nums;
+  }
+  .code li:last-child b {
+    color: var(--coral);
+  }
+  :global(.js) .rule[data-at] .code li {
+    & code {
+      clip-path: inset(0 100% 0 0);
+    }
+    & p {
+      opacity: 0;
+    }
+    &.is-on code {
+      clip-path: inset(0 0 0 0);
+      transition: clip-path 0.8s steps(26);
+    }
+    &.is-on p {
+      opacity: 1;
+      transition: opacity 0.5s 0.75s;
+    }
+  }
+  .sieve {
+    width: 100%;
+    overflow: visible;
+  }
+  .sieve * {
+    transition: opacity 0.9s, fill 0.5s, r 0.8s var(--ease);
+  }
+  .sieve .rest {
+    opacity: 0.13;
+  }
+  .sieve .keys {
+    fill: var(--ivory);
+    opacity: 0.34;
+  }
+  .sieve .dot {
+    fill: var(--coral);
+    r: 5.4px;
+  }
+  .sieve .ring {
+    fill: none;
+    stroke: var(--coral);
+    stroke-width: 1.2;
+  }
+  .rule[data-at='0'] .rest {
+    opacity: 0;
+  }
+  .rule[data-at='1'] .rest {
+    opacity: 0.78;
+  }
+  .rule:is([data-at='0'], [data-at='1']) :is(.keys, .ring, .it) {
+    opacity: 0;
+  }
+  .rule[data-at='2'] {
+    & .keys {
+      opacity: 1;
+    }
+    & .dot {
+      fill: var(--ivory);
+      r: 3.2px;
+    }
+    & .ring {
+      opacity: 0;
+    }
+  }
+  .rule[data-at='3'] .ring {
+    animation: sonar 2.6s var(--ease) infinite;
+  }
+  @keyframes sonar {
+    from {
+      r: 5px;
+      opacity: 1;
+    }
+    to {
+      r: 26px;
+      opacity: 0;
+    }
+  }
+
+  /* ---------- El ticket ---------- */
+  .ticket {
+    padding-block: var(--sec);
+  }
+  .ticket header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: 1.5rem 4rem;
+    align-items: end;
+  }
+  .sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr);
+    gap: clamp(2.5rem, 5vw, 5rem);
+    margin-top: clamp(2.5rem, 5vw, 4.5rem);
+    padding-top: clamp(2rem, 4vw, 3.5rem);
+    border-top: 3px solid var(--ink);
+  }
+  .stamp {
+    display: inline-block;
+    padding: 0.16em 0.32em 0.2em;
+    margin-left: -0.05em;
+    border: 0.075em solid var(--coral-ink);
+    border-radius: 0.09em;
+    font-size: clamp(2.6rem, 5vw, 4.6rem);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 0.95;
+    white-space: nowrap;
+    color: var(--coral-ink);
+    transform: rotate(-5deg);
+  }
+  :global(.js) .verdict:not(.is-in) .stamp {
+    opacity: 0;
+    transform: rotate(9deg) scale(2.1);
+  }
+  .verdict.is-in .stamp {
+    transition: opacity 0.12s 0.35s, transform 0.42s cubic-bezier(0.5, 0, 0.2, 1.35) 0.35s;
+  }
+  .kind {
+    margin-top: 1.9rem;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.02em;
+  }
+  .id {
+    margin-top: 1rem;
+    color: var(--muted-ink);
+    line-height: 1.7;
+  }
+  .body {
+    display: grid;
+    gap: 2.25rem;
+  }
+  .body p,
+  .body ol {
+    margin-top: 0.6rem;
+    max-width: 38em;
+  }
+  .body ol {
+    display: grid;
+    gap: 0.75rem;
+    counter-reset: n;
+  }
+  .body ol li {
+    display: grid;
+    grid-template-columns: 1.7rem 1fr;
+    counter-increment: n;
+  }
+  .body ol li::before {
+    content: counter(n);
+    font-weight: 700;
+    color: var(--coral-ink);
+  }
+  .iocs {
+    grid-column: 1 / -1;
+    padding-top: clamp(1.5rem, 3vw, 2.5rem);
+    border-top: 1px solid var(--line-ink);
+  }
+  .iocs ul {
+    margin-top: 1.1rem;
+  }
+  .iocs li {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr) minmax(0, 15rem);
+    gap: 0.2rem 1.25rem;
+    align-items: baseline;
+    border-top: 1px solid var(--line-ink);
+  }
+  .iocs .type {
+    color: var(--muted-ink);
+  }
+  .iocs button {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: 0.62rem 0;
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    text-align: left;
+    transition: color 0.2s;
+  }
+  .iocs .val {
+    overflow-wrap: anywhere;
+  }
+  .iocs button :global(svg) {
+    width: 1rem;
+    height: 1rem;
+    flex: none;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+  .iocs button:is(:hover, :focus-visible) {
+    color: var(--coral-ink);
+  }
+  .iocs button:is(:hover, :focus-visible, .is-done) :global(svg) {
+    opacity: 1;
+  }
+  .iocs button :global(.b),
+  .iocs button.is-done :global(.a) {
+    display: none;
+  }
+  .iocs button.is-done :global(.b) {
+    display: block;
+  }
+  .iocs .note {
+    color: var(--muted-ink);
+  }
+  .more {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem 2.25rem;
+    margin-top: 1.6rem;
+  }
+
+  @media (max-width: 940px) {
+    .slow .grid,
+    .rule .grid,
+    .ticket header,
+    .sheet {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .slow .grid {
+      gap: 0;
+    }
+    .stick {
+      top: 0;
+      z-index: 2;
+      margin-inline: calc(var(--gut) * -1);
+      padding: calc(var(--nav-h) + 0.25rem) var(--gut) 1.25rem;
+    }
+    .stick::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--ink) url('/textura.svg');
+      -webkit-mask: linear-gradient(#000 93%, transparent);
+      mask: linear-gradient(#000 93%, transparent);
+    }
+    .steps > li,
+    .steps > li:last-child {
+      min-height: 0;
+      padding-block: 2.6rem;
+    }
+    .steps > li:last-child {
+      margin-bottom: 12svh;
+    }
+    .sieve {
+      order: -1;
+    }
+    .iocs li {
+      grid-template-columns: 4.6rem minmax(0, 1fr);
+    }
+    .iocs .note {
+      grid-column: 2;
+      padding-bottom: 0.7rem;
+      margin-top: -0.4rem;
+    }
+  }
+  @media (max-width: 480px) {
+    .steps .hex {
+      font-size: 0.95rem;
+      gap: 4px;
+    }
+  }
+</style>

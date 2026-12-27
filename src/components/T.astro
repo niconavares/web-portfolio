@@ -5,4 +5,4 @@ import type { L10n } from '../data/site';
 interface Props { t: L10n }
 const { t } = Astro.props;
 ---
-<span data-lang-es>{t.es}</span><span data-lang-en lang="en">{t.en}</span>
+{t.es === t.en ? <span>{t.es}</span> : <><span data-lang-es>{t.es}</span><span data-lang-en lang="en">{t.en}</span></>}

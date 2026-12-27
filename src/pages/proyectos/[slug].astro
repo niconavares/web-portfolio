@@ -3,24 +3,41 @@ import Base from '../../layouts/Base.astro';
 import Icon from '../../components/Icon.astro';
 import Shot from '../../components/Shot.astro';
 import T from '../../components/T.astro';
-import { kinds, projects } from '../../data/projects';
+import { kinds, nameOf, projects } from '../../data/projects';
+import { contact } from '../../data/site';
 
 export function getStaticPaths() {
   return projects.map((p, i) => ({ params: { slug: p.slug }, props: { p, next: projects[(i + 1) % projects.length] } }));
 }
 const { p, next } = Astro.props;
-const shots = p.shots ?? [];
+const shots = p.shots ?? [], name = nameOf(p);
+const home = Astro.site!.href, here = new URL(`/proyectos/${p.slug}/`, home).href;
+// Lo que sale en Google y al compartir: la versión más larga que quepa entera
+const base = `${p.tagline.es}. ${p.meta.es}.`;
+const description = ['Proyecto de Nicolás Navares, analista de ciberseguridad en Tenerife.', 'Proyecto de Nicolás Navares, analista de ciberseguridad.', 'De Nicolás Navares.'].map((x) => `${base} ${x}`).find((x) => x.length <= 160) ?? base;
+const schema = [
+  {
+    '@context': 'https://schema.org', '@type': 'CreativeWork', name: name.es, description: p.tagline.es, url: here, inLanguage: ['es', 'en'], keywords: p.stack.join(', '),
+    author: { '@type': 'Person', '@id': `${home}#nicolas`, name: contact.name, url: home },
+    ...(shots[0] && { image: new URL(`/proyectos/${shots[0].src}.webp`, home).href }), ...(p.github && { sameAs: p.github }),
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'Inicio', item: home }, { name: 'Proyectos', item: new URL('/proyectos/', home).href }, { name: name.es, item: here }].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
+  },
+];
 ---
 
 <Base
-  title={`${p.name} · Nicolás Navares`}
-  titleEn={`${p.name} · Nicolás Navares`}
-  description={`${p.tagline.es}. ${p.meta.es}. Proyecto de Nicolás Navares, analista de ciberseguridad en Tenerife.`.slice(0, 158)}
+  title={`${name.es} · Nicolás Navares`}
+  titleEn={`${name.en} · Nicolás Navares`}
+  description={description}
+  schema={schema}
 >
   <article class="wrap">
     <header>
       <p data-in><a class="link back" href="/proyectos/"><Icon name="arrow" /><T t={{ es: 'Todos los proyectos', en: 'All projects' }} /></a></p>
-      <h1 class="giant" data-split>{p.name}</h1>
+      <h1 class="giant" data-split><T t={name} /></h1>
       <p class="h2 tagline" data-in><T t={p.tagline} /></p>
     </header>
 
@@ -32,13 +49,16 @@ const shots = p.shots ?? [];
           <div><dt><T t={{ es: 'Con qué', en: 'Built with' }} /></dt><dd class="stack">{p.stack.join(', ')}</dd></div>
         </dl>
         {p.link && <a class="btn" href={p.link.href} target="_blank" rel="noopener"><T t={p.link.label} /><Icon name="arrow" /></a>}
+        {p.more?.map((m) => <a class="link more" href={m.href} target="_blank" rel="noopener"><T t={m.label} /></a>)}
         {p.github && <a class="btn btn-ghost" href={p.github} target="_blank" rel="noopener"><T t={{ es: 'Ver en GitHub', en: 'See on GitHub' }} /><Icon name="out" /></a>}
       </aside>
-      <div class="text">{p.bullets.map((b) => <p data-in><T t={b} /></p>)}</div>
+      <div class="text"><h2 class="sr"><T t={{ es: 'Qué hice', en: 'What I did' }} /></h2>{p.bullets.map((b) => <p data-in><T t={b} /></p>)}</div>
     </div>
 
     {
       shots.length > 0 && (
+        <>
+        <h2 class="sr"><T t={{ es: 'Capturas', en: 'Screenshots' }} /></h2>
         <ul class="shots" data-shots>
           {shots.map((s, i) => (
             <li class:list={{ tall: s.h / s.w > 1.15 }} data-in>
@@ -50,6 +70,7 @@ const shots = p.shots ?? [];
             </li>
           ))}
         </ul>
+        </>
       )
     }
   </article>
@@ -57,7 +78,7 @@ const shots = p.shots ?? [];
   <a class="next" href={`/proyectos/${next.slug}/`}>
     <span class="wrap">
       <span><T t={{ es: 'Siguiente', en: 'Next' }} /></span>
-      <strong class="giant">{next.name.split(' · ')[0]}</strong>
+      <strong class="giant"><T t={nameOf(next, true)} /></strong>
       <Icon name="arrow" />
     </span>
   </a>
@@ -190,7 +211,7 @@ const shots = p.shots ?? [];
   }
   .shots :global(img) {
     width: 100%;
-    max-height: 82svh;
+    max-height: 94svh;
     object-fit: cover;
     object-position: 0 0;
     transition: transform 1.2s var(--ease);

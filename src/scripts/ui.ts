@@ -5,10 +5,12 @@ const all = <T extends HTMLElement>(sel: string, root: ParentNode = document) =>
 
 // ---------- Idioma ----------
 const titles = { es: document.title, en: html.dataset.titleEn || document.title };
+const alts = all<HTMLImageElement>('img[data-alt-en]').map((el) => ({ el, es: el.alt, en: el.dataset.altEn! }));
 function setLang(lang: 'es' | 'en') {
   html.dataset.lang = lang;
   html.lang = lang;
   document.title = titles[lang];
+  alts.forEach((a) => { a.el.alt = a[lang]; });
   all('[data-ph-es]').forEach((el) => el.setAttribute('placeholder', el.dataset[lang === 'es' ? 'phEs' : 'phEn'] ?? ''));
 }
 setLang(html.dataset.lang === 'en' ? 'en' : 'es');

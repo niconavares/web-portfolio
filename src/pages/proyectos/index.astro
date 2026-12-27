@@ -3,8 +3,14 @@ import Base from '../../layouts/Base.astro';
 import Cover from '../../components/Cover.astro';
 import Icon from '../../components/Icon.astro';
 import T from '../../components/T.astro';
-import { kinds, otherProjects, projects, type Kind } from '../../data/projects';
+import { kinds, nameOf, otherProjects, projects, type Kind } from '../../data/projects';
 import { contact } from '../../data/site';
+const home = Astro.site!.href;
+const schema = {
+  '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Proyectos de ciberseguridad', url: new URL('/proyectos/', home).href, inLanguage: ['es', 'en'],
+  author: { '@type': 'Person', '@id': `${home}#nicolas`, name: contact.name, url: home },
+  mainEntity: { '@type': 'ItemList', itemListElement: projects.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: nameOf(p).es, url: new URL(`/proyectos/${p.slug}/`, home).href })) },
+};
 const used = (Object.keys(kinds) as Kind[]).map((k) => ({ k, n: projects.filter((p) => p.kind === k).length }));
 ---
 
@@ -12,6 +18,7 @@ const used = (Object.keys(kinds) as Kind[]).map((k) => ({ k, n: projects.filter(
   title="Proyectos de ciberseguridad · Nicolás Navares"
   titleEn="Cybersecurity projects · Nicolás Navares"
   description="Honeypot con un millón de ataques, SOC en casa, análisis forense, malware, pentesting y herramientas propias como AuditPro y NetRecon."
+  schema={schema}
 >
   <section class="wrap top">
     <h1 class="giant" data-split><T t={{ es: `${projects.length} proyectos`, en: `${projects.length} projects` }} /></h1>
@@ -34,7 +41,7 @@ const used = (Object.keys(kinds) as Kind[]).map((k) => ({ k, n: projects.filter(
             <a href={`/proyectos/${p.slug}/`}>
               <span class="pic" style={`view-transition-name:p-${p.slug}`}><Cover project={p} sizes={i ? '(max-width: 760px) 92vw, 44vw' : '(max-width: 760px) 92vw, 88vw'} eager={i < 1} /></span>
               <span class="cap">
-                <strong class="h2">{p.name}</strong>
+                <strong class="h2"><T t={nameOf(p)} /></strong>
                 <span class="tag"><T t={p.tagline} /></span>
               </span>
               <Icon name="arrow" class="arrow" />
@@ -51,7 +58,7 @@ const used = (Object.keys(kinds) as Kind[]).map((k) => ({ k, n: projects.filter(
       {
         otherProjects.map((o) => (
           <li data-in>
-            <a href={o.github} target="_blank" rel="noopener"><strong>{o.name}</strong><span><T t={o.desc} /></span><Icon name="out" /></a>
+            <a href={o.github} target="_blank" rel="noopener"><strong><T t={nameOf(o)} /></strong><span><T t={o.desc} /></span><Icon name="out" /></a>
           </li>
         ))
       }

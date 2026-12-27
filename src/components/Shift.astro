@@ -1,0 +1,398 @@
+---
+// El turno: cinco alertas inventadas para decidir. Cartas de papel que se giran; al avanzar, amanece.
+// Sin JavaScript se leen las cinco seguidas, con lo que haría yo.
+import { shift as s } from '../data/home';
+import Icon from './Icon.astro';
+import T from './T.astro';
+const total = s.alerts.length;
+---
+
+<section class="shift" id="turno" data-shift>
+  <div class="dawn" aria-hidden="true"><i></i></div>
+  <div class="wrap grid">
+    <div class="intro">
+      <h2 class="h1" data-split><T t={s.title} /></h2>
+      <p class="lead" data-in><T t={s.lead} /> <T t={s.note} /></p>
+      <p class="hours" data-hours data-times={[...s.alerts.map((a) => a.time), '06:00'].join(' ')} aria-hidden="true">
+        {[...s.alerts[0].time].map((c) => (c === ':' ? <b>:</b> : <span><i style={`--n:${c}`}>{[...'0123456789'].map((d) => <em>{d}</em>)}</i></span>))}
+      </p>
+    </div>
+
+    <div class="deck" data-deck>
+      {
+        s.alerts.map((a, i) => (
+          <article class="card" data-card data-right={a.close ? 'close' : 'raise'} style={`--d:${i};--lean:${[0, 2.2, -1.7, 2.9, -2.4][i]}deg`}>
+            <div class="side front on-paper" data-front>
+              <p class="meta mono"><time>{a.time}</time><span><T t={a.source} /></span><span class="n">{i + 1} <T t={s.of} /> {total}</span></p>
+              <h3 class="h2"><T t={a.title} /></h3>
+              <ul>{a.facts.map((f) => <li><T t={f} /></li>)}</ul>
+              <div class="acts">
+                <button class="btn btn-ink" type="button" data-do="close"><Icon name="check" /><T t={s.close} /></button>
+                <button class="btn" type="button" data-do="raise"><T t={s.raise} /><Icon name="up" /></button>
+              </div>
+              <p class="stamp left" aria-hidden="true"><T t={s.close} /></p>
+              <p class="stamp right" aria-hidden="true"><T t={s.raise} /></p>
+            </div>
+            <div class="side back" data-back>
+              <p class="h2 said">
+                <span class="same"><T t={a.close ? s.sameClose : s.sameRaise} /></span>
+                <span class="other"><T t={a.close ? s.otherClose : s.otherRaise} /></span>
+              </p>
+              <p class="why"><T t={a.why} /></p>
+              <h4><T t={s.first} /></h4>
+              <p><T t={a.first} /></p>
+              <button class="btn" type="button" data-next><T t={i === total - 1 ? s.finish : s.next} /><Icon name="arrow" /></button>
+            </div>
+          </article>
+        ))
+      }
+      <div class="card end" data-end style={`--d:${total};--lean:1.6deg`}>
+        <div class="side">
+          <p class="tally" data-tally aria-hidden="true">{s.alerts.map(() => <i></i>)}</p>
+          {s.results.map((r) => <p class="h1 verdict" data-min={r.min}><T t={{ es: r.text.es.replace('{n}', '§'), en: r.text.en.replace('{n}', '§') }} /></p>)}
+          <p class="go">
+            <a class="btn btn-ink" href="#contacto" data-topic="entrevista"><T t={s.talk} /><Icon name="arrow" /></a>
+            <button class="link" type="button" data-restart><T t={s.again} /><Icon name="replay" /></button>
+          </p>
+        </div>
+      </div>
+      <p class="sr" role="status" data-voice></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/shift.ts';
+</script>
+
+<style>
+  .shift {
+    position: relative;
+    isolation: isolate;
+    overflow: clip;
+    padding-block: var(--sec) calc(var(--sec) * 1.15);
+  }
+  .grid {
+    display: grid;
+    gap: clamp(2.5rem, 6vw, 6rem);
+  }
+  .intro .lead {
+    margin-top: 1.6rem;
+  }
+  .hours {
+    display: none;
+  }
+
+  /* ---------- Amanecer de puntos ---------- */
+  .dawn {
+    --s: clamp(18px, 2.1vw, 30px);
+    position: absolute;
+    inset: auto 0 0;
+    z-index: -1;
+    height: calc(var(--s) * 15);
+    overflow: hidden;
+  }
+  .dawn i {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(circle, var(--coral) 5%, transparent 7%), radial-gradient(circle, var(--coral) 8%, transparent 10%),
+      radial-gradient(circle, var(--coral) 11%, transparent 13%), radial-gradient(circle, var(--coral) 14%, transparent 16%),
+      radial-gradient(circle, var(--coral) 17%, transparent 19%), radial-gradient(circle, var(--coral) 21%, transparent 23%),
+      radial-gradient(circle, var(--coral) 25%, transparent 27%), radial-gradient(circle, var(--coral) 29%, transparent 31%),
+      radial-gradient(circle, var(--coral) 33%, transparent 35%), radial-gradient(circle, var(--coral) 38%, transparent 40%),
+      radial-gradient(circle, var(--coral) 43%, transparent 45%), radial-gradient(circle, var(--coral) 48%, transparent 50%),
+      radial-gradient(circle, var(--coral) 54%, transparent 56%), radial-gradient(circle, var(--coral) 60%, transparent 62%),
+      radial-gradient(circle, var(--coral) 67%, transparent 69%);
+    background-size: var(--s) var(--s);
+    background-repeat: repeat-x;
+    background-position:
+      50% 0, 50% var(--s), 50% calc(var(--s) * 2), 50% calc(var(--s) * 3), 50% calc(var(--s) * 4), 50% calc(var(--s) * 5), 50% calc(var(--s) * 6),
+      50% calc(var(--s) * 7), 50% calc(var(--s) * 8), 50% calc(var(--s) * 9), 50% calc(var(--s) * 10), 50% calc(var(--s) * 11), 50% calc(var(--s) * 12),
+      50% calc(var(--s) * 13), 50% calc(var(--s) * 14);
+    transform: translateY(calc(var(--s) * 15 * (1 - var(--sun, 0))));
+    transition: transform 2.2s var(--ease);
+  }
+
+  /* ---------- Cartas (base: una lista) ---------- */
+  .deck {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .card {
+    display: grid;
+  }
+  .side {
+    display: grid;
+    align-content: start;
+    gap: 1.1rem;
+    padding: clamp(1.4rem, 2.6vw, 2.4rem);
+    border-radius: 8px;
+  }
+  .front {
+    background: var(--paper);
+    border-radius: 8px 8px 0 0;
+  }
+  .back {
+    background: var(--ink-3);
+    color: var(--ivory);
+    border-radius: 0 0 8px 8px;
+  }
+  .meta {
+    display: flex;
+    gap: 1.25rem;
+    padding-bottom: 0.9rem;
+    border-bottom: 1px solid var(--line-ink);
+    color: var(--muted-ink);
+  }
+  .meta time {
+    color: var(--ink);
+  }
+  .n {
+    margin-left: auto;
+  }
+  .front ul {
+    display: grid;
+    align-content: start;
+    font-size: 1.05rem;
+    line-height: 1.45;
+  }
+  .front li {
+    display: grid;
+    grid-template-columns: 1.4rem 1fr;
+    padding-block: 0.45rem;
+  }
+  .front li::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    margin-top: 0.52em;
+    border-radius: 50%;
+    background: var(--ink);
+  }
+  .back p {
+    line-height: 1.5;
+    color: var(--soft);
+  }
+  .back .said {
+    color: var(--coral);
+    line-height: 1.05;
+  }
+  .back h4 {
+    margin-top: 0.4rem;
+    font-size: 1.05rem;
+    margin-bottom: -0.7rem;
+  }
+  .acts,
+  .stamp,
+  .same,
+  .end,
+  [data-next] {
+    display: none;
+  }
+
+  /* ---------- En marcha ---------- */
+  .is-live {
+    & .hours {
+      display: flex;
+      margin: clamp(1.5rem, 3vw, 3rem) 0 0 -0.05em;
+      font-size: clamp(5.4rem, 14.4vw, 13.4rem);
+      font-weight: 800;
+      letter-spacing: -0.06em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    & .hours b {
+      line-height: 0.88;
+    }
+    & .hours span {
+      height: 1em;
+      overflow: hidden;
+      padding-inline: 0.03em;
+      margin-inline: -0.03em;
+    }
+    & .hours i {
+      display: block;
+      transform: translateY(calc(var(--n) * -1em));
+      transition: transform 1.5s var(--ease);
+    }
+    & .hours span:nth-of-type(2) i {
+      transition-delay: 0.06s;
+    }
+    & .hours span:nth-of-type(3) i {
+      transition-delay: 0.12s;
+    }
+    & .hours span:nth-of-type(4) i {
+      transition-delay: 0.18s;
+    }
+    & .hours em {
+      display: block;
+      height: 1em;
+      font-style: normal;
+    }
+    & .deck {
+      position: relative;
+      gap: 0;
+      perspective: 1700px;
+      touch-action: pan-y;
+    }
+    & .card {
+      grid-area: 1 / 1;
+      position: relative;
+      z-index: calc(20 - var(--d));
+      transform-style: preserve-3d;
+      transform:
+        translate3d(calc(var(--x, 0px) + var(--d) * 9px), calc(var(--d) * -17px), calc(var(--d) * -58px))
+        rotateZ(calc(var(--lean) * min(1, var(--d)) + var(--tilt, 0deg))) rotateY(var(--turn, 0deg));
+      transition: transform 0.95s var(--ease), opacity 0.4s;
+    }
+    & .card.is-drag {
+      transition: none;
+    }
+    & .card.is-out {
+      z-index: 30;
+      transform: translate3d(calc(var(--way) * 130vw), 6vh, 60px) rotateZ(calc(var(--way) * 24deg)) rotateY(180deg);
+      transition: transform 0.75s cubic-bezier(0.5, 0, 0.75, 0.2), visibility 0s 0.75s;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    & .card.is-gone {
+      display: none;
+    }
+    & .side {
+      grid-area: 1 / 1;
+      min-height: clamp(27rem, 60svh, 33rem);
+      border-radius: 9px;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      box-shadow: 0 50px 70px -45px #000;
+    }
+    & .front {
+      cursor: grab;
+      grid-template-rows: auto auto 1fr auto;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    & .is-drag .front {
+      cursor: grabbing;
+    }
+    & .back {
+      transform: rotateY(180deg);
+      grid-template-rows: auto auto auto 1fr auto;
+      background: var(--ink-3);
+      box-shadow: inset 0 0 0 1px var(--line-2), 0 50px 70px -45px #000;
+    }
+    & .card.is-turned {
+      --turn: 180deg;
+    }
+    & .card.is-turned.left {
+      --turn: -180deg;
+    }
+    & .acts {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.75rem;
+    }
+    & .acts .btn {
+      justify-content: center;
+    }
+    & [data-next] {
+      display: inline-flex;
+      justify-self: start;
+    }
+    & .is-same .same {
+      display: inline;
+    }
+    & .is-same .other {
+      display: none;
+    }
+    & .stamp {
+      display: block;
+      position: absolute;
+      top: 42%;
+      padding: 0.1em 0.3em 0.14em;
+      border: 0.08em solid;
+      border-radius: 0.1em;
+      background: var(--paper);
+      font-size: clamp(2.2rem, 4.2vw, 3.6rem);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      opacity: var(--o, 0);
+      pointer-events: none;
+    }
+    & .stamp.left {
+      right: 1.5rem;
+      transform: rotate(9deg);
+      opacity: var(--ol, 0);
+    }
+    & .stamp.right {
+      left: 1.5rem;
+      transform: rotate(-9deg);
+      color: var(--coral-ink);
+      opacity: var(--or, 0);
+    }
+    & .end {
+      display: grid;
+    }
+    & .end .side {
+      align-content: space-between;
+      background: var(--coral);
+      color: var(--ink);
+    }
+    & .end :focus-visible {
+      outline-color: var(--ink);
+    }
+    & .verdict {
+      font-size: clamp(2rem, 3.9vw, 3.5rem);
+    }
+    & .verdict:not(.is-on) {
+      display: none;
+    }
+    & .tally {
+      display: flex;
+      gap: 0.7rem;
+    }
+    & .tally i {
+      width: 1.5rem;
+      height: 1.5rem;
+      border: 3px solid var(--ink);
+      border-radius: 50%;
+    }
+    & .tally .hit {
+      background: var(--ink);
+    }
+    & .go {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem 1.75rem;
+    }
+    & .go .link:hover {
+      color: var(--ink);
+    }
+  }
+  @media (min-width: 941px) {
+    .is-live .grid {
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+      align-items: center;
+    }
+    .is-live .deck {
+      margin-top: 3rem;
+    }
+  }
+  @media (max-width: 940px) {
+    .is-live .grid {
+      gap: 5.4rem;
+    }
+    .is-live .hours {
+      font-size: clamp(5rem, 29vw, 11rem);
+      margin-top: 1.4rem;
+    }
+    .is-live .card {
+      transform:
+        translate3d(var(--x, 0px), calc(var(--d) * -14px), calc(var(--d) * -52px))
+        rotateZ(calc(var(--lean) * 0.6 * min(1, var(--d)) + var(--tilt, 0deg))) rotateY(var(--turn, 0deg));
+    }
+  }
+</style>

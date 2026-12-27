@@ -1,498 +1,554 @@
-// Textos de la portada. Las cifras del servidor trampa salen del informe de SOCEmpire
-// (github.com/niconavares/Proyecto-Final-Bootcamp-KEEPCODING). No inventar datos.
+// Textos de la portada. No inventar datos: cada cifra tiene su origen.
+//  · Totales del servidor trampa: informe de SOCEmpire (github.com/niconavares/Proyecto-Final-Bootcamp-KEEPCODING).
+//  · Muestra de 10.000 registros y sesión be56ade6a502: contadas en cowrie.json, el fichero en bruto del mismo repositorio.
+//  · Técnicas: MITRE ATT&CK Enterprise v20.2 (diciembre de 2026).
 import type { L10n } from './site';
 
-/** Un punto en pantalla = 100 ataques. La suma de `bars` es el total que se enseña. */
-export const DOT = 100;
+const t = (es: string, en: string): L10n => ({ es, en });
 
+/** Un punto en pantalla = 100 ataques. La suma de `bars` es el total que se enseña. */
 export const bars: { n: number; label: L10n; tech: string }[] = [
-  { n: 465000, label: { es: 'Entrar adivinando la contraseña', en: 'Guessing the password' }, tech: 'Cowrie · SSH/Telnet' },
-  { n: 457000, label: { es: 'Probar puertas al azar', en: 'Trying doors at random' }, tech: 'Honeytrap' },
-  { n: 123000, label: { es: 'Carpetas compartidas y bases de datos', en: 'Shared folders and databases' }, tech: 'Dionaea · SMB, MySQL' },
-  { n: 75000, label: { es: 'Manejar el ordenador a distancia', en: 'Taking remote control' }, tech: 'Heralding · VNC' },
-  { n: 12000, label: { es: 'Fallos en páginas web', en: 'Flaws in websites' }, tech: 'H0neytr4p · HTTP' },
+  { n: 465000, label: t('Entrar adivinando la contraseña', 'Guessing the password'), tech: 'Cowrie · SSH/Telnet' },
+  { n: 457000, label: t('Probar puertas al azar', 'Trying doors at random'), tech: 'Honeytrap' },
+  { n: 123000, label: t('Carpetas compartidas y bases de datos', 'Shared folders and databases'), tech: 'Dionaea · SMB, MySQL' },
+  { n: 75000, label: t('Manejar el ordenador a distancia', 'Taking remote control'), tech: 'Heralding · VNC' },
+  { n: 12000, label: t('Fallos en páginas web', 'Flaws in websites'), tech: 'H0neytr4p · HTTP' },
 ];
 export const totalAttacks = bars.reduce((s, b) => s + b.n, 0);
 
 export const stage = {
   hero: {
-    title: [
-      { es: 'He visto un millón de ataques.', en: 'I’ve seen a million attacks.' },
-      { es: 'Sé lo que buscan.', en: 'I know what they want.' },
-    ] as L10n[],
-    lead: {
-      es: 'Soy Nicolás Navares, analista de ciberseguridad en Tenerife. Reviso la web, el correo y la red de tu empresa para cerrar las puertas antes de que alguien las pruebe.',
-      en: 'I’m Nicolás Navares, a cybersecurity analyst in Tenerife. I check your company’s website, email and network to shut the doors before someone tries them.',
-    } as L10n,
-    ctaCheck: { es: 'Comprobar mi web gratis', en: 'Check my website for free' } as L10n,
-    ctaHire: { es: 'Busco un analista SOC', en: 'I’m hiring a SOC analyst' } as L10n,
-    hint: { es: 'Baja: cada punto son 100 de esos ataques', en: 'Scroll: each dot is 100 of those attacks' } as L10n,
-    alt: { es: 'Retrato de Nicolás Navares', en: 'Portrait of Nicolás Navares' } as L10n,
+    title: [t('Dejé que me atacaran', 'I let them attack me'), t('para aprender a defender.', 'to learn how to defend.')],
+    lead: t(
+      'Soy Nicolás Navares, analista de ciberseguridad junior. Mi servidor trampa recibió más de un millón de ataques y estudié a quien consiguió entrar. Busco mi primer puesto en un SOC o en un Blue Team.',
+      'I’m Nicolás Navares, a junior cybersecurity analyst. My decoy server took more than a million attacks, and I studied the ones who got in. I’m looking for my first job in a SOC or on a Blue Team.',
+    ),
+    cta: t('Ver cómo trabajo', 'See how I work'),
+    brief: t('Solo tengo 30 segundos', 'I only have 30 seconds'),
+    hint: t('Baja: cada punto son 100 de esos ataques', 'Scroll: each dot is 100 of those attacks'),
+    alt: t('Retrato de Nicolás Navares', 'Portrait of Nicolás Navares'),
   },
   alone: {
-    title: { es: 'Dejé un servidor solo en Internet.', en: 'I left a server alone on the Internet.' } as L10n,
-    text: {
-      es: 'Recién creado, sin anunciarlo y sin nada que robar. El primer ataque tardó menos de 5 minutos.',
-      en: 'Brand new, unannounced, nothing worth stealing. The first attack took less than 5 minutes.',
-    } as L10n,
+    title: t('Dejé un servidor solo en Internet.', 'I left a server alone on the Internet.'),
+    text: t(
+      'Recién creado, sin anunciarlo y sin nada que robar. El primer ataque tardó menos de 5 minutos.',
+      'Brand new, unannounced, nothing worth stealing. The first attack took less than 5 minutes.',
+    ),
+    note: t(
+      'Proyecto final del bootcamp, hecho entre dos. Mi parte: el despliegue, los datos y el malware.',
+      'Bootcamp final project, done by two people. My part: the deployment, the data and the malware.',
+    ),
   },
   million: {
-    title: { es: 'ataques en 16 días.', en: 'attacks in 16 days.' } as L10n,
-    text: {
-      es: 'En esta pantalla hay 11.320 puntos. Cada uno son 100 ataques.',
-      en: 'There are 11,320 dots on this screen. Each one is 100 attacks.',
-    } as L10n,
+    title: t('ataques en 16 días.', 'attacks in 16 days.'),
+    text: t('En esta pantalla hay 11.320 puntos. Cada uno son 100 ataques.', 'There are 11,320 dots on this screen. Each one is 100 attacks.'),
   },
   world: {
-    title: { es: 'Llegaban de más de 30 países.', en: 'They came from more than 30 countries.' } as L10n,
-    text: {
-      es: '13.659 direcciones distintas. Casi todo eran programas automáticos: no miran si eres un banco o una peluquería.',
-      en: '13,659 different addresses. Nearly all of it was automated: these programs don’t check whether you’re a bank or a hair salon.',
-    } as L10n,
-    note: { es: 'Las líneas salen de los diez países con más ataques.', en: 'The lines start from the ten countries with the most attacks.' } as L10n,
+    title: t('Llegaban de más de 30 países.', 'They came from more than 30 countries.'),
+    text: t(
+      '13.659 direcciones distintas. Casi todo eran programas automáticos: no miran si eres un banco o una peluquería.',
+      '13,659 different addresses. Nearly all of it was automated: these programs don’t check whether you’re a bank or a hair salon.',
+    ),
+    note: t('Las líneas salen de los diez países con más ataques.', 'The lines start from the ten countries with the most attacks.'),
   },
-  tried: {
-    title: { es: 'Esto es lo que probaban.', en: 'This is what they tried.' } as L10n,
-  },
+  tried: { title: t('Esto es lo que probaban.', 'This is what they tried.') },
   password: {
     key: '123456',
-    text: {
-      es: 'La contraseña que más probaron para entrar a distancia. Con claves así de simples entraron 85 veces.',
-      en: 'The password they tried most to get in remotely. With passwords that simple, they got in 85 times.',
-    } as L10n,
+    text: t('La contraseña que más probaron para entrar a distancia. Seis teclas seguidas.', 'The password they tried most to get in remotely. Six keys in a row.'),
   },
-  shield: {
-    title: { es: 'Tu empresa está en ese mismo Internet.', en: 'Your company is on that same Internet.' } as L10n,
-    text: {
-      es: 'Mi trabajo es que, cuando lleguen a tu puerta, la encuentren cerrada.',
-      en: 'My job is that when they reach your door, they find it shut.',
-    } as L10n,
-    cta: { es: 'Empezar por mi web', en: 'Start with my website' } as L10n,
+  sample: {
+    title: t('Me quedé con 10.000 registros.', 'I kept 10,000 records.'),
+    text: t(
+      'De dos días distintos, para estudiarlos a fondo. Ahora cada punto es un registro. En naranja, las 85 veces que alguien acertó la contraseña.',
+      'From two different days, to study them closely. Now each dot is one record. In orange, the 85 times someone got the password right.',
+    ),
   },
-  skip: { es: 'Saltar la historia', en: 'Skip the story' } as L10n,
+  /** Sesiones de la muestra. El número baja a la vez que caen los puntos. */
+  funnel: [
+    { n: 85, label: t('veces acertaron la contraseña.', 'times they got the password right.') },
+    { n: 47, label: t('escribieron alguna orden.', 'typed a command.') },
+    { n: 39, label: t('se dejaron una llave para volver.', 'left themselves a key to come back.') },
+    { n: 1, label: t('trajo un minero de criptomonedas.', 'brought a cryptocurrency miner.') },
+  ],
+  skip: t('Saltar la historia', 'Skip the story'),
 };
 
-export const check = {
-  title: { es: '¿Y la puerta de tu empresa?', en: 'What about your company’s door?' } as L10n,
-  lead: {
-    es: 'Escribe tu web. En menos de un minuto, AuditPro, la herramienta que he construido, te da una nota y te dice qué fallos se ven desde fuera.',
-    en: 'Type in your website. In under a minute AuditPro, the tool I built, gives you a grade and tells you which flaws can be seen from outside (in Spanish).',
-  } as L10n,
-  label: { es: 'La dirección de tu web', en: 'Your website address' } as L10n,
-  placeholder: { es: 'tuempresa.es', en: 'yourcompany.com' } as L10n,
-  button: { es: 'Comprobar', en: 'Check it' } as L10n,
-  error: {
-    es: 'Escribe una dirección como tuempresa.es',
-    en: 'Type an address like yourcompany.com',
-  } as L10n,
-  facts: [
-    { es: 'Gratis y sin registrarte', en: 'Free, no sign-up' },
-    { es: 'Solo mira lo que ya es público', en: 'Only looks at what is already public' },
-    { es: 'No cambia nada en tu web', en: 'Changes nothing on your website' },
-  ] as L10n[],
-  card: {
-    tag: { es: 'Ejemplo con una tienda inventada', en: 'Example with a made-up shop' } as L10n,
-    domain: 'despensa-ejemplo.test',
-    marks: [
-      { grade: 'D', label: { es: 'Seguridad', en: 'Security' } as L10n },
-      { grade: 'F', label: { es: 'Parte legal', en: 'Legal side' } as L10n },
+/* ---------------------------------------------------------------------
+   El caso: una sesión real del servidor trampa, con las horas del registro (UTC).
+   `at` son los milisegundos desde que se conecta.
+   --------------------------------------------------------------------- */
+export type CaseLine = { at: number; time: string; step: number; kind: 'net' | 'cmd' | 'file' | 'end'; text: L10n; hash?: string };
+
+const same = (s: string) => t(s, s);
+export const intrusion = {
+  session: 'be56ade6a502',
+  length: 7821,
+  /** Desde que manda la orden hasta que se desconecta. */
+  burst: 70,
+  title: t('segundos', 'seconds'),
+  lead: t(
+    'Domingo 28 de junio de 2026, de madrugada. Alguien entra en mi servidor trampa, se lo queda y se va. Míralo a velocidad real.',
+    'Sunday 28 June 2026, in the small hours. Someone gets into my decoy server, takes it over and leaves. Watch it at real speed.',
+  ),
+  busy: t('mientras, sube sus ficheros', 'uploading its files meanwhile'),
+  again: t('Verlo otra vez', 'Watch it again'),
+  lines: [
+    { at: 0, time: '02:16:28.994', step: 0, kind: 'net', text: t('conexión desde 130.12.180[.]51, Países Bajos', 'connection from 130.12.180[.]51, the Netherlands') },
+    { at: 1, time: '02:16:28.995', step: 0, kind: 'net', text: t('programa: SSH-2.0-Go', 'client: SSH-2.0-Go') },
+    { at: 148, time: '02:16:29.143', step: 0, kind: 'net', text: t('root / password: correcto', 'root / password: accepted') },
+    { at: 7750, time: '02:16:36.744', step: 2, kind: 'cmd', text: same('chmod +x clean.sh; sh clean.sh; rm -rf clean.sh') },
+    { at: 7750, time: '', step: 2, kind: 'cmd', text: same('chmod +x setup.sh; sh setup.sh; rm -rf setup.sh') },
+    { at: 7750, time: '', step: 3, kind: 'cmd', text: same('mkdir -p ~/.ssh; chattr -ia ~/.ssh/authorized_keys') },
+    { at: 7750, time: '', step: 3, kind: 'cmd', text: same('echo "ssh-rsa AAAAB3Nz…kUMRr rsa-key-20230629" > ~/.ssh/authorized_keys') },
+    { at: 7750, time: '', step: 3, kind: 'cmd', text: same('chattr +ai ~/.ssh/authorized_keys') },
+    { at: 7750, time: '', step: 4, kind: 'cmd', text: same('uname -a; echo -e "\\x61\\x75\\x74\\x68\\x5F\\x6F\\x6B\\x0A"') },
+    { at: 7790, time: '02:16:36.784', step: 2, kind: 'file', text: same('clean.sh'), hash: '197c74408e15bd1168105f564f96aace4fd4819961b724630bf5a6be4878daf8' },
+    { at: 7796, time: '02:16:36.790', step: 1, kind: 'file', text: same('redtail.arm7'), hash: '3625d068896953595e75df328676a08bc071977ac1ff95d44b745bbcb7018c6f' },
+    { at: 7803, time: '02:16:36.797', step: 1, kind: 'file', text: same('redtail.arm8'), hash: 'dbb7ebb960dc0d5a480f97ddde3a227a2d83fcaca7d37ae672e6a0a6785631e9' },
+    { at: 7811, time: '02:16:36.805', step: 1, kind: 'file', text: same('redtail.i686'), hash: '048e374baac36d8cf68dd32e48313ef8eb517d647548b1bf5f26d2d0e2e3cdc7' },
+    { at: 7819, time: '02:16:36.813', step: 1, kind: 'file', text: same('redtail.x86_64'), hash: '59c29436755b0778e968d49feeae20ed65f5fa5e35f9f7965b8ed93420db91e5' },
+    { at: 7820, time: '02:16:36.814', step: 2, kind: 'file', text: same('setup.sh'), hash: '783adb7ad6b16fe9818f3e6d48b937c3ca1994ef24e50865282eeedeab7e0d59' },
+    { at: 7821, time: '02:16:36.815', step: 5, kind: 'end', text: t('se desconecta', 'disconnects') },
+  ] as CaseLine[],
+
+  slow: t('Ahora, despacio.', 'Now, slowly.'),
+  steps: [
+    {
+      title: t('Entra a la primera', 'In at the first try'),
+      text: t(
+        'root / password, y dentro. En los registros no hay ni un fallo suyo antes: no estaba adivinando, venía con la clave aprendida.',
+        'root / password, and it’s in. The records hold no failed try from that address before it: it wasn’t guessing, it came already knowing the password.',
+      ),
+      tags: ['T1078 Valid Accounts'],
+    },
+    {
+      title: t('Trae el minero en cuatro tallas', 'It brings the miner in four sizes'),
+      text: t(
+        'Sube seis ficheros. Cuatro son el mismo programa, Redtail, preparado para cuatro procesadores distintos. No sabe en qué máquina ha caído, y le da igual.',
+        'It uploads six files. Four of them are the same program, Redtail, built for four different processors. It doesn’t know what machine it has landed on, and it doesn’t care.',
+      ),
+      tags: ['T1105 Ingress Tool Transfer'],
+    },
+    {
+      title: t('Lo lanza y borra el rastro', 'It runs them and wipes the trail'),
+      text: t(
+        'Ejecuta clean.sh y setup.sh y los elimina en la misma línea. Quien llegue después ya no los encuentra.',
+        'It runs clean.sh and setup.sh and deletes them in the same line. Whoever comes later won’t find them.',
+      ),
+      tags: ['T1059.004 Unix Shell', 'T1070.004 File Deletion'],
+    },
+    {
+      title: t('Se deja una llave', 'It leaves itself a key'),
+      text: t(
+        'Cambia las llaves SSH del servidor por la suya y la bloquea con chattr +ai para que nadie la borre. A partir de ahí, cambiar la contraseña ya no lo echa.',
+        'It replaces the server’s SSH keys with its own and locks the file with chattr +ai so nobody can remove it. From then on, changing the password won’t throw it out.',
+      ),
+      tags: ['T1098.004 SSH Authorized Keys', 'T1222.002 Linux and Mac Permissions'],
+    },
+    {
+      title: t('Avisa de que ha funcionado', 'It reports success'),
+      text: t(
+        'Eso último que escribe no es basura. En hexadecimal pone auth_ok: es la señal para que su programa se apunte un servidor más.',
+        'That last thing it types isn’t garbage. In hexadecimal it reads auth_ok: the signal for its program to score one more server.',
+      ),
+      tags: ['T1082 System Information Discovery'],
+      hex: ['61', '75', '74', '68', '5F', '6F', '6B'],
+    },
+    {
+      title: t('Nadie llega a tiempo', 'Nobody is that fast'),
+      text: t(
+        'Desde esa orden hasta que se desconecta pasan 70 milésimas de segundo. Mirando una pantalla no se llega. Con una regla, sí.',
+        'From that command to the disconnection, 70 thousandths of a second go by. Watching a screen, you’re too late. With a rule, you aren’t.',
+      ),
+      tags: [],
+    },
+  ] as { title: L10n; text: L10n; tags: string[]; hex?: string[] }[],
+
+  rule: {
+    title: t('La regla que lo caza', 'The rule that catches it'),
+    lead: t(
+      'En esos registros hay 780 órdenes. Cada punto es una.',
+      'There are 780 commands in those records. Each dot is one.',
+    ),
+    code: [
+      { text: 'index=cowrie eventid="cowrie.command.input"', left: 780, note: t('órdenes', 'commands') },
+      { text: 'input="*authorized_keys*"', left: 39, note: t('tocan las llaves del servidor', 'touch the server’s keys') },
+      { text: 'input="*chattr*"', left: 1, note: t('además las bloquea: es esta', 'also locks them: it’s this one') },
     ],
-    faults: [
-      { es: 'Cookies antes de pedir permiso', en: 'Cookies before asking for consent' },
-      { es: 'No frena los correos falsos', en: 'Doesn’t stop fake emails' },
-      { es: 'Falta el NIF de la empresa', en: 'Company tax ID is missing' },
-      { es: 'WordPress sin actualizar', en: 'Outdated WordPress' },
-      { es: 'Base de datos abierta a Internet', en: 'Database open to the Internet' },
-    ] as L10n[],
-    full: {
-      es: 'El informe completo añade dónde está cada fallo, por qué importa, qué multa puede caer y cómo se arregla.',
-      en: 'The full report adds where each flaw is, why it matters, what fine it could bring and how to fix it.',
-    } as L10n,
+    foot: t(
+      'Búsqueda en Splunk (SPL), comprobada sobre los datos en bruto.',
+      'Splunk search (SPL), checked against the raw data.',
+    ),
+  },
+
+  ticket: {
+    title: t('Lo que dejaría escrito', 'What I’d write down'),
+    lead: t(
+      'Para que quien entre en el turno siguiente no tenga que preguntarme nada.',
+      'So that whoever starts the next shift doesn’t have to ask me anything.',
+    ),
+    verdict: t('Se escala', 'Escalate'),
+    kind: t('Verdadero positivo. Gravedad alta.', 'True positive. High severity.'),
+    what: {
+      h: t('Qué ha pasado', 'What happened'),
+      p: t(
+        'Entrada por SSH como root con una contraseña débil. Sube el minero Redtail y deja una llave propia para volver.',
+        'SSH login as root with a weak password. It uploads the Redtail miner and leaves its own key to come back.',
+      ),
+    },
+    todo: {
+      h: t('Qué hay que hacer', 'What needs doing'),
+      items: [
+        t('Aislar el equipo de la red, sin apagarlo: la memoria también es una prueba.', 'Take the machine off the network without switching it off: memory is evidence too.'),
+        t('Quitar esa llave y revisar las de los demás usuarios. Primero chattr -ia; si no, no se deja borrar.', 'Remove that key and check every other user’s. chattr -ia first; otherwise it can’t be deleted.'),
+        t('Buscar los seis ficheros y la misma llave en el resto de servidores.', 'Look for the six files and the same key on every other server.'),
+        t('Reinstalar desde una copia limpia. Un equipo así no se limpia: se sustituye.', 'Rebuild from a clean copy. You don’t clean a machine like this: you replace it.'),
+        t('Cerrar la puerta: SSH solo con llave y sin entrada directa como root.', 'Shut the door: SSH with keys only, and no direct root login.'),
+      ],
+    },
+    unknown: {
+      h: t('Lo que no sé', 'What I don’t know'),
+      p: t(
+        'Qué hacen clean.sh y setup.sh por dentro: el registro guarda su huella, no su contenido. El minero no llegó a arrancar, porque Cowrie se hace pasar por un servidor pero no ejecuta lo que le suben.',
+        'What clean.sh and setup.sh do inside: the log keeps their fingerprint, not their contents. The miner never started, because Cowrie pretends to be a server but doesn’t run what gets uploaded.',
+      ),
+    },
+    iocs: {
+      h: t('Indicadores', 'Indicators'),
+      more: t('Descargarlos en CSV', 'Download them as CSV'),
+      source: t('Ver los datos en bruto', 'See the raw data'),
+    },
   },
 };
 
-export type Spot = { id: string; title: L10n; text: L10n; tag: string };
+export const iocs: { type: string; value: string; note: L10n }[] = [
+  { type: 'IP', value: '130.12.180.51', note: t('AS202412, Países Bajos. Dato de junio de 2026', 'AS202412, the Netherlands. As of June 2026') },
+  { type: 'HASSH', value: '5f904648ee8964bef0e8834012e26003', note: t('Huella del programa con el que entra', 'Fingerprint of the client it uses') },
+  { type: 'SSH key', value: 'rsa-key-20230629', note: t('Nombre de la llave que deja', 'Name of the key it leaves') },
+  ...intrusion.lines.filter((l) => l.hash).map((l) => ({ type: 'SHA-256', value: l.hash!, note: l.text })),
+];
 
+/* --------------------------------------------------------------------- */
+export const brief = {
+  title: t('Si solo tienes 30 segundos', 'If you only have 30 seconds'),
+  text: t(
+    'Busco mi primer puesto de analista en un *SOC* o en un *Blue* *Team.* Llevo desde *2006* en tecnología: tuve mi propia tienda de informática, dirigí la sección de informática de un Worten y pasé al soporte de primera línea en un distribuidor oficial de Apple. En 2026 terminé el bootcamp de ciberseguridad de KeepCoding y aprobé el *BTJA.* Ahora preparo el *BTL1.* En casa tengo un SOC montado con *Splunk.*',
+    'I’m looking for my first analyst job in a *SOC* or on a *Blue* *Team.* I’ve been in tech since *2006:* I had my own computer shop, ran the IT section of a Worten store and moved to first-line support at an official Apple reseller. In 2026 I finished KeepCoding’s cybersecurity bootcamp and passed the *BTJA.* I’m now preparing for the *BTL1.* At home I run a SOC built on *Splunk.*',
+  ),
+  facts: [
+    { k: t('Puesto', 'Role'), v: t('Analista SOC N1, Blue Team junior', 'SOC L1 analyst, junior Blue Team') },
+    { k: t('Dónde', 'Where'), v: t('En remoto, desde Tenerife', 'Remote, from Tenerife') },
+    { k: t('Horario', 'Hours'), v: t('Turnos 24/7', '24/7 shifts') },
+    { k: t('Cuándo', 'When'), v: t('Ya', 'Now') },
+  ],
+  cv: t('Ver el CV completo', 'See the full CV'),
+  write: t('Escribirme', 'Write to me'),
+};
+
+/* ---------------------------------------------------------------------
+   El turno: cinco alertas inventadas. Direcciones reservadas para ejemplos (RFC 5737) y privadas.
+   --------------------------------------------------------------------- */
+export type Alert = { time: string; source: L10n; title: L10n; facts: L10n[]; close: boolean; why: L10n; first: L10n };
+export const shift = {
+  title: t('Ahora decide tú.', 'Now you decide.'),
+  lead: t(
+    'Cinco alertas de un turno de noche. Ciérralas o escálalas, y te cuento qué haría yo.',
+    'Five alerts from a night shift. Close them or escalate them, and I’ll tell you what I’d do.',
+  ),
+  note: t('Las alertas son inventadas.', 'The alerts are made up.'),
+  close: t('Cerrar', 'Close'),
+  raise: t('Escalar', 'Escalate'),
+  sameClose: t('Yo también la cerraría.', 'I’d close it too.'),
+  sameRaise: t('Yo también la escalaría.', 'I’d escalate it too.'),
+  otherClose: t('Yo la cerraría.', 'I’d close it.'),
+  otherRaise: t('Yo la escalaría.', 'I’d escalate it.'),
+  first: t('Lo primero que miraría', 'First thing I’d check'),
+  next: t('Siguiente', 'Next'),
+  finish: t('Ver el resultado', 'See the result'),
+  of: t('de', 'of'),
+  results: [
+    { min: 5, text: t('Coincidimos en las cinco. Nos íbamos a entender.', 'We agree on all five. We’d get along.') },
+    { min: 3, text: t('Coincidimos en {n} de 5. Las otras, mejor hablarlas.', 'We agree on {n} of 5. The others are worth a chat.') },
+    { min: 0, text: t('Coincidimos en {n} de 5. Eso da para una buena entrevista.', 'We agree on {n} of 5. That would make a good interview.') },
+  ],
+  talk: t('Hablarlo', 'Talk about it'),
+  again: t('Repetir el turno', 'Play the shift again'),
+  alerts: [
+    {
+      time: '23:14',
+      source: t('SSH', 'SSH'),
+      title: t('Lluvia de contraseñas falladas', 'A storm of failed passwords'),
+      facts: [
+        t('412 intentos fallidos en 10 minutos', '412 failed attempts in 10 minutes'),
+        t('Todos desde 203.0.113.24', 'All from 203.0.113.24'),
+        t('El servidor solo admite llaves, no contraseñas', 'The server only accepts keys, not passwords'),
+      ],
+      close: true,
+      why: t(
+        'Si el servidor no acepta contraseñas, por ahí no se entra. Bloqueo la dirección, lo apunto y sigo.',
+        'If the server doesn’t take passwords, there’s no way in there. I block the address, write it down and move on.',
+      ),
+      first: t('Que no haya ninguna entrada correcta en ese rato, venga de donde venga.', 'That there’s no successful login in that window, wherever it came from.'),
+    },
+    {
+      time: '00:02',
+      source: t('Cuentas', 'Accounts'),
+      title: t('Marta está en dos sitios a la vez', 'Marta is in two places at once'),
+      facts: [
+        t('23:41, entra desde Santa Cruz de Tenerife', '23:41, logs in from Santa Cruz de Tenerife'),
+        t('00:02, entra desde Toronto', '00:02, logs in from Toronto'),
+        t('La segunda vez aceptó el aviso en su móvil', 'The second time she approved the prompt on her phone'),
+      ],
+      close: false,
+      why: t(
+        'Nadie cruza el Atlántico en 21 minutos. Que aceptara el aviso no me tranquiliza: a base de insistir, hay quien pulsa «sí». Pido que cierren sus sesiones y que alguien la llame por teléfono.',
+        'Nobody crosses the Atlantic in 21 minutes. The approval doesn’t reassure me: keep insisting and some people will tap “yes”. I ask for her sessions to be closed and for someone to phone her.',
+      ),
+      first: t('Si usa una VPN con salida en Canadá. Es lo único que lo explicaría.', 'Whether she uses a VPN that exits in Canada. It’s the only thing that would explain it.'),
+    },
+    {
+      time: '01:37',
+      source: t('Equipo', 'Endpoint'),
+      title: t('Word acaba de abrir PowerShell', 'Word has just opened PowerShell'),
+      facts: [
+        t('WINWORD.EXE lanza powershell.exe', 'WINWORD.EXE launches powershell.exe'),
+        t('Ventana oculta y orden codificada en base64', 'Hidden window, command encoded in base64'),
+        t('El documento llegó por correo hace 4 minutos', 'The document arrived by email 4 minutes ago'),
+      ],
+      close: false,
+      why: t(
+        'Word no necesita PowerShell para enseñar una factura. Lo escalo para aislar el equipo y busco a quién más le llegó ese correo.',
+        'Word doesn’t need PowerShell to show an invoice. I escalate it to isolate the machine and look for who else got that email.',
+      ),
+      first: t('Qué dice la orden una vez descodificada, y si llegó a conectar con alguien.', 'What the command says once decoded, and whether it managed to connect to anyone.'),
+    },
+    {
+      time: '03:00',
+      source: t('Red', 'Network'),
+      title: t('Alguien recorre los puertos de la red', 'Someone is sweeping the network’s ports'),
+      facts: [
+        t('1.000 puertos en 8 segundos', '1,000 ports in 8 seconds'),
+        t('Desde 10.20.0.15, el escáner de la casa', 'From 10.20.0.15, the in-house scanner'),
+        t('Tarea programada: martes, 03:00', 'Scheduled task: Tuesdays, 03:00'),
+      ],
+      close: true,
+      why: t(
+        'Es nuestro propio escáner haciendo su trabajo. La cierro y propongo una excepción para que no vuelva a gastar el tiempo de nadie.',
+        'It’s our own scanner doing its job. I close it and suggest an exception so it doesn’t waste anyone’s time again.',
+      ),
+      first: t('Que hoy sea martes y que esa dirección siga siendo la suya.', 'That today is Tuesday and that the address still belongs to it.'),
+    },
+    {
+      time: '04:26',
+      source: t('Datos', 'Data'),
+      title: t('El servidor de copias envía datos fuera', 'The backup server is sending data out'),
+      facts: [
+        t('14 GB hacia una dirección que no había salido nunca', '14 GB to an address never seen before'),
+        t('A esa hora no hay ninguna copia programada', 'No backup is scheduled at that time'),
+        t('Usa la cuenta de servicio de siempre', 'It uses the usual service account'),
+      ],
+      close: false,
+      why: t(
+        'No encajan ni la hora, ni el destino, ni la cantidad. Lo escalo para cortar esa conexión: una copia se puede repetir, pero los datos que salen no vuelven.',
+        'The time, the destination and the amount are all wrong. I escalate it to cut the connection: a backup can be run again, but data that leaves doesn’t come back.',
+      ),
+      first: t('De quién es la dirección de destino y desde qué equipo se usó esa cuenta.', 'Who owns the destination address, and which machine used that account.'),
+    },
+  ] as Alert[],
+};
+
+/* ---------------------------------------------------------------------
+   El mapa. `n` = técnicas de cada táctica en ATT&CK Enterprise v20.2, sin contar subtécnicas.
+   --------------------------------------------------------------------- */
+export const tactics: { id: string; name: L10n; n: number }[] = [
+  { id: 'TA0043', name: t('Reconocer', 'Reconnaissance'), n: 12 },
+  { id: 'TA0042', name: t('Preparar', 'Resource Development'), n: 9 },
+  { id: 'TA0001', name: t('Entrar', 'Initial Access'), n: 11 },
+  { id: 'TA0002', name: t('Ejecutar', 'Execution'), n: 22 },
+  { id: 'TA0003', name: t('Quedarse', 'Persistence'), n: 22 },
+  { id: 'TA0004', name: t('Ganar permisos', 'Privilege Escalation'), n: 13 },
+  { id: 'TA0005', name: t('Esconderse', 'Stealth'), n: 31 },
+  { id: 'TA0112', name: t('Anular defensas', 'Defense Impairment'), n: 18 },
+  { id: 'TA0006', name: t('Robar claves', 'Credential Access'), n: 18 },
+  { id: 'TA0007', name: t('Explorar', 'Discovery'), n: 34 },
+  { id: 'TA0008', name: t('Moverse', 'Lateral Movement'), n: 9 },
+  { id: 'TA0009', name: t('Recoger datos', 'Collection'), n: 17 },
+  { id: 'TA0011', name: t('Dar órdenes', 'Command and Control'), n: 18 },
+  { id: 'TA0010', name: t('Sacar datos', 'Exfiltration'), n: 10 },
+  { id: 'TA0040', name: t('Hacer daño', 'Impact'), n: 15 },
+];
+
+/** `lab`: la he ejecutado yo, en laboratorio o con permiso. Si no, la he visto en un ataque o en una muestra. */
+export type Technique = { id: string; name: string; in: string[]; proof: L10n; slug: string; lab?: boolean };
+export const techniques: Technique[] = [
+  { id: 'T1595', name: 'Active Scanning', in: ['TA0043'], lab: true, slug: 'bug-bounty', proof: t('Reconocimiento dentro del programa público de UPS en HackerOne: 76 subdominios activos revisados.', 'Reconnaissance within UPS’s public programme on HackerOne: 76 active subdomains checked.') },
+  { id: 'T1590', name: 'Gather Victim Network Information', in: ['TA0043'], lab: true, slug: 'bug-bounty', proof: t('En el mismo programa: 2.568 subdominios localizados.', 'In the same programme: 2,568 subdomains found.') },
+  { id: 'T1078', name: 'Valid Accounts', in: ['TA0001', 'TA0003', 'TA0004', 'TA0005'], slug: 'socempire', proof: t('85 entradas con contraseñas flojas en la muestra del servidor trampa.', '85 logins with weak passwords in the honeypot sample.') },
+  { id: 'T1190', name: 'Exploit Public-Facing Application', in: ['TA0001'], lab: true, slug: 'metasploitable', proof: t('vsFTPd, Samba y Java RMI explotados en Metasploitable 2, hasta llegar a root.', 'vsFTPd, Samba and Java RMI exploited on Metasploitable 2, all the way to root.') },
+  { id: 'T1059', name: 'Command and Scripting Interpreter', in: ['TA0002'], slug: 'socempire', proof: t('780 órdenes de atacantes registradas, desde un simple uname hasta scripts completos.', '780 attacker commands on record, from a plain uname to whole scripts.') },
+  { id: 'T1053', name: 'Scheduled Task/Job', in: ['TA0002', 'TA0003', 'TA0004'], slug: 'malware-yara', proof: t('BadRabbit crea una tarea programada para sobrevivir al reinicio. Visto en CAPEv2.', 'BadRabbit creates a scheduled task to survive a reboot. Seen in CAPEv2.') },
+  { id: 'T1569', name: 'System Services', in: ['TA0002'], lab: true, slug: 'shadow-surge', proof: t('Ejecución por servicio con smbexec contra un Windows 10 de mi laboratorio.', 'Service execution with smbexec against a Windows 10 in my lab.') },
+  { id: 'T1098', name: 'Account Manipulation', in: ['TA0003', 'TA0004'], slug: 'socempire', proof: t('39 sesiones cambiaron las llaves SSH del servidor por las suyas.', '39 sessions replaced the server’s SSH keys with their own.') },
+  { id: 'T1547', name: 'Boot or Logon Autostart Execution', in: ['TA0003', 'TA0004'], slug: 'malware-yara', proof: t('Arranque automático de BadRabbit, visto en CAPEv2.', 'BadRabbit’s automatic start, seen in CAPEv2.') },
+  { id: 'T1543', name: 'Create or Modify System Process', in: ['TA0003', 'TA0004'], slug: 'malware-yara', proof: t('BadRabbit se instala como servicio de Windows. Visto en CAPEv2.', 'BadRabbit installs itself as a Windows service. Seen in CAPEv2.') },
+  { id: 'T1055', name: 'Process Injection', in: ['TA0004', 'TA0005'], slug: 'malware-yara', proof: t('rundll32 inyecta código en otro proceso durante el ataque de BadRabbit.', 'rundll32 injects code into another process during the BadRabbit attack.') },
+  { id: 'T1548', name: 'Abuse Elevation Control Mechanism', in: ['TA0004'], slug: 'malware-yara', proof: t('BadRabbit consigue permisos de SYSTEM en el sandbox.', 'BadRabbit gets SYSTEM privileges in the sandbox.') },
+  { id: 'T1070', name: 'Indicator Removal', in: ['TA0005'], slug: 'socempire', proof: t('Redtail borra sus propios scripts; BadRabbit vacía los registros con wevtutil.', 'Redtail deletes its own scripts; BadRabbit clears the logs with wevtutil.') },
+  { id: 'T1036', name: 'Masquerading', in: ['TA0005'], slug: 'analisis-forense', proof: t('Un svchost.exe colgando de explorer.exe: malware con nombre de confianza, encontrado en la memoria con Volatility.', 'A svchost.exe hanging from explorer.exe: malware under a trusted name, found in memory with Volatility.') },
+  { id: 'T1222', name: 'File and Directory Permissions Modification', in: ['TA0112'], slug: 'socempire', proof: t('Redtail bloquea su llave con chattr +ai para que no se pueda borrar.', 'Redtail locks its key with chattr +ai so it can’t be deleted.') },
+  { id: 'T1685', name: 'Disable or Modify Tools', in: ['TA0112'], slug: 'malware-yara', proof: t('BadRabbit estorba a las defensas del equipo. En mi informe sale con su código antiguo, T1562.', 'BadRabbit gets in the way of the machine’s defences. My report lists it under its old code, T1562.') },
+  { id: 'T1110', name: 'Brute Force', in: ['TA0006'], slug: 'socempire', proof: t('1.873 contraseñas falladas en la muestra, 629 de ellas desde una sola dirección.', '1,873 failed passwords in the sample, 629 of them from a single address.') },
+  { id: 'T1003', name: 'OS Credential Dumping', in: ['TA0006'], slug: 'analisis-forense', proof: t('Contraseñas sacadas de los ficheros SAM y SYSTEM de un disco Windows de prácticas.', 'Passwords recovered from the SAM and SYSTEM files of a practice Windows disk.') },
+  { id: 'T1082', name: 'System Information Discovery', in: ['TA0007'], slug: 'socempire', proof: t('38 sesiones preguntan por el procesador y la memoria nada más entrar.', '38 sessions ask about the processor and memory as soon as they get in.') },
+  { id: 'T1033', name: 'System Owner/User Discovery', in: ['TA0007'], slug: 'socempire', proof: t('whoami y w: las mismas 38 sesiones miran quién más hay conectado.', 'whoami and w: the same 38 sessions check who else is logged in.') },
+  { id: 'T1057', name: 'Process Discovery', in: ['TA0007'], slug: 'socempire', proof: t('También con top, para ver qué hay en marcha.', 'With top too, to see what’s running.') },
+  { id: 'T1046', name: 'Network Service Discovery', in: ['TA0007'], slug: 'homelab-soc', proof: t('Escaneos de Nmap que lanzo desde Kali y detecto en Splunk en tiempo real.', 'Nmap scans I launch from Kali and detect in Splunk in real time.') },
+  { id: 'T1021', name: 'Remote Services', in: ['TA0008'], slug: 'malware-yara', proof: t('488 intentos de BadRabbit de saltar a otros equipos por SMB.', '488 attempts by BadRabbit to jump to other machines over SMB.') },
+  { id: 'T1105', name: 'Ingress Tool Transfer', in: ['TA0011'], slug: 'socempire', proof: t('Seis ficheros subidos por SFTP en el caso de Redtail.', 'Six files uploaded over SFTP in the Redtail case.') },
+  { id: 'T1071', name: 'Application Layer Protocol', in: ['TA0011'], lab: true, slug: 'shadow-surge', proof: t('Sesión de Havoc C2 por HTTPS en mi laboratorio.', 'Havoc C2 session over HTTPS in my lab.') },
+  { id: 'T1496', name: 'Resource Hijacking', in: ['TA0040'], slug: 'socempire', proof: t('Lo que venía a hacer Redtail: minar con la luz de otro.', 'What Redtail came to do: mine on someone else’s electricity.') },
+  { id: 'T1486', name: 'Data Encrypted for Impact', in: ['TA0040'], slug: 'malware-yara', proof: t('BadRabbit, un ransomware, analizado en CAPEv2.', 'BadRabbit, a ransomware, analysed in CAPEv2.') },
+];
+
+export const map = {
+  title: t('Lo que ya he tocado.', 'What I’ve already handled.'),
+  lead: t(
+    'MITRE ATT&CK es el mapa de las técnicas que usan los atacantes. Cada punto es una, y las encendidas las he visto en un ataque o las he practicado.',
+    'MITRE ATT&CK is the map of the techniques attackers use. Each dot is one, and the lit ones I’ve seen in an attack or practised.',
+  ),
+  seen: t('Vista en un ataque o en una muestra', 'Seen in an attack or a sample'),
+  lab: t('Practicada en laboratorio o con permiso', 'Practised in a lab or with permission'),
+  proof: t('Ver la prueba', 'See the proof'),
+  path: t('Dibujar el ataque de los 7,8 segundos', 'Draw the 7.8-second attack'),
+  unpath: t('Quitar el dibujo', 'Remove the drawing'),
+  /** Recorrido del caso de arriba: táctica, técnica y a qué altura de la columna se pone, en el orden en que pasó. */
+  route: [['TA0001', 'T1078', 3], ['TA0011', 'T1105', 1], ['TA0002', 'T1059', 8], ['TA0005', 'T1070', 12], ['TA0003', 'T1098', 19], ['TA0112', 'T1222', 15], ['TA0007', 'T1082', 27], ['TA0040', 'T1496', 8]] as [string, string, number][],
+  foot: t('ATT&CK v20, diciembre de 2026. Los puntos apagados son lo que me queda por ver.', 'ATT&CK v20, December 2026. The dim dots are what I still have to see.'),
+};
+
+/* --------------------------------------------------------------------- */
+export type Spot = { id: string; title: L10n; text: L10n };
 export const lens = {
-  title: { es: 'Tú ves una tienda. Quien quiere entrar ve esto.', en: 'You see a shop. Someone breaking in sees this.' } as L10n,
-  lead: {
-    es: 'La tienda es inventada; los fallos son de los que AuditPro busca en cada web.',
-    en: 'The shop is made up; the flaws are the ones AuditPro looks for on every website.',
-  } as L10n,
+  title: t('Tú ves una tienda. Quien quiere entrar ve esto.', 'You see a shop. Someone breaking in sees this.'),
+  lead: t(
+    'Por eso hice AuditPro, mi proyecto personal: mira una web desde fuera, sin tocar nada, y enseña cada fallo con su prueba y su arreglo.',
+    'That’s why I made AuditPro, my personal project: it looks at a website from the outside, without touching anything, and shows each flaw with its proof and its fix.',
+  ),
   how: {
-    mouse: { es: 'Pasa la lupa por encima.', en: 'Move the lens over it.' },
-    touch: { es: 'Baja y la lupa te los va enseñando.', en: 'Scroll and the lens shows you each one.' },
-  } as { mouse: L10n; touch: L10n },
+    mouse: t('Pasa la lupa por encima.', 'Move the lens over it.'),
+    touch: t('Baja y la lupa te los va enseñando.', 'Scroll and the lens shows you each one.'),
+  },
+  made: t('La tienda es inventada. Los fallos son de los que AuditPro busca.', 'The shop is made up. The flaws are the kind AuditPro looks for.'),
   spots: [
     {
       id: 'version',
-      title: { es: 'El programa de la web es de 2021', en: 'The site software dates from 2021' },
-      text: {
-        es: 'Los fallos de esa versión están publicados. Para entrar basta con buscarlos.',
-        en: 'The flaws in that version are public. Getting in is a matter of looking them up.',
-      },
-      tag: 'WordPress 5.8',
+      title: t('El programa de la web es de 2021', 'The site software dates from 2021'),
+      text: t('Los fallos de esa versión están publicados. Para entrar basta con buscarlos.', 'The flaws in that version are public. Getting in is a matter of looking them up.'),
     },
     {
       id: 'admin',
-      title: { es: 'La puerta del dueño, a la vista', en: 'The owner’s door, in plain sight' },
-      text: {
-        es: 'La página para gestionar la web contesta a cualquiera. Ahí es donde se prueban contraseñas.',
-        en: 'The admin page answers anyone. That is where passwords get tried.',
-      },
-      tag: '/wp-admin',
+      title: t('La puerta del dueño, a la vista', 'The owner’s door, in plain sight'),
+      text: t('La página para gestionar la web contesta a cualquiera. Ahí es donde se prueban contraseñas.', 'The admin page answers anyone. That is where passwords get tried.'),
     },
     {
       id: 'cookies',
-      title: { es: 'Rastrea antes de pedir permiso', en: 'Tracks before asking' },
-      text: {
-        es: 'Google Analytics y el píxel de Meta arrancan solos. La ley permite multarlo con hasta 30.000 €.',
-        en: 'Google Analytics and the Meta pixel start on their own. Spanish law allows fines of up to €30,000.',
-      },
-      tag: '_ga · _fbp',
+      title: t('Rastrea antes de pedir permiso', 'Tracks before asking'),
+      text: t('Google Analytics y el píxel de Meta arrancan solos. La ley permite multarlo con hasta 30.000 €.', 'Google Analytics and the Meta pixel start on their own. Spanish law allows fines of up to €30,000.'),
     },
     {
       id: 'correo',
-      title: { es: 'Cualquiera puede escribir en tu nombre', en: 'Anyone can write as you' },
-      text: {
-        es: 'El dominio no frena los correos falsos. Tus clientes pueden recibir facturas que parecen tuyas.',
-        en: 'The domain doesn’t stop forged emails. Your customers can get invoices that look like yours.',
-      },
-      tag: 'sin DMARC',
+      title: t('Cualquiera puede escribir en su nombre', 'Anyone can write in its name'),
+      text: t('El dominio no frena los correos falsos. Sus clientes pueden recibir facturas que parecen suyas.', 'The domain doesn’t stop forged emails. Its customers can get invoices that look genuine.'),
     },
     {
       id: 'formulario',
-      title: { es: 'Pide datos y no dice para qué', en: 'Collects data without saying why' },
-      text: {
-        es: 'El formulario recoge nombre y teléfono sin explicar qué se hará con ellos. El RGPD obliga a contarlo.',
-        en: 'The form takes a name and phone number without saying what happens to them. GDPR requires it.',
-      },
-      tag: 'RGPD, art. 13',
+      title: t('Pide datos y no dice para qué', 'Collects data without saying why'),
+      text: t('El formulario recoge nombre y teléfono sin explicar qué se hará con ellos. El RGPD obliga a contarlo.', 'The form takes a name and phone number without saying what happens to them. GDPR requires it.'),
     },
     {
       id: 'datos',
-      title: { es: 'La base de datos contesta a Internet', en: 'The database answers the Internet' },
-      text: {
-        es: 'En mi servidor trampa, esa fue una de las puertas más probadas.',
-        en: 'On my honeypot, that was one of the doors they tried most.',
-      },
-      tag: '3306 abierto',
+      title: t('La base de datos contesta a Internet', 'The database answers the Internet'),
+      text: t('En mi servidor trampa, esa fue una de las puertas más probadas.', 'On my honeypot, that was one of the doors they tried most.'),
     },
   ] as Spot[],
-};
-
-export const services = {
-  title: { es: 'Lo que hago por tu empresa', en: 'What I do for your company' } as L10n,
-  lead: {
-    es: 'Pensado para empresas pequeñas: sin jerga, con prioridades claras y siempre con tu autorización por escrito.',
-    en: 'Built for small companies: no jargon, clear priorities, and always with your written authorization.',
-  } as L10n,
-  items: [
-    {
-      id: 'diagnostico',
-      title: { es: 'Diagnóstico de seguridad', en: 'Security assessment' } as L10n,
-      text: {
-        es: 'Miro tu web, tu correo y tu red, y te pregunto por las copias de seguridad, las cuentas y los equipos.',
-        en: 'I look at your website, email and network, and ask you about backups, accounts and devices.',
-      } as L10n,
-      gets: { es: 'Un informe en PDF con los riesgos por orden de prioridad.', en: 'A PDF report with the risks in order of priority.' } as L10n,
-    },
-    {
-      id: 'plan',
-      title: { es: 'Plan de corrección', en: 'Remediation plan' } as L10n,
-      text: {
-        es: 'Cada fallo explicado sin tecnicismos: qué pasa si lo dejas, qué va primero y los pasos para arreglarlo.',
-        en: 'Every flaw in plain language: what happens if you leave it, what goes first, and the steps to fix it.',
-      } as L10n,
-      gets: { es: 'Una lista que puede seguir tu informático o tú mismo.', en: 'A list your IT person, or you, can follow.' } as L10n,
-    },
-    {
-      id: 'formacion',
-      title: { es: 'Formación antiphishing', en: 'Phishing training' } as L10n,
-      text: {
-        es: 'Una sesión práctica para tu equipo: cómo se reconoce un correo falso y qué hacer cuando llega uno.',
-        en: 'A hands-on session for your team: how to spot a fake email and what to do when one arrives.',
-      } as L10n,
-      gets: { es: 'Pruébalo ahora: este correo tiene 4 pistas. ¿Las ves?', en: 'Try it now: this email has 4 giveaways. Can you spot them?' } as L10n,
-    },
-    {
-      id: 'seguimiento',
-      title: { es: 'Seguimiento', en: 'Follow-up' } as L10n,
-      text: {
-        es: 'Repito el análisis cada cierto tiempo para comprobar que lo arreglado sigue arreglado y cazar lo nuevo.',
-        en: 'I repeat the analysis periodically to confirm that what was fixed stays fixed, and to catch anything new.',
-      } as L10n,
-      gets: { es: 'Una comparación con la revisión anterior.', en: 'A comparison with the previous check.' } as L10n,
-    },
-  ],
-  getsLabel: { es: 'Lo que te llevas', en: 'What you take away' } as L10n,
-  doors: [
-    { label: { es: 'Web', en: 'Website' }, open: true },
-    { label: { es: 'Correo', en: 'Email' }, open: true },
-    { label: { es: 'Red', en: 'Network' }, open: false },
-    { label: { es: 'Copias', en: 'Backups' }, open: false },
-    { label: { es: 'Cuentas', en: 'Accounts' }, open: true },
-    { label: { es: 'Equipos', en: 'Devices' }, open: false },
-  ] as { label: L10n; open: boolean }[],
-  /** Ejemplo de seguimiento: a = abierto, c = cerrado, n = nuevo, '' = aún no existía. */
-  rounds: {
-    head: [
-      { es: 'Primera', en: 'First' },
-      { es: 'Segunda', en: 'Second' },
-      { es: 'Tercera', en: 'Third' },
-    ] as L10n[],
-    rows: [
-      { label: { es: 'Base de datos a la vista', en: 'Exposed database' }, cells: ['a', 'c', 'c'] },
-      { label: { es: 'WordPress antiguo', en: 'Outdated WordPress' }, cells: ['a', 'c', 'c'] },
-      { label: { es: 'Correos falsos', en: 'Forged emails' }, cells: ['a', 'a', 'c'] },
-      { label: { es: 'Cookies sin permiso', en: 'Cookies without consent' }, cells: ['a', 'c', 'c'] },
-      { label: { es: 'Certificado caducado', en: 'Expired certificate' }, cells: ['', '', 'n'] },
-    ] as { label: L10n; cells: string[] }[],
-    key: {
-      a: { es: 'Abierto', en: 'Open' },
-      c: { es: 'Cerrado', en: 'Closed' },
-      n: { es: 'Nuevo', en: 'New' },
-      '': { es: 'Aún no existía', en: 'Not there yet' },
-    } as Record<string, L10n>,
-  },
-  plan: {
-    head: [
-      { es: 'Primero', en: 'First' },
-      { es: 'Después', en: 'Next' },
-      { es: 'Luego', en: 'Later' },
-    ] as L10n[],
-    rows: [
-      { es: 'Cerrar la base de datos a Internet', en: 'Close the database to the Internet' },
-      { es: 'Actualizar WordPress', en: 'Update WordPress' },
-      { es: 'Frenar los correos falsos (DMARC)', en: 'Stop forged emails (DMARC)' },
-      { es: 'Bloquear las cookies hasta que acepten', en: 'Hold cookies until they accept' },
-      { es: 'Publicar los datos de la empresa', en: 'Publish the company details' },
-      { es: 'Probar la copia de seguridad', en: 'Test the backup' },
-    ] as L10n[],
-  },
-};
-
-export const phishing = {
-  from: { es: 'De', en: 'From' } as L10n,
-  subject: { es: 'Asunto', en: 'Subject' } as L10n,
-  sender: 'Envíos Veloz',
-  address: 'avisos@envios-ve1oz.test',
-  subjectText: { es: 'Tu paquete se devuelve HOY', en: 'Your parcel is being returned TODAY' } as L10n,
-  parts: {
-    hello: { es: 'Estimado cliente:', en: 'Dear customer,' } as L10n,
-    body: {
-      es: 'No hemos podido entregar tu paquete porque falta un pago de 1,99 €.',
-      en: 'We could not deliver your parcel because a €1.99 payment is missing.',
-    } as L10n,
-    rush: { es: 'Tienes 2 horas antes de que lo devolvamos.', en: 'You have 2 hours before we send it back.' } as L10n,
-    button: { es: 'Pagar 1,99 €', en: 'Pay €1.99' } as L10n,
-    link: 'http://pago-seguro.ejemplo-raro.test/tarjeta',
-    bye: { es: 'Gracias por tu confianza.', en: 'Thank you for your trust.' } as L10n,
-  },
-  clues: [
-    { id: 'address', text: { es: 'En «ve1oz» hay un uno en lugar de una ele.', en: 'In “ve1oz” there is a number one instead of an L.' } as L10n },
-    { id: 'hello', text: { es: 'No sabe cómo te llamas. Quien te envía algo, sí.', en: 'It doesn’t know your name. Whoever ships to you does.' } as L10n },
-    { id: 'rush', text: { es: 'Mete prisa para que no pienses.', en: 'It rushes you so you don’t think.' } as L10n },
-    { id: 'button', text: { es: 'El botón lleva a otra web y pide la tarjeta.', en: 'The button goes to another site and asks for your card.' } as L10n },
-  ],
-  count: { es: 'pistas encontradas', en: 'clues found' } as L10n,
-  done: { es: 'Las cuatro. Ahora imagina a todo tu equipo haciendo esto.', en: 'All four. Now picture your whole team doing this.' } as L10n,
-  show: { es: 'Enséñamelas', en: 'Show me' } as L10n,
-};
-
-export const method = {
-  title: { es: 'Sin tu firma no toco nada.', en: 'Without your signature, I touch nothing.' } as L10n,
-  lead: {
-    es: 'Revisar un sistema sin permiso es delito. Por eso todo empieza con un papel que dice qué miro, qué no y hasta dónde.',
-    en: 'Testing a system without permission is a crime. That’s why it all starts with a document that says what I check, what I don’t, and how far I go.',
-  } as L10n,
-  steps: [
-    { title: { es: 'Me escribes', en: 'You write to me' }, text: { es: 'Me cuentas qué tienes: web, correo, red y equipos.', en: 'You tell me what you have: website, email, network and devices.' } },
-    { title: { es: 'Firmamos', en: 'We sign' }, text: { es: 'Contrato, alcance y tu autorización. Lo que vea es confidencial.', en: 'Contract, scope and your authorization. What I see stays confidential.' } },
-    { title: { es: 'Reviso', en: 'I check' }, text: { es: 'Solo lo acordado, con mis herramientas y las guías de CIS e INCIBE.', en: 'Only what we agreed, with my own tools and the CIS and INCIBE guidelines.' } },
-    { title: { es: 'Te lo explico', en: 'I explain it' }, text: { es: 'Un informe que se entiende y una lista de qué va primero.', en: 'A report you can understand and a list of what goes first.' } },
-    { title: { es: 'Se comprueba', en: 'We verify' }, text: { es: 'Cuando esté arreglado, vuelvo a mirar para confirmarlo.', en: 'Once it’s fixed, I look again to confirm it.' } },
-  ] as { title: L10n; text: L10n }[],
-  doc: {
-    head: { es: 'Autorización de la revisión', en: 'Authorization to test' } as L10n,
-    yes: { es: 'Se revisa', en: 'In scope' } as L10n,
-    no: { es: 'No se toca', en: 'Off limits' } as L10n,
-    sign: { es: 'Firma de la empresa', en: 'Company signature' } as L10n,
-    inScope: [
-      { es: 'La web y la tienda online', en: 'The website and online shop' },
-      { es: 'El correo de la empresa', en: 'The company’s email' },
-      { es: 'La red de la oficina', en: 'The office network' },
-    ] as L10n[],
-    out: [
-      { es: 'El programa de facturación', en: 'The invoicing software' },
-      { es: 'Los móviles personales', en: 'Personal phones' },
-    ] as L10n[],
-    stamp: { es: 'Autorizado', en: 'Authorized' } as L10n,
-    tag: { es: 'Ejemplo', en: 'Example' } as L10n,
-  },
-};
-
-export const report = {
-  title: { es: 'Esto es lo que recibes.', en: 'This is what you get.' } as L10n,
-  lead: {
-    es: 'Un informe que entiende quien lleva la empresa y que puede seguir quien lleva la web. Este es el de la tienda inventada de antes: 19 páginas.',
-    en: 'A report the owner can understand and the web person can follow. This is the one for the made-up shop above: 19 pages, in Spanish.',
-  } as L10n,
-  points: [
-    { title: { es: 'Qué está mal', en: 'What’s wrong' }, text: { es: 'Cada fallo con la prueba de dónde se ve.', en: 'Every flaw, with proof of where it shows.' } },
-    { title: { es: 'Qué te puede costar', en: 'What it could cost' }, text: { es: 'Multas reales puestas a empresas por lo mismo, con su expediente.', en: 'Real fines issued to companies for the same thing, with the case number.' } },
-    { title: { es: 'Cómo se arregla', en: 'How to fix it' }, text: { es: 'Tareas en orden, con el tiempo que llevan y quién puede hacerlas.', en: 'Tasks in order, with how long they take and who can do them.' } },
-  ] as { title: L10n; text: L10n }[],
-  cta: { es: 'Abrir el informe de ejemplo', en: 'Open the sample report' } as L10n,
-  file: '/informe-ejemplo.pdf',
-  pages: [
-    { n: 9, alt: { es: 'Página del plan de arreglo por orden', en: 'Page with the ordered fix plan' } },
-    { n: 7, alt: { es: 'Página de fallos de seguridad', en: 'Page with the security flaws' } },
-    { n: 4, alt: { es: 'Página con multas reales por fallos parecidos', en: 'Page with real fines for similar flaws' } },
-    { n: 3, alt: { es: 'Página de resumen con las notas', en: 'Summary page with the grades' } },
-    { n: 1, alt: { es: 'Portada del informe de ejemplo', en: 'Cover of the sample report' } },
-  ] as { n: number; alt: L10n }[],
-  other: { es: '¿También la oficina? Mira el ejemplo de una red (30 páginas)', en: 'The office too? See the network example (30 pages)' } as L10n,
-  otherFile: '/informe-ejemplo-pyme.pdf',
-};
-
-export const trust = {
-  title: { es: 'No te fíes de mí. Compruébalo.', en: 'Don’t trust me. Check.' } as L10n,
-  lead: {
-    es: 'En ciberseguridad nadie se cree nada sin comprobarlo. Haz lo mismo conmigo.',
-    en: 'In cybersecurity nobody takes anything on faith. Do the same with me.',
-  } as L10n,
-  rows: [
-    {
-      q: { es: 'Que soy quien digo', en: 'That I am who I say' },
-      a: { es: 'Mi cara, mi nombre y mi trayectoria están en LinkedIn.', en: 'My face, my name and my career are on LinkedIn.' },
-      link: { es: 'Ver LinkedIn', en: 'See LinkedIn' },
-      href: 'linkedin',
-    },
-    {
-      q: { es: 'Que me he formado', en: 'That I’m trained' },
-      a: { es: 'Las insignias de IBM, Google y Cisco las valida Credly, no yo.', en: 'My IBM, Google and Cisco badges are validated by Credly, not by me.' },
-      link: { es: 'Validar en Credly', en: 'Validate on Credly' },
-      href: 'credly',
-    },
-    {
-      q: { es: 'Que el servidor existió', en: 'That the server was real' },
-      a: { es: 'El informe y los datos en crudo están publicados.', en: 'The report and the raw data are public.' },
-      link: { es: 'Abrir el proyecto', en: 'Open the project' },
-      href: 'honeypot',
-    },
-  ] as { q: L10n; a: L10n; link: L10n; href: 'linkedin' | 'credly' | 'honeypot' }[],
-  story: {
-    title: { es: 'Llevo desde 2006 explicando tecnología a quien no es técnico.', en: 'I’ve been explaining technology to non-technical people since 2006.' } as L10n,
-    text: {
-      es: 'Primero en mi propia tienda de informática, montando equipos y redes para particulares y pymes. Después en Samsung, Media Markt, Worten y un distribuidor oficial de Apple. Ahora me dedico a la ciberseguridad, y sigo explicándolo igual de claro.',
-      en: 'First in my own computer shop, building machines and networks for people and small companies. Then at Samsung, Media Markt, Worten and an official Apple reseller. Now I work in cybersecurity, and I still explain it just as plainly.',
-    } as L10n,
-    /** Meses contados desde enero de 2006. Fechas del CV (src/data/site.ts). */
-    span: 252,
-    jobs: [
-      { from: 0, to: 58, label: { es: 'Mi tienda de informática', en: 'My own computer shop' } },
-      { from: 58, to: 70, label: { es: 'Vodafone', en: 'Vodafone' } },
-      { from: 85, to: 97, label: { es: 'Samsung y Media Markt', en: 'Samsung and Media Markt' } },
-      { from: 97, to: 145, label: { es: 'Worten, responsable de tienda', en: 'Worten, store manager' } },
-      { from: 145, to: 252, label: { es: 'Distribuidor oficial de Apple', en: 'Official Apple reseller' } },
-      { from: 238, to: 252, label: { es: 'Ciberseguridad', en: 'Cybersecurity' }, now: true },
-    ] as { from: number; to: number; label: L10n; now?: boolean }[],
+  try: {
+    title: t('Pruébala con la web que quieras', 'Try it on any website'),
+    label: t('Dirección de la web', 'Website address'),
+    placeholder: t('unaweb.es', 'somewebsite.com'),
+    button: t('Examinar', 'Examine'),
+    self: t('Probar con esta misma web', 'Try it on this very website'),
+    note: t('Gratis, sin registrarse y solo con lo que ya es público.', 'Free, no sign-up, and only what is already public. The tool is in Spanish.'),
+    error: t('Escribe una dirección como unaweb.es', 'Type an address like somewebsite.com'),
+    made: t('Cómo está hecha', 'How it’s built'),
   },
 };
 
 export const work = {
-  title: { es: 'Trabajo que puedes ver', en: 'Work you can look at' } as L10n,
-  lead: {
-    es: 'Entrar donde está permitido, investigar cuando ya han entrado y construir herramientas para no hacerlo a mano.',
-    en: 'Breaking in where it’s allowed, investigating once someone has, and building tools so it isn’t done by hand.',
-  } as L10n,
-  all: { es: 'Ver los 15 proyectos', en: 'See all 15 projects' } as L10n,
-  picks: ['socempire', 'auditpro', 'netrecon', 'analisis-forense', 'malware-yara', 'shadow-surge'],
+  title: t('Más trabajo que puedes ver', 'More work you can look at'),
+  lead: t(
+    'Defender, investigar lo que ha pasado y atacar donde me dejan, para saber cómo piensa quien está al otro lado.',
+    'Defending, investigating what happened, and attacking where I’m allowed to, to know how the other side thinks.',
+  ),
+  all: t('Ver los 15 proyectos', 'See all 15 projects'),
+  picks: ['siem-empresarial', 'analisis-forense', 'malware-yara', 'netrecon', 'socempire', 'shadow-surge'],
 };
 
-export const hire = {
-  title: { es: '¿Buscas un analista SOC?', en: 'Hiring a SOC analyst?' } as L10n,
-  text: {
-    es: 'Disponible para SOC L1 y Blue Team. En remoto desde Tenerife, con turnos 24/7 e incorporación inmediata.',
-    en: 'Available for SOC L1 and Blue Team. Remote from Tenerife, 24/7 shifts, immediate start.',
-  } as L10n,
-  cta: { es: 'Ver mi perfil completo', en: 'See my full profile' } as L10n,
+export const path = {
+  title: t('Desde 2006 resolviendo problemas de otros.', 'Solving other people’s problems since 2006.'),
+  lead: t(
+    'Escuchar, diagnosticar, resolver o pasarlo al siguiente nivel. Lo he hecho en mi tienda, en Samsung, en Media Markt, en Worten y en un distribuidor oficial de Apple. Un analista de primer nivel hace lo mismo con otras herramientas.',
+    'Listen, diagnose, solve it or pass it to the next level. I’ve done that in my own shop, at Samsung, at Media Markt, at Worten and at an official Apple reseller. A first-level analyst does the same with other tools.',
+  ),
+  /** Meses contados desde enero de 2006. Fechas del CV (src/data/site.ts). */
+  span: 252,
+  jobs: [
+    { from: 0, to: 58, label: t('Mi tienda de informática', 'My own computer shop') },
+    { from: 58, to: 70, label: t('Vodafone', 'Vodafone') },
+    { from: 85, to: 97, label: t('Samsung y Media Markt', 'Samsung and Media Markt') },
+    { from: 97, to: 145, label: t('Worten, responsable de tienda', 'Worten, store manager') },
+    { from: 145, to: 252, label: t('Distribuidor oficial de Apple', 'Official Apple reseller') },
+    { from: 238, to: 252, label: t('Ciberseguridad', 'Cybersecurity'), now: true },
+  ] as { from: number; to: number; label: L10n; now?: boolean }[],
+  study: {
+    title: t('Y para dar el salto', 'And to make the jump'),
+    boot: t('Nueve meses de bootcamp, doce horas a la semana en directo, sin dejar de trabajar.', 'Nine months of bootcamp, twelve hours a week live, while still working.'),
+    modules: t('Módulos', 'Modules'),
+    certs: t('Certificados', 'Certificates'),
+  },
+  verify: {
+    title: t('No te fíes de mí. Compruébalo.', 'Don’t trust me. Check.'),
+    rows: [
+      { q: t('Que soy quien digo', 'That I am who I say'), a: t('Mi cara, mi nombre y mi trayectoria están en LinkedIn.', 'My face, my name and my career are on LinkedIn.'), link: t('Ver LinkedIn', 'See LinkedIn'), href: 'linkedin' },
+      { q: t('Que me he formado', 'That I’m trained'), a: t('Las insignias de IBM, Google y Cisco las valida Credly, no yo.', 'My IBM, Google and Cisco badges are validated by Credly, not by me.'), link: t('Validar en Credly', 'Validate on Credly'), href: 'credly' },
+      { q: t('Que el caso es real', 'That the case is real'), a: t('El informe y los datos en bruto del servidor trampa están publicados.', 'The honeypot’s report and raw data are public.'), link: t('Abrir el proyecto', 'Open the project'), href: 'honeypot' },
+    ] as { q: L10n; a: L10n; link: L10n; href: 'linkedin' | 'credly' | 'honeypot' }[],
+  },
 };
 
-export const faq = {
-  title: { es: 'Dudas normales', en: 'Fair questions' } as L10n,
-  items: [
-    {
-      q: { es: 'Mi empresa es pequeña. ¿Quién va a querer atacarme?', en: 'My company is small. Who would want to attack me?' },
-      a: {
-        es: 'Nadie en concreto, y ese es el problema. Casi todo lo que recibió mi servidor trampa eran programas que prueban una dirección detrás de otra. Aquel servidor no era de nadie ni tenía nada dentro, y recibió más de un millón de ataques en 16 días.',
-        en: 'Nobody in particular, and that’s the problem. Almost everything my honeypot received came from programs trying one address after another. That server belonged to nobody and held nothing, and it still took more than a million attacks in 16 days.',
-      },
-    },
-    {
-      q: { es: '¿Puedes romper algo al revisarlo?', en: 'Could you break something while checking?' },
-      a: {
-        es: 'La comprobación gratis solo lee lo que tu web ya enseña a cualquier visitante. Para ir más allá acordamos antes, por escrito, qué se mira, cuándo y hasta dónde.',
-        en: 'The free check only reads what your website already shows to any visitor. To go further, we first agree in writing what gets checked, when, and how far.',
-      },
-    },
-    {
-      q: { es: '¿Qué diferencia hay entre la comprobación gratis y el informe completo?', en: 'What’s the difference between the free check and the full report?' },
-      a: {
-        es: 'La gratis te da la nota y el nombre de cada fallo. El informe completo te dice dónde está, por qué importa, qué multa puede caer y cómo se arregla, paso a paso y en orden.',
-        en: 'The free one gives you the grade and the name of each flaw. The full report tells you where it is, why it matters, what fine it could bring and how to fix it, step by step and in order.',
-      },
-    },
-    {
-      q: { es: 'Ya tengo informático. ¿Me sirve?', en: 'I already have an IT person. Is it still useful?' },
-      a: {
-        es: 'Sí. El informe le dice qué tocar y en qué orden. Yo reviso desde fuera, y lo puede arreglar tu gente.',
-        en: 'Yes. The report tells them what to change and in what order. I check from the outside, and your own people can do the fixing.',
-      },
-    },
-    {
-      q: { es: '¿Qué haces con lo que veas de mi empresa?', en: 'What do you do with what you see?' },
-      a: {
-        es: 'Es confidencial y así consta en el contrato. Sirve para tu informe y para nada más.',
-        en: 'It’s confidential, and the contract says so. It’s used for your report and nothing else.',
-      },
-    },
-    {
-      q: { es: '¿Cuánto cuesta?', en: 'How much does it cost?' },
-      a: {
-        es: 'Depende de lo que haya que mirar: no es lo mismo una web que una oficina con su red. El precio va por escrito antes de empezar.',
-        en: 'It depends on what needs checking: a website isn’t the same as an office with its own network. You get the price in writing before we start.',
-      },
-    },
-  ] as { q: L10n; a: L10n }[],
+export const finale = {
+  title: t('Detrás de cada alerta hace falta alguien que la mire.', 'Behind every alert there has to be someone looking.'),
+  text: t('Los mismos 11.320 puntos del principio.', 'The same 11,320 dots from the beginning.'),
 };
 
 export const contactForm = {
-  title: { es: 'Cuéntame qué tienes.', en: 'Tell me what you’ve got.' } as L10n,
-  legend: { es: '¿Qué necesitas?', en: 'What do you need?' } as L10n,
+  title: t('¿Hablamos?', 'Shall we talk?'),
+  legend: t('¿De qué va?', 'What’s it about?'),
   topics: [
-    { id: 'revision', label: { es: 'Revisar mi empresa', en: 'Check my company' }, subject: { es: 'Quiero revisar la seguridad de mi empresa', en: 'I want my company’s security checked' } },
-    { id: 'formacion', label: { es: 'Formar a mi equipo', en: 'Train my team' }, subject: { es: 'Formación antiphishing para mi equipo', en: 'Phishing training for my team' } },
-    { id: 'empleo', label: { es: 'Contratarte', en: 'Hire you' }, subject: { es: 'Oferta para analista SOC / Blue Team', en: 'SOC / Blue Team analyst position' } },
-    { id: 'otro', label: { es: 'Otra cosa', en: 'Something else' }, subject: { es: 'Contacto desde tu web', en: 'Contact from your website' } },
-  ] as { id: string; label: L10n; subject: L10n }[],
-  message: { es: 'Tu mensaje', en: 'Your message' } as L10n,
-  placeholder: {
-    es: 'Tenemos una web, seis ordenadores y nadie que se ocupe de esto…',
-    en: 'We have a website, six computers and nobody looking after this…',
-  } as L10n,
-  send: { es: 'Preparar el correo', en: 'Prepare the email' } as L10n,
-  note: {
-    es: 'Se abre en tu programa de correo, listo para enviar. Esta web no guarda nada de lo que escribes.',
-    en: 'It opens in your email app, ready to send. This website stores nothing you type.',
-  } as L10n,
-  privacy: { es: 'Qué hago con tus datos', en: 'What I do with your data' } as L10n,
-  hint: {
-    es: '¿No se ha abierto nada? Copia mi dirección y escríbeme desde tu correo de siempre.',
-    en: 'Nothing opened? Copy my address and write from your usual email.',
-  } as L10n,
-  or: { es: 'O escríbeme directamente', en: 'Or write to me directly' } as L10n,
-  copy: { es: 'Copiar', en: 'Copy' } as L10n,
-  copied: { es: 'Copiado', en: 'Copied' } as L10n,
+    { id: 'empleo', label: t('Un puesto', 'A job'), subject: t('Oferta para analista SOC / Blue Team', 'SOC / Blue Team analyst position') },
+    { id: 'entrevista', label: t('Una entrevista', 'An interview'), subject: t('Quedamos para una entrevista', 'Let’s set up an interview') },
+    { id: 'proyecto', label: t('Un proyecto tuyo', 'One of your projects'), subject: t('Pregunta sobre uno de tus proyectos', 'Question about one of your projects') },
+    { id: 'otro', label: t('Otra cosa', 'Something else'), subject: t('Contacto desde tu web', 'Contact from your website') },
+  ],
+  message: t('Tu mensaje', 'Your message'),
+  placeholder: t('Buscamos un analista para el turno de noche. Usamos Splunk y somos ocho…', 'We need an analyst for the night shift. We use Splunk and there are eight of us…'),
+  send: t('Preparar el correo', 'Prepare the email'),
+  note: t(
+    'Se abre en tu programa de correo, listo para enviar. Esta web no guarda nada de lo que escribes.',
+    'It opens in your email app, ready to send. This website stores nothing you type.',
+  ),
+  privacy: t('Qué hago con tus datos', 'What I do with your data'),
+  hint: t('¿No se ha abierto nada? Copia mi dirección y escríbeme desde tu correo de siempre.', 'Nothing opened? Copy my address and write from your usual email.'),
+  or: t('O escríbeme directamente', 'Or write to me directly'),
+  copy: t('Copiar', 'Copy'),
+  copied: t('Copiado', 'Copied'),
 };

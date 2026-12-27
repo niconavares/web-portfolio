@@ -1,0 +1,397 @@
+---
+// ATT&CK entero en puntos: una columna por táctica, un punto por técnica. Encendidas, las mías, cada una con su prueba.
+// Sin JavaScript se lee debajo la lista completa.
+import { map as m, tactics, techniques } from '../data/home';
+import { nameOf, projects } from '../data/projects';
+import Icon from './Icon.astro';
+import T from './T.astro';
+// Dentro de una columna la altura no significa nada: se reparten al azar, con un hueco mínimo entre una y otra.
+let seed = 4242;
+const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+const cols = tactics.map((c) => {
+  const mine = techniques.filter((t) => t.in.includes(c.id));
+  const fixed = m.route.filter((r) => r[0] === c.id);
+  const gap = mine.length > 1 ? Math.min(4, Math.floor((c.n - 1) / (mine.length - 1))) : 0;
+  const slack = c.n - 1 - gap * (mine.length - 1);
+  let rows: number[];
+  do rows = mine.map(() => Math.floor(rnd() * (slack + 1))).sort((x, y) => x - y).map((x, k) => x + k * gap);
+  while (!fixed.every((f) => rows.includes(f[2])));
+  const free = rows.filter((r) => !fixed.some((f) => f[2] === r));
+  return { ...c, lit: mine.map((t) => ({ ...t, row: fixed.find((f) => f[1] === t.id)?.[2] ?? free.shift()! })).sort((x, y) => x.row - y.row) };
+});
+const where = (slug: string) => nameOf(projects.find((p) => p.slug === slug)!, true);
+const url = (id: string) => `https://attack.mitre.org/techniques/${id}/`;
+---
+
+<section class="sec" id="mapa" data-map data-route={m.route.map((r) => `${r[0]}/${r[1]}`).join(' ')}>
+  <div class="wrap">
+    <header>
+      <h2 class="giant" data-split><T t={m.title} /></h2>
+      <p class="lead" data-in><T t={m.lead} /></p>
+    </header>
+
+    <div class="board" data-board>
+      <svg class="wire" data-wire aria-hidden="true"><path data-line /><circle data-head r="0" /></svg>
+      <ol class="cols">
+        {
+          cols.map((c, i) => (
+            <li style={`--c:${i};--n:${c.n}`}>
+              <h3><T t={c.name} /></h3>
+              <ul>
+                {c.lit.map((t) => (
+                  <li style={`--r:${t.row}`}><button type="button" class:list={{ lab: t.lab }} data-tech={t.id} data-tac={c.id}><span class="sr">{t.id} {t.name}</span></button></li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+
+    <div class="info">
+      <ul class="cards" data-cards>
+        {
+          techniques.map((t) => (
+            <li data-card={t.id}>
+              <p class="name"><span class:list={['dot', { lab: t.lab }]} aria-hidden="true"></span><a class="mono" href={url(t.id)} target="_blank" rel="noopener">{t.id}</a> <strong class="h3">{t.name}</strong></p>
+              <p class="proof"><T t={t.proof} /></p>
+              <p class="see"><a class="link" href={`/proyectos/${t.slug}/`}><span class="sr"><T t={m.proof} />: </span><T t={where(t.slug)} /><Icon name="arrow" /></a></p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div class="foot">
+      <ul class="key">
+        <li><i aria-hidden="true"></i><T t={m.seen} /></li>
+        <li class="lab"><i aria-hidden="true"></i><T t={m.lab} /></li>
+      </ul>
+      <button class="link play" type="button" data-play><span data-off><T t={m.path} /></span><span data-on hidden><T t={m.unpath} /></span></button>
+      <p class="small"><T t={m.foot} /></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/map.ts';
+</script>
+
+<style>
+  .giant {
+    font-size: clamp(2.8rem, 8.2vw, 7.8rem);
+    font-weight: 800;
+    letter-spacing: -0.058em;
+    line-height: 0.92;
+    max-width: 8em;
+  }
+  header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 1.8rem clamp(2rem, 5vw, 5rem);
+    align-items: end;
+  }
+  .board {
+    --p: 17px;
+    position: relative;
+    margin-top: clamp(2.5rem, 4.5vw, 4rem);
+  }
+  .wire {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    z-index: 1;
+    pointer-events: none;
+    fill: none;
+  }
+  .wire path {
+    stroke: var(--coral);
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+  .wire circle {
+    fill: var(--coral);
+  }
+  .cols {
+    display: grid;
+    grid-template-columns: repeat(15, minmax(0, 1fr));
+    gap: 0 0.4rem;
+  }
+  h3 {
+    display: flex;
+    align-items: end;
+    height: 2.6rem;
+    margin-bottom: 0.85rem;
+    font-size: clamp(0.72rem, 0.98vw, 0.86rem);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.15;
+    color: var(--muted);
+    transition: color 0.3s;
+  }
+  .cols ul {
+    position: relative;
+    height: calc(var(--n) * var(--p));
+  }
+  .cols ul::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 7.5px 50%, rgb(236 230 217 / 0.36) 2.1px, transparent 2.9px) 0 0 / 100% var(--p) repeat-y;
+    transition: opacity 0.6s;
+  }
+  .cols ul li {
+    position: absolute;
+    inset: calc(var(--r) * var(--p)) 0 auto;
+  }
+  button[data-tech] {
+    display: block;
+    position: relative;
+    width: 100%;
+    height: calc(var(--p) * 1.9);
+    margin-top: calc(var(--p) * -0.45);
+  }
+  button[data-tech]::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 15px;
+    height: 15px;
+    margin-top: -7.5px;
+    border-radius: 50%;
+    background: var(--c1);
+    box-shadow: 0 0 0 5px var(--ink);
+    transition: transform 0.45s var(--ease), box-shadow 0.35s, background-color 0.4s;
+  }
+  button[data-tech] {
+    --c1: var(--coral);
+  }
+  .lab {
+    --c1: var(--ivory);
+  }
+  button[data-tech]:is(:hover, :focus-visible, .is-on)::before {
+    transform: scale(1.35);
+    box-shadow: 0 0 0 4px var(--ink), 0 0 0 5.5px var(--c1);
+  }
+  /* Con el teclado: un segundo aro dice en cuál estás, y el margen evita que la barra de abajo lo tape. */
+  button[data-tech]:focus-visible {
+    outline: none;
+  }
+  button[data-tech]:focus-visible::before {
+    box-shadow: 0 0 0 4px var(--ink), 0 0 0 5.5px var(--c1), 0 0 0 8px var(--ink), 0 0 0 9.5px var(--ivory);
+  }
+  button[data-tech] {
+    scroll-margin-block: 7rem 13rem;
+  }
+  .cols > li:has(.is-on) h3 {
+    color: var(--ivory);
+  }
+  /* Llega como lluvia: cada columna cae hasta su sitio y luego se encienden las mías. */
+  :global(.js) .board:not(.is-in) .cols ul::before {
+    clip-path: inset(0 0 100% 0);
+  }
+  :global(.js) .board.is-in .cols ul::before {
+    clip-path: inset(0);
+    transition: clip-path 1.3s var(--ease-io) calc(var(--c) * 0.05s), opacity 0.6s;
+  }
+  :global(.js) .board:not(.is-in) button[data-tech]::before {
+    transform: scale(0);
+  }
+  :global(.js) .board.is-in:not(.is-set) button[data-tech]::before {
+    transition: transform 0.7s cubic-bezier(0.3, 1.7, 0.5, 1) calc(0.35s + var(--c) * 0.05s + var(--r) * 0.03s);
+  }
+  .is-wired .cols ul::before {
+    opacity: 0.5;
+  }
+  .is-wired button[data-tech]:not(.on-route) {
+    --c1: #57301f;
+  }
+  .is-wired button[data-tech].lab:not(.on-route) {
+    --c1: #4b4842;
+  }
+
+  /* ---------- Ficha ---------- */
+  .info {
+    margin-top: 2.5rem;
+  }
+  .cards {
+    display: grid;
+    gap: 1.5rem;
+  }
+  .cards > li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) minmax(9rem, auto);
+    gap: 0.5rem clamp(1.5rem, 3vw, 3rem);
+    align-items: baseline;
+  }
+  .name {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 0.75rem;
+    align-items: baseline;
+    line-height: 1.25;
+  }
+  .name a {
+    grid-column: 2;
+    justify-self: start;
+    color: var(--muted);
+    text-underline-offset: 0.25em;
+    text-decoration-color: var(--line-2);
+  }
+  .name a:hover {
+    color: var(--ivory);
+  }
+  .name strong {
+    grid-column: 2;
+  }
+  .dot {
+    --c1: var(--coral);
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--c1);
+  }
+  .dot.lab {
+    --c1: var(--ivory);
+  }
+  .proof {
+    color: var(--soft);
+    line-height: 1.45;
+  }
+  .see {
+    justify-self: end;
+    white-space: nowrap;
+  }
+  .is-live .info {
+    position: sticky;
+    bottom: 0;
+    z-index: 3;
+    margin-inline: calc(var(--gut) * -1);
+    padding: 1.35rem var(--gut) 1.5rem;
+    background: rgb(11 13 16 / 0.86);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+    border-block: 1px solid var(--line-2);
+    transition: transform 0.6s var(--ease), opacity 0.4s, visibility 0s;
+  }
+  .is-live .info:not(.is-up) {
+    transform: translateY(60%);
+    opacity: 0;
+    visibility: hidden;
+    transition-delay: 0s, 0s, 0.6s;
+  }
+  .is-live .cards > li {
+    grid-area: 1 / 1;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  .is-live .cards > li.is-on {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.35s, transform 0.6s var(--ease);
+  }
+
+  .foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.9rem 2.25rem;
+    margin-top: 1.75rem;
+  }
+  .foot .small {
+    margin-left: auto;
+  }
+  .key {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+    font-size: var(--t-small);
+    color: var(--soft);
+  }
+  .key li {
+    --c1: var(--coral);
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .key .lab {
+    --c1: var(--ivory);
+  }
+  .key i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--c1);
+  }
+  .play {
+    display: none;
+    font-size: var(--t-small);
+  }
+  .is-live .play {
+    display: inline-flex;
+  }
+
+  @media (max-width: 940px) {
+    .board {
+      --p: 11px;
+    }
+    .cols {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.05rem;
+    }
+    .wire {
+      z-index: 0;
+    }
+    h3 {
+      position: relative;
+      width: fit-content;
+      height: auto;
+      margin: 0 0 0.15rem;
+      padding-right: 0.6rem;
+      background: var(--ink) url('/textura.svg');
+      font-size: 0.92rem;
+    }
+    .cols ul {
+      height: 30px;
+      width: min(100%, calc(var(--n) * var(--p)));
+    }
+    .cols ul::before {
+      background: radial-gradient(circle, rgb(236 230 217 / 0.4) 1.6px, transparent 2.4px) 0 50% / calc(100% / var(--n)) 100% repeat-x;
+    }
+    .cols ul li {
+      inset: 0 auto 0 calc((var(--r) + 0.5) * 100% / var(--n));
+    }
+    button[data-tech] {
+      width: 32px;
+      height: 30px;
+      margin: 0 0 0 -16px;
+    }
+    button[data-tech]::before {
+      left: 8.5px;
+      box-shadow: 0 0 0 3px var(--ink);
+    }
+    :global(.js) .board:not(.is-in) .cols ul::before {
+      clip-path: inset(0 100% 0 0);
+    }
+    header {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .cards > li {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .see {
+      justify-self: start;
+    }
+    .is-live .info {
+      padding-block: 1rem 1.1rem;
+    }
+    .foot .small {
+      margin-left: 0;
+    }
+  }
+</style>

@@ -3,6 +3,8 @@
 
 export type Lang = 'es' | 'en';
 export type L10n = Record<Lang, string>;
+/** Lo que se escribe igual en los dos idiomas va como texto suelto. */
+export const both = (v: string | L10n): L10n => (typeof v === 'string' ? { es: v, en: v } : v);
 
 export const contact = {
   name: 'Nicolás Navares Sánchez',
@@ -13,20 +15,20 @@ export const contact = {
 };
 
 export const about: L10n = {
-  es: `Analista de ciberseguridad orientado a Blue Team y operaciones SOC. Vengo de 4 años con negocio propio de informática y de 18 años en el sector tecnológico, y me he reconvertido a ciberseguridad con el Bootcamp Full Stack de KeepCoding (Ed. XI). Trabajo con enfoque hands-on: monto la infraestructura, la ataco y la defiendo yo mismo. Tengo un homelab SOC en producción con Splunk bajo arquitectura Zero Trust, y proyectos con datos reales — como SOCEmpire, un honeypot T-Pot que capturó más de un millón de ataques reales de Internet. Aporto además madurez profesional, diagnóstico y triaje de incidencias, y comunicación técnica con clientes de casi dos décadas de trato directo. Ahora mismo preparo la certificación BTL1.`,
-  en: `Cybersecurity analyst focused on Blue Team and SOC operations. I come from 4 years running my own IT business and 18 years in the tech sector, and I have retrained into cybersecurity through KeepCoding's Full Stack Bootcamp (Ed. XI). I work hands-on: I build the infrastructure, then attack and defend it myself. I run a production SOC homelab with Splunk under a Zero Trust architecture, plus projects with real data — like SOCEmpire, a T-Pot honeypot that captured over a million real attacks from the Internet. I also bring professional maturity, incident diagnosis and triage, and nearly two decades of hands-on technical communication with customers. I am currently preparing the BTL1 certification.`,
+  es: `Analista de ciberseguridad junior, orientado a Blue Team y operaciones SOC. Vengo de 4 años con negocio propio de informática y de 18 años en el sector tecnológico, y me he reconvertido a ciberseguridad con el Bootcamp Full Stack de KeepCoding (Ed. XI). Trabajo con enfoque hands-on: monto la infraestructura, la ataco y la defiendo yo mismo. Tengo un homelab SOC en producción con Splunk bajo arquitectura Zero Trust, y proyectos con datos reales — como SOCEmpire, un honeypot T-Pot que capturó más de un millón de ataques reales de Internet. Aporto además madurez profesional, diagnóstico y triaje de incidencias, y comunicación técnica con clientes de casi dos décadas de trato directo. Ahora mismo preparo la certificación BTL1.`,
+  en: `Junior cybersecurity analyst focused on Blue Team and SOC operations. I come from 4 years running my own IT business and 18 years in the tech sector, and I have retrained into cybersecurity through KeepCoding's Full Stack Bootcamp (Ed. XI). I work hands-on: I build the infrastructure, then attack and defend it myself. I run a production SOC homelab with Splunk under a Zero Trust architecture, plus projects with real data — like SOCEmpire, a T-Pot honeypot that captured over a million real attacks from the Internet. I also bring professional maturity, incident diagnosis and triage, and nearly two decades of hands-on technical communication with customers. I am currently preparing the BTL1 certification.`,
 };
 
-export type SkillGroup = { title: L10n; tags: string[] };
+export type SkillGroup = { title: L10n; tags: (string | L10n)[] };
 
 export const skills: SkillGroup[] = [
   {
     title: { es: 'Blue Team / SOC', en: 'Blue Team / SOC' },
-    tags: ['Splunk (SPL)', 'Elastic Stack (ELK)', 'Wazuh', 'Suricata IDS/IPS', 'pfSense', 'T-Pot/Cowrie/Dionaea', 'Tailscale', 'Zero Trust', 'UFW', 'Threat Hunting', 'Triaje', 'DFIR', 'Análisis de malware', 'MITRE ATT&CK', 'OSINT'],
+    tags: ['Splunk (SPL)', 'Elastic Stack (ELK)', 'Wazuh', 'Suricata IDS/IPS', 'pfSense', 'T-Pot/Cowrie/Dionaea', 'Tailscale', 'Zero Trust', 'UFW', 'Threat Hunting', { es: 'Triaje', en: 'Triage' }, 'DFIR', { es: 'Análisis de malware', en: 'Malware analysis' }, 'MITRE ATT&CK', 'OSINT'],
   },
   {
     title: { es: 'Red Team / Pentest', en: 'Red Team / Pentest' },
-    tags: ['Nmap', 'Masscan', 'Metasploit', 'Burp Suite', 'Nuclei', 'Havoc C2', 'Cobalt Strike (detección)', 'ShuffleDNS', 'HTTPx', 'Maltego'],
+    tags: ['Nmap', 'Masscan', 'Metasploit', 'Burp Suite', 'Nuclei', 'Havoc C2', 'ShuffleDNS', 'HTTPx', 'Maltego'],
   },
   {
     title: { es: 'Sistemas / Cloud', en: 'Systems / Cloud' },
@@ -34,11 +36,11 @@ export const skills: SkillGroup[] = [
   },
   {
     title: { es: 'Lenguajes', en: 'Languages' },
-    tags: ['Python', 'Bash', 'JavaScript/Node', 'SQL', 'PowerShell (básico)'],
+    tags: ['Python', 'Bash', 'JavaScript/Node', 'SQL', { es: 'PowerShell (básico)', en: 'PowerShell (basic)' }],
   },
 ];
 
-export type ExperienceItem = { role: L10n; org: string; period: L10n; body: L10n };
+export type ExperienceItem = { role: L10n; org: string | L10n; period: L10n; body: L10n };
 
 // Trayectoria completa (fuente: CV SOC). Orden cronológico inverso.
 export const experience: ExperienceItem[] = [
@@ -71,7 +73,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     role: { es: 'GPV Samsung Canarias', en: 'Samsung Canary Islands Field Sales Rep' },
-    org: 'Samsung Electronics vía Randstad',
+    org: { es: 'Samsung Electronics vía Randstad', en: 'Samsung Electronics via Randstad' },
     period: { es: 'Feb – Sep 2013', en: 'Feb – Sep 2013' },
     body: {
       es: 'Gestor de punto de venta de Samsung en Canarias. Control de espacios, stock, pedidos, sell-out, formación de promotores y seguimiento de retail marketing en gama marrón, blanca e IT.',
@@ -80,7 +82,7 @@ export const experience: ExperienceItem[] = [
   },
   {
     role: { es: 'Gerente / Técnico Informático', en: 'Manager / IT Technician' },
-    org: 'Puntocom Informática · Negocio propio',
+    org: { es: 'Puntocom Informática · Negocio propio', en: 'Puntocom Informática · My own business' },
     period: { es: '2006 – 2010', en: '2006 – 2010' },
     body: {
       es: 'Gestión integral de tienda propia de informática combinando responsabilidad de negocio con trabajo técnico directo: montaje y configuración de equipos desde cero, diagnóstico y reparación de hardware y software, instalación de redes y configuración de sistemas. Atención directa a particulares y pymes; gestión de pedidos, proveedores y stock. 4 años de experiencia técnica real, transferible al análisis y respuesta de incidentes.',
@@ -109,16 +111,17 @@ export const education = {
       en: 'The most intensive and extensive training of my whole career: months of hands-on practice covering the full cybersecurity cycle —from defense to offense— with real projects in every module. Not an official certificate, but where most of what you see in this portfolio was forged.',
     } as L10n,
     facts: [
-      { value: '~9 meses', label: { es: 'de duración (part-time)', en: 'long (part-time)' } as L10n },
-      { value: '12 h/sem', label: { es: 'clases en directo', en: 'live classes' } as L10n },
+      { value: { es: '~9 meses', en: '~9 months' }, label: { es: 'de duración (part-time)', en: 'long (part-time)' } as L10n },
+      { value: { es: '12 h/sem', en: '12 h/week' }, label: { es: 'clases en directo', en: 'live classes' } as L10n },
       { value: '13', label: { es: 'módulos + pre-bootcamp', en: 'modules + pre-bootcamp' } as L10n },
       { value: '1:1', label: { es: 'coaching y proyecto final', en: 'coaching & final project' } as L10n },
     ],
     modules: [
-      'Sistemas 101', 'Cybersecurity 101', 'Criptografía', 'Recopilación de Información (OSINT)',
-      'Pentesting', 'Blue Team', 'DFIR', 'Análisis de Malware', 'IA y Ciberseguridad',
-      'Red Team', 'DevSecOps', 'Machine Learning y Ciberseguridad',
-    ],
+      { es: 'Sistemas 101', en: 'Systems 101' }, 'Cybersecurity 101', { es: 'Criptografía', en: 'Cryptography' },
+      { es: 'Recopilación de Información (OSINT)', en: 'Information Gathering (OSINT)' }, 'Pentesting', 'Blue Team', 'DFIR',
+      { es: 'Análisis de Malware', en: 'Malware Analysis' }, { es: 'IA y Ciberseguridad', en: 'AI and Cybersecurity' },
+      'Red Team', 'DevSecOps', { es: 'Machine Learning y Ciberseguridad', en: 'Machine Learning and Cybersecurity' },
+    ] as (string | L10n)[],
     extras: {
       es: 'Pre-bootcamp: Linux · Python · Docker · Networking · Desarrollo seguro. Master classes: «La vida de un CISO», Prompt Engineering, Desarrollo Seguro y Pitch. Acceso a bolsa de talento con +600 empresas.',
       en: 'Pre-bootcamp: Linux · Python · Docker · Networking · Secure development. Master classes: "A CISO\'s life", Prompt Engineering, Secure Development and Pitch. Access to a talent pool of 600+ companies.',
@@ -135,7 +138,7 @@ export const education = {
   },
   certs: [
     {
-      name: 'Security Blue Team — BTJA (Blue Team Junior Analyst)',
+      name: 'Blue Team Junior Analyst (BTJA), Security Blue Team',
       status: { es: 'Completado Jun 2026 (Cert ID 882989677)', en: 'Completed Jun 2026 (Cert ID 882989677)' } as L10n,
       detail: { es: 'OSINT, forense digital, gestión de vulnerabilidades, threat hunting, análisis de red', en: 'OSINT, digital forensics, vulnerability management, threat hunting, network analysis' } as L10n,
       done: true,
@@ -153,7 +156,7 @@ export const education = {
       done: true,
     },
     {
-      name: 'BTL1 (Blue Team Level 1) — Security Blue Team',
+      name: 'Blue Team Level 1 (BTL1), Security Blue Team',
       status: { es: 'En preparación (próximamente)', en: 'In preparation (coming soon)' } as L10n,
       detail: { es: '', en: '' } as L10n,
       done: false,
@@ -175,7 +178,7 @@ export const contactCta = {
   } as L10n,
 };
 
-/** Comprobación gratuita: AuditPro Lite. Si cambia de dirección, cambia también `form-action` en vercel.json. */
+/** Comprobación gratuita: AuditPro Lite. Si cambia de dirección, cambia también `form-action` en public/_headers. */
 export const services = {
   freeCheck: { url: 'https://n0v4r3k-1.tailf13e3c.ts.net/' },
 };

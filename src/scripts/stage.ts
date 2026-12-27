@@ -1,8 +1,14 @@
 // Dirige la portada: traduce el scroll en figuras, enciende cada texto y deshace la foto en puntos.
-import { COUNT, Field, LAST, type Slots } from './field';
+import { COUNT, COUNTS_AT, Field, LAST, type Slots } from './field';
 
 const root = document.querySelector<HTMLElement>('[data-stage]');
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Cuánto scroll se lleva cada tramo, en alturas de pantalla. Tiene que sumar lo que dice .stage { height } menos 1.
+const LEGS = [0.76, 0.76, 0.76, 0.76, 0.76, 0.76, 0.9, 2.1];
+const STORY = LEGS.reduce((a, b) => a + b, 0);
+const FLOOD = 1.05; // y el final: el último punto crece hasta llenar la pantalla
+const SPLIT = LAST - 1; // la cuenta atrás ocupa los dos últimos pasos y comparte texto
 
 if (root) {
   if (calm) root.classList.add('is-static');
@@ -15,6 +21,10 @@ async function start(root: HTMLElement) {
   const steps = Array.from(root.querySelectorAll<HTMLElement>('[data-step]'));
   const counter = root.querySelector<HTMLElement>('[data-counter]');
   const rail = root.querySelector<HTMLElement>('[data-rail]');
+  const flood = root.querySelector<HTMLElement>('[data-flood]')!;
+  const funnel = root.querySelector<HTMLElement>('[data-funnel]')!;
+  const left = funnel.querySelector<HTMLElement>('[data-left]')!;
+  const labels = Array.from(funnel.querySelectorAll<HTMLElement>('[data-label]'));
   const field = new Field(root.querySelector<HTMLCanvasElement>('[data-field]')!);
 
   // Las letras de «123456» se calculan con la fuente de la web: hay que esperarla.
@@ -26,6 +36,7 @@ async function start(root: HTMLElement) {
     return { x: r.left - p.left, y: r.top - p.top, w: r.width, h: r.height };
   };
   let W = 0, H = 0;
+  let spot = { x: 0, y: 0, far: 0 };
   const layout = () => {
     W = pin.clientWidth;
     H = pin.clientHeight;
@@ -38,8 +49,11 @@ async function start(root: HTMLElement) {
       globe: slot('globe'),
       bars: Array.from(root.querySelectorAll<HTMLElement>('[data-slot="bar"]')).map((el) => slot('bar', el)),
       key: slot('key'),
-      shield: slot('shield'),
+      sample: slot('sample'),
+      one: slot('one'),
     };
+    const o = slots.one, x = o.x + o.w / 2, y = o.y + o.h / 2;
+    spot = { x, y, far: Math.hypot(Math.max(x, W - x), Math.max(y, H - y)) + 4 };
     field.resize(W, H, slots);
   };
   layout();
@@ -53,12 +67,20 @@ async function start(root: HTMLElement) {
   new MutationObserver(() => requestAnimationFrame(layout)).observe(document.documentElement, { attributes: true, attributeFilter: ['data-lang'] });
 
   // ---------- Scroll ----------
-  const target = () => {
+  const scrolled = () => {
     const r = root.getBoundingClientRect();
-    const span = r.height - H;
-    return span > 0 ? Math.min(1, Math.max(0, -r.top / span)) * LAST : 0;
+    return Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - H))) * (STORY + FLOOD);
   };
-  let s = target();
+  const target = () => {
+    let y = scrolled();
+    for (let i = 0; i < LEGS.length; i++) {
+      if (y < LEGS[i]) return i + y / LEGS[i];
+      y -= LEGS[i];
+    }
+    return LAST;
+  };
+  const spill = () => Math.min(1, Math.max(0, scrolled() - STORY) / (FLOOD * 0.86));
+  let s = target(), f = spill();
   let active = -1;
   const setActive = (k: number) => {
     if (k === active) return;
@@ -69,9 +91,35 @@ async function start(root: HTMLElement) {
   const fmt = (n: number) => n.toLocaleString(document.documentElement.lang === 'en' ? 'en-GB' : 'es-ES', { useGrouping: true });
   let shown = '';
 
+  // ---------- Cuenta atrás: 85, 47, 39, 1 ----------
+  const totals = labels.map((el) => +el.dataset.label!);
+  let stop = 0, roll = 0;
+  left.textContent = String(totals[0]);
+  const setStop = (k: number) => {
+    if (k === stop) return;
+    const from = Number(left.textContent), to = totals[k], t0 = performance.now(), span = 260 + Math.abs(from - to) * 9;
+    stop = k;
+    labels.forEach((el, i) => el.classList.toggle('is-on', i === k));
+    funnel.classList.toggle('is-last', k === totals.length - 1);
+    cancelAnimationFrame(roll);
+    const run = (now: number) => {
+      const p = Math.min(1, (now - t0) / span);
+      left.textContent = String(Math.round(from + (to - from) * (1 - (1 - p) ** 3)));
+      if (p < 1) roll = requestAnimationFrame(run);
+    };
+    roll = requestAnimationFrame(run);
+  };
+
   const paint = () => {
-    const near = Math.round(s);
-    setActive(Math.abs(s - near) < 0.37 ? near : -1);
+    const near = Math.min(SPLIT, Math.round(s));
+    setActive(s > SPLIT || Math.abs(s - near) < 0.37 ? near : -1);
+    const g = s - SPLIT;
+    setStop(g <= 0 ? 0 : COUNTS_AT.reduce((k, at, i) => (g >= at ? i : k), 0));
+    // El punto que queda crece hasta taparlo todo; debajo ya espera la sección siguiente, del mismo color.
+    const e = f * f * (3 - 2 * f);
+    flood.style.visibility = f > 0 ? 'visible' : 'hidden';
+    flood.style.clipPath = `circle(${(13 + (spot.far - 13) * e * e).toFixed(1)}px at ${spot.x.toFixed(1)}px ${spot.y.toFixed(1)}px)`;
+    root.classList.toggle('is-flooded', f > 0.02);
     // La foto se deshace de izquierda a derecha al ritmo de los puntos.
     photo.style.setProperty('--gone', String(Math.min(1, Math.max(0, Field.hold(Math.min(1, s)) / 0.55))));
     if (counter) {
@@ -112,6 +160,8 @@ async function start(root: HTMLElement) {
     }
     s += (target() - s) * (1 - Math.exp(-dt * 8.5));
     if (Math.abs(target() - s) < 0.0004) s = target();
+    f += (spill() - f) * (1 - Math.exp(-dt * 11));
+    if (Math.abs(spill() - f) < 0.0005) f = spill();
 
     const e = 1 - Math.exp(-dt * 9);
     field.ptr.on += (over - field.ptr.on) * e;
@@ -160,7 +210,8 @@ async function start(root: HTMLElement) {
   wake();
 
   // Con el teclado: si el foco entra en un paso escondido, se baja hasta él.
+  const place = (i: number) => LEGS.slice(0, i).reduce((a, b) => a + b, 0) / (STORY + FLOOD);
   steps.forEach((el, i) => el.addEventListener('focusin', () => {
-    if (i !== active) window.scrollTo({ top: root.offsetTop + (i / LAST) * (root.offsetHeight - H) });
+    if (i !== active) window.scrollTo({ top: root.offsetTop + place(i) * (root.offsetHeight - H) });
   }));
 }

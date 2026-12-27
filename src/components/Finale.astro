@@ -1,0 +1,101 @@
+---
+// Cierre: los mismos puntos del principio, sueltos, se juntan otra vez al bajar y vuelven a ser una cara.
+import { finale } from '../data/home';
+import T from './T.astro';
+---
+
+<section class="finale" data-finale>
+  <div class="pin">
+    <canvas data-dust aria-hidden="true"></canvas>
+    <img class="still" src="/nico_cutout.webp" alt="" width="997" height="874" loading="lazy" decoding="async" data-face />
+    <div class="wrap">
+      <h2 class="giant"><T t={finale.title} /></h2>
+      <p class="small dots-only"><T t={finale.text} /></p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/finale.ts';
+</script>
+
+<style>
+  .pin {
+    position: relative;
+    overflow: hidden;
+    display: grid;
+    min-height: 100svh;
+    align-items: end;
+  }
+  canvas {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .still {
+    position: absolute;
+    right: max(0px, calc(50% - var(--wrap) / 2 - var(--gut)));
+    bottom: 0;
+    width: auto;
+    height: min(82svh, 62vw);
+    filter: grayscale(1) contrast(1.05);
+  }
+  .wrap {
+    position: relative;
+    padding-block: 6rem clamp(3rem, 8svh, 5.5rem);
+  }
+  .giant {
+    font-size: clamp(2.6rem, 6.5vw, 6.2rem);
+    font-weight: 800;
+    letter-spacing: -0.055em;
+    line-height: 0.94;
+    max-width: 7.6em;
+  }
+  .dots-only {
+    display: none;
+    margin-top: 1.4rem;
+  }
+  /* La altura no depende de que carguen los puntos: así nada salta si se llega desde abajo. */
+  @media (prefers-reduced-motion: no-preference) {
+    :global(.js) .finale {
+      height: 300svh;
+      & .pin {
+        position: sticky;
+        top: 0;
+        height: 100svh;
+      }
+    }
+  }
+  .is-live {
+    & canvas {
+      display: block;
+    }
+    & .still {
+      visibility: hidden;
+    }
+    & .giant,
+    & .dots-only {
+      opacity: var(--say, 0);
+      transform: translateY(calc((1 - var(--say, 0)) * 40px));
+    }
+    & .dots-only {
+      display: block;
+    }
+  }
+  @media (max-width: 940px) {
+    .still {
+      right: 50%;
+      transform: translateX(50%);
+      bottom: auto;
+      top: calc(var(--nav-h) + 1rem);
+      height: auto;
+      width: min(118vw, 60svh);
+      max-width: none;
+    }
+    .giant {
+      font-size: clamp(2.5rem, 11.4vw, 4.6rem);
+    }
+  }
+</style>

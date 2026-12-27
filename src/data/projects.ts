@@ -1,6 +1,6 @@
 // Fuente de verdad: CONTENIDO_WEB.md §4 y los README de cada repositorio. No inventar cifras.
 // El orden de la lista es el de la web. `slug` es la dirección de la ficha: no cambiarlo una vez publicada.
-import type { L10n } from './site';
+import { both, services, type L10n } from './site';
 
 export type Shot = { src: string; w: number; h: number; caption: L10n };
 export type Kind = 'defensa' | 'investigacion' | 'ataque' | 'herramientas' | 'base';
@@ -16,14 +16,21 @@ export const kinds: Record<Kind, L10n> = {
 export type Project = {
   slug: string;
   kind: Kind;
-  name: string;
+  name: string | L10n;
   tagline: L10n;
   meta: L10n;          // fecha y contexto
   bullets: L10n[];
   stack: string[];
   github?: string;
   link?: { href: string; label: L10n };
+  more?: { href: string; label: L10n }[]; // otras puertas, debajo del botón
   shots?: Shot[];      // la primera hace de portada
+};
+
+/** Nombre completo, o solo lo que va antes del punto medio. */
+export const nameOf = (p: { name: string | L10n }, short = false): L10n => {
+  const n = both(p.name), cut = (s: string) => (short ? s.split(' · ')[0] : s);
+  return { es: cut(n.es), en: cut(n.en) };
 };
 
 export const projects: Project[] = [
@@ -41,16 +48,16 @@ export const projects: Project[] = [
     },
     bullets: [
       {
-        es: 'Despliegue completo de honeypot multi-servicio T-Pot 24.04 en Google Cloud (VM Debian 12, 35 contenedores Docker) expuesto a Internet 16 días. Responsable de despliegue cloud, configuración, análisis forense, informe (34 pág.) y presentación (36 diapositivas).',
-        en: 'Full deployment of a multi-service T-Pot 24.04 honeypot on Google Cloud (Debian 12 VM, 35 Docker containers) exposed to the Internet for 16 days. Responsible for cloud deployment, configuration, forensic analysis, a 34-page report and a 36-slide presentation.',
+        es: 'Un honeypot T-Pot 24.04 en Google Cloud (Debian 12, 35 contenedores Docker) abierto a Internet durante 16 días: más de un millón de ataques desde 13.659 direcciones. Lo hicimos entre dos, con un informe de 34 páginas. Mi parte fue el despliegue en la nube, el análisis de los datos y el malware.',
+        en: 'A T-Pot 24.04 honeypot on Google Cloud (Debian 12, 35 Docker containers) left open to the Internet for 16 days: more than a million attacks from 13,659 addresses. Two of us did it, with a 34-page report. My part was the cloud deployment, the data analysis and the malware.',
       },
       {
-        es: '1.000.000+ ataques capturados · 13.659 IPs únicas · 85 logins SSH exitosos · 10+ CVEs en tiempo real. Análisis forense del malware Redtail/XMRig (VirusTotal 76/100 MALICIOUS + Joe Sandbox, regla YARA JoeSecurity_Xmrig). Detección de tráfico Cobalt Strike (puerto 50050) asociado a APT29/APT41/Lazarus/LockBit.',
-        en: '1,000,000+ attacks captured · 13,659 unique IPs · 85 successful SSH logins · 10+ CVEs in real time. Forensic analysis of the Redtail/XMRig malware (VirusTotal 76/100 MALICIOUS + Joe Sandbox, YARA rule JoeSecurity_Xmrig). Detection of Cobalt Strike traffic (port 50050) linked to APT29/APT41/Lazarus/LockBit.',
+        es: 'Estudio a fondo de una muestra de 10.000 registros de Cowrie de dos días distintos: 85 entradas con contraseñas flojas, 780 órdenes de los atacantes y 39 sesiones que dejaron su propia llave SSH para volver. Una de ellas trajo el minero Redtail, y está contada paso a paso en la portada de esta web, con la regla que la detecta.',
+        en: 'In-depth study of a sample of 10,000 Cowrie records from two different days: 85 logins with weak passwords, 780 attacker commands and 39 sessions that left their own SSH key to come back. One of them brought the Redtail miner, and it is told step by step on this site’s home page, with the rule that detects it.',
       },
       {
-        es: 'Mapeo completo a MITRE ATT&CK (T1078, T1059, T1053, T1027, T1082, T1496) e investigación OSINT de IPs con AbuseIPDB y VirusTotal.',
-        en: 'Full mapping to MITRE ATT&CK (T1078, T1059, T1053, T1027, T1082, T1496) and OSINT investigation of IPs with AbuseIPDB and VirusTotal.',
+        es: 'Técnicas clasificadas con MITRE ATT&CK, reputación de las direcciones en AbuseIPDB y VirusTotal, y comparación del minero con un informe público de Joe Sandbox de la misma familia. Suricata marcó firmas de más de diez CVE: son intentos registrados, no explotaciones confirmadas.',
+        en: 'Techniques classified with MITRE ATT&CK, address reputation in AbuseIPDB and VirusTotal, and a comparison of the miner with a public Joe Sandbox report on the same family. Suricata flagged signatures for more than ten CVEs: those are logged attempts, not confirmed exploitation.',
       },
     ],
     stack: ['T-Pot 24.04', 'Docker', 'Elasticsearch/Logstash/Kibana', 'Suricata', 'Cowrie', 'Dionaea', 'Heralding', 'GCP'],
@@ -58,7 +65,7 @@ export const projects: Project[] = [
     shots: [
       { src: 'socempire-2', w: 1800, h: 874, caption: { es: 'Dashboard T-Pot: 1M+ ataques, países y reputación de IPs', en: 'T-Pot dashboard: 1M+ attacks, countries and IP reputation' } },
       { src: 'socempire-1', w: 1800, h: 507, caption: { es: 'Mapa de ataques mundial en tiempo real (T-Pot)', en: 'Real-time global attack map (T-Pot)' } },
-      { src: 'socempire-3', w: 1800, h: 647, caption: { es: 'Redtail/XMRig — Joe Sandbox: MALICIOUS 76/100, YARA Xmrig', en: 'Redtail/XMRig — Joe Sandbox: MALICIOUS 76/100, YARA Xmrig' } },
+      { src: 'socempire-3', w: 1800, h: 647, caption: { es: 'Con qué lo comparé: informe público de Joe Sandbox (2023) de otra muestra de Redtail, 76 sobre 100', en: 'What I compared it with: a public Joe Sandbox report (2023) on another Redtail sample, 76 out of 100' } },
       { src: 'socempire-4', w: 1800, h: 571, caption: { es: 'Credenciales probadas por los atacantes (tagclouds de usuario/contraseña)', en: 'Credentials tried by attackers (username/password tag clouds)' } },
       { src: 'socempire-5', w: 1800, h: 1083, caption: { es: 'Attack Map en tiempo real: live feed de ataques con IP, reputación, protocolo y honeypot', en: 'Real-time Attack Map: live feed with IP, reputation, protocol and honeypot' } },
     ],
@@ -68,26 +75,40 @@ export const projects: Project[] = [
     kind: 'herramientas',
     name: 'AuditPro',
     tagline: {
-      es: 'Revisa la seguridad y la parte legal de una web',
-      en: 'Checks a website’s security and legal compliance',
+      es: 'Enseña lo que una web deja a la vista, y cómo se arregla',
+      en: 'Shows what a website leaves in plain sight, and how to fix it',
     },
-    meta: { es: 'Herramienta propia · 2026', en: 'My own tool · 2026' },
+    meta: { es: 'Proyecto personal, abierto a cualquiera · 2026', en: 'Personal project, open to anyone · 2026' },
     bullets: [
       {
-        es: 'Mira una web desde fuera y la puntúa en seguridad, correo, privacidad y cumplimiento legal. Cada fallo lleva la prueba de dónde se ve, la norma que toca y multas reales puestas a empresas por lo mismo, con su expediente.',
-        en: 'Looks at a website from the outside and scores its security, email, privacy and legal compliance. Every flaw comes with proof of where it shows, the rule it breaks and real fines issued to companies for the same thing, with the case number.',
+        es: 'Escribes un dominio y lo mira desde fuera, como haría cualquiera: correo, certificado, cabeceras, librerías, cookies y textos legales. Cada fallo sale con su prueba, la orden para comprobarlo tú mismo, el arreglo para copiar y sus referencias de OWASP, CWE y MITRE ATT&CK.',
+        en: 'You type a domain and it looks at it from the outside, as anyone could: email, certificate, headers, libraries, cookies and legal texts. Every flaw comes with its proof, the command to check it yourself, the fix to copy and its OWASP, CWE and MITRE ATT&CK references.',
       },
       {
-        es: 'Con eso genera un informe en PDF con portada, índice y un plan de arreglo por orden. Hay una versión gratuita en línea que da la nota y el nombre de cada fallo sin registrarse.',
-        en: 'It turns that into a PDF report with a cover, an index and an ordered fix plan. A free online version gives the grade and the name of every flaw, no sign-up needed.',
+        es: 'Con esos fallos dibuja el camino que seguiría un atacante y dice, en cada paso, qué vería quien vigila. Si el paso deja rastro en los registros, trae la búsqueda de Splunk para encontrarlo. El resultado se descarga en PDF, CSV, JSON o como eventos en el formato de Elastic (ECS).',
+        en: 'With those flaws it draws the path an attacker would follow and says, at every step, what a defender would see. If the step leaves a trace in the logs, it brings the Splunk search to find it. The result can be downloaded as PDF, CSV, JSON or as events in Elastic’s format (ECS).',
+      },
+      {
+        es: 'Una página que visita la dirección que le digas es un blanco fácil, así que está escrita contando con que alguien intente abusar de ella: no puede conectarse a redes internas, cada análisis va aislado, con tiempo y memoria limitados, y hay un tope de usos. Antes de publicar un cambio pasa 112 pruebas automáticas; si falla una, no sale.',
+        en: 'A page that visits whatever address you give it is an easy target, so it is written expecting someone to abuse it: it cannot connect to internal networks, each analysis runs isolated with limited time and memory, and usage is capped. Before a change goes live it runs 112 automated tests; if one fails, it does not ship.',
+      },
+      {
+        es: 'La versión completa, que también mira puertos, ficheros olvidados y OSINT del dominio, corre solo en mi servidor de casa. La uso en webs mías o con permiso de su dueño.',
+        en: 'The full version, which also looks at ports, forgotten files and domain OSINT, runs only on my home server. I use it on my own websites or with the owner’s permission.',
       },
     ],
-    stack: ['Node.js', 'Express', 'Cheerio', 'Vite', 'Docker', 'RGPD', 'LSSI', 'DMARC/SPF'],
-    link: { href: 'https://n0v4r3k-1.tailf13e3c.ts.net/', label: { es: 'Probar la versión gratuita', en: 'Try the free version' } },
+    stack: ['Node.js', 'Express', 'Docker', 'WebGL', 'MITRE ATT&CK', 'OWASP Top 10', 'OSV', 'EPSS', 'CISA KEV', 'Splunk SPL', 'ECS'],
+    link: { href: services.freeCheck.url, label: { es: 'Probarla con cualquier web', en: 'Try it on any website' } },
+    more: [
+      { href: '/informe-ejemplo.pdf', label: { es: 'Ver un informe de ejemplo en PDF', en: 'See a sample report as a PDF (in Spanish)' } },
+      { href: `${services.freeCheck.url}por-dentro/`, label: { es: 'Cómo está protegida por dentro', en: 'How it is protected inside (in Spanish)' } },
+    ],
     shots: [
-      { src: 'auditpro-1', w: 1280, h: 800, caption: { es: 'Versión gratuita en línea', en: 'Free online version' } },
-      { src: 'auditpro-2', w: 1100, h: 1557, caption: { es: 'Página del informe con multas reales por fallos parecidos (tienda inventada)', en: 'Report page with real fines for similar flaws (made-up shop)' } },
-      { src: 'auditpro-3', w: 1100, h: 1557, caption: { es: 'Plan de arreglo por orden (tienda inventada)', en: 'Ordered fix plan (made-up shop)' } },
+      { src: 'auditpro-1', w: 1800, h: 1125, caption: { es: 'La versión completa: la huella de una tienda inventada, con una marca por cada comprobación', en: 'The full version: the fingerprint of a made-up shop, with one mark per check' } },
+      { src: 'auditpro-2', w: 1800, h: 1125, caption: { es: 'Un paso del ataque, con lo que vería quien vigila y su búsqueda de Splunk', en: 'One step of the attack, with what a defender would see and its Splunk search' } },
+      { src: 'auditpro-3', w: 1800, h: 1125, caption: { es: 'Un fallo abierto: qué se ha visto, cómo comprobarlo y el arreglo para copiar', en: 'One flaw, open: what was seen, how to check it and the fix to copy' } },
+      { src: 'auditpro-4', w: 1800, h: 1125, caption: { es: 'La versión abierta, para mirar cualquier web', en: 'The open version, to look at any website' } },
+      { src: 'auditpro-5', w: 1100, h: 1556, caption: { es: 'El resumen del informe en PDF (tienda inventada)', en: 'The PDF report’s summary page (made-up shop)' } },
     ],
   },
   {
@@ -143,7 +164,7 @@ export const projects: Project[] = [
   {
     slug: 'siem-empresarial',
     kind: 'defensa',
-    name: 'Infraestructura SIEM Empresarial',
+    name: { es: 'Infraestructura SIEM Empresarial', en: 'Enterprise SIEM Infrastructure' },
     tagline: {
       es: 'Blue Team',
       en: 'Blue Team',
@@ -169,7 +190,7 @@ export const projects: Project[] = [
   {
     slug: 'analisis-forense',
     kind: 'investigacion',
-    name: 'Análisis Forense · DFIR',
+    name: { es: 'Análisis Forense · DFIR', en: 'Forensic Analysis · DFIR' },
     tagline: {
       es: 'Forense de disco y memoria + respuesta a incidentes',
       en: 'Disk & memory forensics + incident response',
@@ -188,7 +209,7 @@ export const projects: Project[] = [
         en: 'RAM acquisition and analysis with winpmem and Volatility 3: processes (pslist/pstree), network connections (netscan) and injected code (malfind). Detection of a malicious process (svchost.exe spawned from explorer.exe) and its C2 connection, extracting the binary (dumpfiles) and its hash. EXIF metadata analysis of the evidence.',
       },
     ],
-    stack: ['FTK Imager', 'Volatility 3', 'Mimikatz', 'winpmem', 'exiftool', 'Registro Windows', 'Prefetch'],
+    stack: ['FTK Imager', 'Volatility 3', 'Mimikatz', 'winpmem', 'exiftool', 'Windows Registry', 'Prefetch'],
     github: 'https://github.com/niconavares/DFIR',
     shots: [
       { src: 'dfir-1', w: 1284, h: 924, caption: { es: 'Análisis del disco Win10_PC001.vmdk en FTK Imager (herramientas del atacante)', en: 'Analysis of the Win10_PC001.vmdk disk in FTK Imager (attacker tools)' } },
@@ -198,7 +219,7 @@ export const projects: Project[] = [
   {
     slug: 'malware-yara',
     kind: 'investigacion',
-    name: 'Análisis de Malware · Detección YARA',
+    name: { es: 'Análisis de Malware · Detección YARA', en: 'Malware Analysis · YARA Detection' },
     tagline: {
       es: 'Detección estática + análisis de ransomware en sandbox',
       en: 'Static detection + ransomware sandbox analysis',
@@ -228,7 +249,7 @@ export const projects: Project[] = [
   {
     slug: 'shadow-surge',
     kind: 'ataque',
-    name: 'Operación Shadow Surge',
+    name: { es: 'Operación Shadow Surge', en: 'Operation Shadow Surge' },
     tagline: {
       es: 'Red Team con evasión de EDR',
       en: 'Red Team with EDR evasion',
@@ -244,7 +265,6 @@ export const projects: Project[] = [
       },
     ],
     stack: ['Havoc C2', 'Proxmox VE', 'shellcode injection', 'Impacket', 'Proxychains'],
-    github: 'https://github.com/niconavares/Red-Team',
     shots: [
       { src: 'shadowsurge-1', w: 1497, h: 946, caption: { es: 'GUI de Havoc C2 v0.7: agente activo (healthy) sobre Discord.exe en Windows 10', en: 'Havoc C2 v0.7 GUI: active agent (healthy) on Discord.exe, Windows 10' } },
       { src: 'shadowsurge-2', w: 1307, h: 681, caption: { es: 'Shellcode de la sesión inspeccionado en HxD (víctima Windows 10)', en: 'Session shellcode inspected in HxD (Windows 10 victim)' } },
@@ -284,7 +304,7 @@ export const projects: Project[] = [
   {
     slug: 'bug-bounty',
     kind: 'ataque',
-    name: 'Auditoría Bug Bounty · UPS (HackerOne)',
+    name: { es: 'Auditoría Bug Bounty · UPS (HackerOne)', en: 'Bug Bounty Audit · UPS (HackerOne)' },
     tagline: {
       es: 'Reconocimiento y análisis de vulnerabilidades',
       en: 'Reconnaissance and vulnerability analysis',
@@ -308,7 +328,7 @@ export const projects: Project[] = [
   {
     slug: 'criptografia',
     kind: 'base',
-    name: 'Criptografía Aplicada',
+    name: { es: 'Criptografía Aplicada', en: 'Applied Cryptography' },
     tagline: {
       es: '15 ejercicios prácticos — del cifrado simétrico a firmas digitales',
       en: '15 hands-on exercises — from symmetric encryption to digital signatures',
@@ -338,7 +358,7 @@ export const projects: Project[] = [
   {
     slug: 'machine-learning',
     kind: 'base',
-    name: 'Machine Learning · Ciberseguridad',
+    name: { es: 'Machine Learning · Ciberseguridad', en: 'Machine Learning · Cybersecurity' },
     tagline: {
       es: 'Clasificación supervisada sobre 40.000 incidencias de ciberataques',
       en: 'Supervised classification on 40,000 cyber-attack incidents',
@@ -410,7 +430,7 @@ export const projects: Project[] = [
   {
     slug: 'infraestructura',
     kind: 'base',
-    name: 'Infraestructura y Servicios',
+    name: { es: 'Infraestructura y Servicios', en: 'Infrastructure and Services' },
     tagline: {
       es: '5 despliegues reales: VPN, cloud, monitorización, gestión y HTTPS',
       en: '5 real deployments: VPN, cloud, monitoring, management and HTTPS',
@@ -430,7 +450,7 @@ export const projects: Project[] = [
   },
 ];
 
-export type OtherProject = { name: string; desc: L10n; github: string };
+export type OtherProject = { name: string | L10n; desc: L10n; github: string };
 
 export const otherProjects: OtherProject[] = [
   {
@@ -450,7 +470,7 @@ export const otherProjects: OtherProject[] = [
     github: 'https://github.com/niconavares/vantage',
   },
   {
-    name: 'Auditoría WebGoat',
+    name: { es: 'Auditoría WebGoat', en: 'WebGoat Audit' },
     desc: {
       es: 'Ejercicios de seguridad web sobre la plataforma OWASP WebGoat',
       en: 'Web security exercises on the OWASP WebGoat platform',

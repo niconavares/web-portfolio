@@ -2,10 +2,10 @@
 // Captura de un proyecto. `src` es el nombre base en /public/proyectos (hay versión de 800 px y grande).
 import type { Shot } from '../data/projects';
 interface Props { shot: Shot; sizes: string; alt?: string; eager?: boolean; class?: string }
-const { shot, sizes, alt = shot.caption.es, eager = false, class: cls } = Astro.props;
+const { shot, sizes, alt, eager = false, class: cls } = Astro.props; // sin `alt`, se describe con su pie en los dos idiomas
 ---
 <img
   class={cls} src={`/proyectos/${shot.src}-800.webp`}
   srcset={`/proyectos/${shot.src}-800.webp 800w, /proyectos/${shot.src}.webp ${Math.max(shot.w, 801)}w`}
-  sizes={sizes} width={shot.w} height={shot.h} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async"
+  sizes={sizes} width={shot.w} height={shot.h} alt={alt ?? shot.caption.es} data-alt-en={alt === undefined ? shot.caption.en : undefined} loading={eager ? 'eager' : 'lazy'} decoding="async"
 />

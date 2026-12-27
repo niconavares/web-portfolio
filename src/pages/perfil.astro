@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import T from '../components/T.astro';
-import { about, contact, contactCta, education, experience, skills, type L10n } from '../data/site';
+import { stage } from '../data/home';
+import { about, both, contact, contactCta, education, experience, skills, type L10n } from '../data/site';
 
 const mail = `mailto:${contact.email}?subject=${encodeURIComponent('Oferta para analista SOC / Blue Team')}`;
 const ready: L10n[] = [
@@ -11,11 +12,11 @@ const ready: L10n[] = [
   { es: 'Turnos 24/7', en: '24/7 shifts' },
   { es: 'Incorporación inmediata', en: 'Immediate start' },
 ];
-const proof: { n: string; nEn?: string; text: L10n; slug: string }[] = [
-  { n: '1.132.000', nEn: '1,132,000', text: { es: 'ataques reales capturados y analizados', en: 'real attacks captured and analysed' }, slug: 'socempire' },
-  { n: '98 de 101', nEn: '98 of 101', text: { es: 'muestras de malware detectadas con 1.641 reglas YARA', en: 'malware samples detected with 1,641 YARA rules' }, slug: 'malware-yara' },
-  { n: '28', text: { es: 'retos forenses resueltos sobre un disco Windows', en: 'forensic challenges solved on a Windows disk' }, slug: 'analisis-forense' },
-  { n: '6', text: { es: 'vías distintas hasta root en una auditoría de caja negra', en: 'different paths to root in a black-box audit' }, slug: 'metasploitable' },
+const proof: { n: string; nEn?: string; text: L10n; href: string }[] = [
+  { n: '1.132.000', nEn: '1,132,000', text: { es: 'ataques en 16 días contra mi servidor trampa', en: 'attacks in 16 days against my decoy server' }, href: '/proyectos/socempire/' },
+  { n: '7,8 s', nEn: '7.8 s', text: { es: 'dura una intrusión real que explico paso a paso, con su ticket y su regla', en: 'is how long a real intrusion lasts; I explain it step by step, with its ticket and its rule' }, href: '/#caso' },
+  { n: '98 de 101', nEn: '98 of 101', text: { es: 'muestras de malware detectadas con 1.641 reglas YARA', en: 'malware samples detected with 1,641 YARA rules' }, href: '/proyectos/malware-yara/' },
+  { n: '28', text: { es: 'retos forenses resueltos sobre un disco Windows', en: 'forensic challenges solved on a Windows disk' }, href: '/proyectos/analisis-forense/' },
 ];
 const boot = education.bootcampFeatured;
 const paras = (t: string) => t.split(/(?<=\.) (?=Trabajo con|Aporto|I work|I also)/);
@@ -26,26 +27,26 @@ const schema = {
   mainEntity: {
     '@type': 'Person',
     name: contact.name,
-    jobTitle: 'Analista SOC / Blue Team',
+    jobTitle: 'Analista SOC / Blue Team junior',
     url: Astro.site!.href,
     email: `mailto:${contact.email}`,
     address: { '@type': 'PostalAddress', addressLocality: 'Santa Cruz de Tenerife', addressCountry: 'ES' },
     sameAs: [contact.linkedin, contact.github, contact.credly],
-    knowsAbout: skills.flatMap((s) => s.tags),
+    knowsAbout: skills.flatMap((s) => s.tags.map((t) => both(t).es)),
   },
 };
 ---
 
 <Base
-  title="Nicolás Navares · Analista SOC y Blue Team"
-  titleEn="Nicolás Navares · SOC and Blue Team analyst"
-  description="Analista SOC / Blue Team en Tenerife, en remoto y con incorporación inmediata. Experiencia, formación, certificados y proyectos con datos reales."
+  title="CV de Nicolás Navares · Analista SOC y Blue Team junior"
+  titleEn="Nicolás Navares’ CV · Junior SOC and Blue Team analyst"
+  description="Analista SOC / Blue Team junior en Tenerife, en remoto y con incorporación inmediata. Experiencia, formación, certificados y proyectos con datos reales."
   schema={schema}
 >
   <section class="hero">
     <div class="wrap paper-head" aria-hidden="true">
       <p class="who">{contact.name}</p>
-      <p class="job"><T t={{ es: 'Analista SOC y Blue Team', en: 'SOC and Blue Team analyst' }} /></p>
+      <p class="job"><T t={{ es: 'Analista SOC y Blue Team junior', en: 'Junior SOC and Blue Team analyst' }} /></p>
       <p>
         {contact.email} · {contact.linkedin.replace('https://', '')} · {contact.github.replace('https://', '')}<br />
         Santa Cruz de Tenerife · {contact.credly.replace('https://', '')}
@@ -55,7 +56,7 @@ const schema = {
       <div class="copy">
         <h1 class="giant" data-split><T t={{ es: 'Analista SOC', en: 'SOC and' }} /><br /><T t={{ es: 'y Blue Team', en: 'Blue Team analyst' }} /></h1>
         <p class="lead" data-in>
-          <T t={{ es: 'Monto la infraestructura, la ataco y la defiendo yo mismo. Y después lo explico para que se entienda.', en: 'I build the infrastructure, attack it and defend it myself. Then I explain it so people understand.' }} />
+          <T t={{ es: 'Busco mi primer puesto en ciberseguridad después de casi dos décadas en tecnología. Aprendo montando, atacando y defendiendo, y después lo explico para que se entienda.', en: 'I’m looking for my first job in cybersecurity after nearly two decades in tech. I learn by building, attacking and defending, and then I explain it so people understand.' }} />
         </p>
         <ul class="ready" data-in>{ready.map((r) => <li><Icon name="check" /><T t={r} /></li>)}</ul>
         <p class="go" data-in>
@@ -64,7 +65,7 @@ const schema = {
           <a class="link" href={contact.linkedin} target="_blank" rel="me noopener">LinkedIn <Icon name="out" /></a>
         </p>
       </div>
-      <img class="face" src="/nico_cutout.webp" alt="Retrato de Nicolás Navares" width="997" height="874" fetchpriority="high" decoding="async" />
+      <img class="face" src="/nico_cutout.webp" alt={stage.hero.alt.es} data-alt-en={stage.hero.alt.en} width="997" height="874" fetchpriority="high" decoding="async" />
     </div>
   </section>
 
@@ -73,7 +74,7 @@ const schema = {
       {
         proof.map((p) => (
           <li data-in>
-            <a href={`/proyectos/${p.slug}/`}>
+            <a href={p.href}>
               <b><T t={{ es: p.n, en: p.nEn ?? p.n }} /></b>
               <span><T t={p.text} /></span>
               <Icon name="arrow" />
@@ -101,7 +102,7 @@ const schema = {
             <p class="when"><T t={e.period} /></p>
             <div>
               <h3 class="h3"><T t={e.role} /></h3>
-              <p class="org">{e.org}</p>
+              <p class="org"><T t={both(e.org)} /></p>
               <p class="what"><T t={e.body} /></p>
             </div>
           </li>
@@ -113,7 +114,7 @@ const schema = {
   <section class="wrap block">
     <h2 class="h1" data-split><T t={{ es: 'Con qué trabajo', en: 'What I work with' }} /></h2>
     <dl class="body skills">
-      {skills.map((s) => <div data-in><dt class="h3"><T t={s.title} /></dt><dd>{s.tags.map((t, i) => <><span>{t}</span>{i < s.tags.length - 1 && ' '}</>)}</dd></div>)}
+      {skills.map((s) => <div data-in><dt class="h3"><T t={s.title} /></dt><dd>{s.tags.map((t, i) => <><span><T t={both(t)} /></span>{i < s.tags.length - 1 && ' '}</>)}</dd></div>)}
     </dl>
   </section>
 
@@ -124,8 +125,8 @@ const schema = {
         <h3 class="h2">{boot.title}</h3>
         <p class="org">{boot.org} · {education.bootcamp.period}</p>
         <p><T t={boot.lead} /></p>
-        <ul class="facts">{boot.facts.map((f) => <li><b>{f.value}</b><span><T t={f.label} /></span></li>)}</ul>
-        <p class="mods">{boot.modules.join(' · ')}</p>
+        <ul class="facts">{boot.facts.map((f) => <li><b><T t={both(f.value)} /></b><span><T t={f.label} /></span></li>)}</ul>
+        <p class="mods"><T t={{ es: boot.modules.map((m) => both(m).es).join(' · '), en: boot.modules.map((m) => both(m).en).join(' · ') }} /></p>
         <p class="small"><T t={boot.extras} /></p>
       </article>
 
@@ -250,7 +251,7 @@ const schema = {
 
   .proof ul {
     display: grid;
-    grid-template-columns: 1.5fr 1.2fr 0.95fr 0.95fr;
+    grid-template-columns: 1.35fr 1.15fr 1.25fr 0.9fr;
   }
   .proof a {
     position: relative;

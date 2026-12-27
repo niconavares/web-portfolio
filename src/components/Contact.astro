@@ -45,7 +45,7 @@ import T from './T.astro';
           <li><a class="link" href={contact.linkedin} target="_blank" rel="me noopener">LinkedIn <Icon name="out" /></a></li>
           <li><a class="link" href={contact.github} target="_blank" rel="me noopener">GitHub <Icon name="out" /></a></li>
         </ul>
-        <p class="place">Santa Cruz de Tenerife<br /><T t={{ es: 'Y en remoto, donde estés', en: 'And remotely, wherever you are' }} /></p>
+        <p class="place">Santa Cruz de Tenerife<br /><T t={{ es: 'En remoto, con turnos 24/7', en: 'Remote, 24/7 shifts' }} /></p>
       </div>
     </div>
   </div>
@@ -53,6 +53,9 @@ import T from './T.astro';
 
 <script>
   const form = document.querySelector<HTMLFormElement>('[data-compose]')!;
+  document.querySelectorAll<HTMLElement>('[data-topic]').forEach((b) => b.addEventListener('click', () => {
+    form.querySelector<HTMLInputElement>(`input[value="${b.dataset.topic}"]`)!.checked = true;
+  }));
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const lang = document.documentElement.lang === 'en' ? 'en' : 'es';
@@ -167,7 +170,7 @@ import T from './T.astro';
   }
   textarea::placeholder {
     color: var(--ink);
-    opacity: 0.62;
+    opacity: 0.74;
   }
   textarea:focus {
     background: #fff6f0;

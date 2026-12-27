@@ -15,3 +15,6 @@ node_modules/
 /PLAN_DISENO_PORTFOLIO.md
 /CONTENIDO_WEB.md
 /hero_mockup.png
+
+# configuración local de Claude Code
+.claude/

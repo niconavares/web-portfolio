@@ -2,6 +2,8 @@
 // Una tienda inventada y, debajo, la misma tienda vista por quien quiere entrar.
 // Las dos capas comparten coordenadas (1000 x 700): la lupa es un recorte circular de la segunda.
 import { lens } from '../data/home';
+import { services } from '../data/site';
+import Icon from './Icon.astro';
 import T from './T.astro';
 
 const at: Record<string, [number, number]> = {
@@ -21,7 +23,7 @@ const goods = [
 const S = { es: { 'data-lang-es': true }, en: { 'data-lang-en': true } };
 ---
 
-<section class="sec" id="fallos">
+<section class="sec" id="auditpro">
   <div class="wrap">
     <header>
       <h2 class="h1" data-split><T t={lens.title} /></h2>
@@ -150,10 +152,57 @@ const S = { es: { 'data-lang-es': true }, en: { 'data-lang-en': true } };
         }
       </ol>
     </div>
+    <p class="small made"><T t={lens.made} /></p>
+
+    <div class="try">
+      <h3 class="h1" data-split><T t={lens.try.title} /></h3>
+      <form data-check action={services.freeCheck.url} method="get" target="_blank" rel="noopener" novalidate data-in>
+        <label for="web"><T t={lens.try.label} /></label>
+        <div class="field">
+          <input
+            id="web" name="web" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false"
+            placeholder={lens.try.placeholder.es} data-ph-es={lens.try.placeholder.es} data-ph-en={lens.try.placeholder.en}
+            aria-describedby="web-error web-note"
+          />
+          <button class="btn" type="submit"><T t={lens.try.button} /><Icon name="arrow" /></button>
+        </div>
+        <p class="error" id="web-error" role="alert"><span data-error hidden><T t={lens.try.error} /></span></p>
+        <p class="small" id="web-note"><T t={lens.try.note} /></p>
+        <p class="ways">
+          <a class="link" href={`${services.freeCheck.url}#web=${Astro.site!.hostname}`} target="_blank" rel="noopener"><T t={lens.try.self} /><Icon name="out" /></a>
+          <a class="link" href="/proyectos/auditpro/"><T t={lens.try.made} /><Icon name="arrow" /></a>
+        </p>
+      </form>
+    </div>
   </div>
 </section>
 
 <script>
+  // ---------- Probar AuditPro ----------
+  const form = document.querySelector<HTMLFormElement>('[data-check]')!;
+  const input = form.querySelector('input')!;
+  const error = form.querySelector<HTMLElement>('[data-error]')!;
+  const clean = (v: string) => v.trim().toLowerCase().replace(/^[a-z]+:\/\//, '').replace(/[/?#].*$/, '').replace(/^.*@/, '').replace(/:\d+$/, '').replace(/\.$/, '');
+  const fail = (on: boolean) => {
+    error.hidden = !on;
+    form.classList.toggle('is-bad', on);
+    input.setAttribute('aria-invalid', String(on));
+  };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    let ok = false;
+    try {
+      // El navegador convierte la ñ y las tildes (español.es -> xn--…).
+      const host = new URL(`https://${clean(input.value)}`).hostname;
+      ok = /^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}$/.test(host);
+      if (ok) window.open(`${form.action}#web=${encodeURIComponent(host)}`, '_blank', 'noopener');
+    } catch { /* no es una dirección */ }
+    fail(!ok);
+    if (!ok) input.focus();
+  });
+  input.addEventListener('input', () => fail(false));
+
+  // ---------- La lupa ----------
   const root = document.querySelector<HTMLElement>('[data-lens]')!;
   const frame = root.querySelector<HTMLElement>('[data-frame]')!;
   const svg = root.querySelector<SVGSVGElement>('[data-shop]')!;
@@ -356,7 +405,86 @@ const S = { es: { 'data-lang-es': true }, en: { 'data-lang-en': true } };
   .spots li.is-on p {
     color: #cfc7b8;
   }
+  .made {
+    margin-top: 1.4rem;
+  }
+
+  .try {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 2rem clamp(2.5rem, 6vw, 6rem);
+    align-items: center;
+    margin-top: clamp(4.5rem, 9vw, 8rem);
+  }
+  label {
+    display: block;
+    margin-bottom: 0.7rem;
+    font-weight: 500;
+  }
+  .field {
+    display: flex;
+    align-items: center;
+    padding: 0.5rem;
+    border: 2px solid var(--ivory);
+    border-radius: 7px;
+    background: var(--ink);
+    transition: border-color 0.25s, box-shadow 0.4s;
+  }
+  .field:hover {
+    box-shadow: 0 0 0 5px rgb(236 230 217 / 0.07);
+  }
+  .field:focus-within {
+    border-color: var(--coral);
+    box-shadow: 0 0 0 5px rgb(255 93 54 / 0.16), 0 30px 60px -34px rgb(255 93 54 / 0.7);
+  }
+  .is-bad .field {
+    border-color: var(--coral);
+  }
+  input {
+    flex: 1;
+    min-width: 0;
+    padding: 0.5rem 1rem;
+    background: none;
+    border: 0;
+    outline: none;
+    font-size: clamp(1.15rem, 1.9vw, 1.55rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+  input::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+  .error {
+    min-height: 1.9rem;
+    padding-top: 0.35rem;
+    font-size: 0.97rem;
+    font-weight: 500;
+    color: var(--coral);
+  }
+  .ways {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem 2rem;
+    margin-top: 1.3rem;
+  }
+  @media (max-width: 520px) {
+    .field {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.5rem;
+    }
+    .field .btn {
+      justify-content: space-between;
+    }
+    input {
+      min-height: 3.2rem;
+    }
+  }
   @media (max-width: 940px) {
+    .try {
+      grid-template-columns: minmax(0, 1fr);
+    }
     .grid {
       grid-template-columns: 1fr;
       gap: 0;
@@ -366,7 +494,15 @@ const S = { es: { 'data-lang-es': true }, en: { 'data-lang-en': true } };
       top: 0;
       margin-inline: calc(var(--gut) * -1);
       padding: calc(var(--nav-h) + 0.25rem) var(--gut) 1rem;
-      background: linear-gradient(var(--ink) 92%, transparent);
+    }
+    .stick::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--ink) url('/textura.svg');
+      -webkit-mask: linear-gradient(#000 92%, transparent);
+      mask: linear-gradient(#000 92%, transparent);
     }
     .frame {
       height: min(44svh, 24rem);

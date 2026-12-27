@@ -16,15 +16,15 @@ interface Props {
   schema?: Record<string, unknown> | Record<string, unknown>[];
 }
 const {
-  title = 'Nicolás Navares · Ciberseguridad para empresas en Tenerife',
-  titleEn = 'Nicolás Navares · Cybersecurity for companies in Tenerife',
-  description = 'Reviso la web, el correo y la red de tu empresa antes de que lo haga otro. Comprueba tu web gratis. Analista SOC / Blue Team en Tenerife.',
+  title = 'Nicolás Navares · Analista SOC y Blue Team junior',
+  titleEn = 'Nicolás Navares · Junior SOC and Blue Team analyst',
+  description = 'Puse un servidor trampa en Internet y estudié a quien consiguió entrar. Un caso real paso a paso, 15 proyectos y mi trayectoria. Busco mi primer puesto en un SOC.',
   image = '/og.jpg',
   noindex = false,
   schema,
 } = Astro.props;
 
-const site = Astro.site ?? new URL('https://nicolasnavares.vercel.app');
+const site = Astro.site ?? new URL('https://nicolasnavares.es');
 const canonical = new URL(Astro.url.pathname, site).href;
 const og = new URL(image, site).href;
 ---
@@ -60,10 +60,13 @@ const og = new URL(image, site).href;
     <script is:inline src="/idioma.js"></script>
   </head>
   <body>
+    {/* Cloudflare tapa los correos de las páginas y los destapa con un programa. Con esta marca los deja como están y se leen sin JavaScript. */}
+    <!--email_off-->
     <a class="skip" href="#contenido"><T t={{ es: 'Saltar al contenido', en: 'Skip to content' }} /></a>
     <Nav />
     <main id="contenido"><slot /></main>
     <Footer />
+    <!--/email_off-->
     <script>
       import '../scripts/ui.ts';
     </script>

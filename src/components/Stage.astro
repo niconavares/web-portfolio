@@ -14,12 +14,13 @@ const en = (n: number) => n.toLocaleString('en-GB');
     <canvas class="dots" data-field aria-hidden="true"></canvas>
 
     <div class="photo" data-photo data-slot="portrait">
-      <img src="/nico_cutout.webp" alt={stage.hero.alt.es} width="997" height="874" fetchpriority="high" decoding="async" />
+      <img src="/nico_cutout.webp" alt={stage.hero.alt.es} data-alt-en={stage.hero.alt.en} width="997" height="874" fetchpriority="high" decoding="async" />
     </div>
 
     <i class="slot slot-server" data-slot="server" aria-hidden="true"></i>
     <i class="slot slot-globe" data-slot="globe" aria-hidden="true"></i>
-    <i class="slot slot-shield" data-slot="shield" aria-hidden="true"></i>
+    <i class="slot slot-sample" data-slot="sample" aria-hidden="true"></i>
+    <i class="slot slot-one" data-slot="one" aria-hidden="true"></i>
 
     <!-- 0 · Presentación -->
     <div class="step hero" data-step>
@@ -29,8 +30,8 @@ const en = (n: number) => n.toLocaleString('en-GB');
         </h1>
         <p class="lead"><T t={stage.hero.lead} /></p>
         <div class="hero-cta">
-          <a class="btn" href="#comprobar"><T t={stage.hero.ctaCheck} /><Icon name="arrow" /></a>
-          <a class="link" href="/perfil/"><T t={stage.hero.ctaHire} /><Icon name="arrow" /></a>
+          <a class="btn" href="#caso"><T t={stage.hero.cta} /><Icon name="arrow" /></a>
+          <a class="link" href="#resumen"><T t={stage.hero.brief} /><Icon name="arrow" /></a>
         </div>
       </div>
       <p class="hint small"><span class="hint-dot" aria-hidden="true"></span><T t={stage.hero.hint} /></p>
@@ -41,6 +42,7 @@ const en = (n: number) => n.toLocaleString('en-GB');
       <div class="copy">
         <h2 class="h1"><T t={stage.alone.title} /></h2>
         <p class="lead"><T t={stage.alone.text} /></p>
+        <p class="small note"><T t={stage.alone.note} /></p>
       </div>
     </div>
 
@@ -89,17 +91,27 @@ const en = (n: number) => n.toLocaleString('en-GB');
       <p class="lead"><T t={stage.password.text} /></p>
     </div>
 
-    <!-- 6 · El escudo -->
+    <!-- 6 · La muestra -->
     <div class="step side" data-step>
       <div class="copy">
-        <h2 class="h1"><T t={stage.shield.title} /></h2>
-        <p class="lead"><T t={stage.shield.text} /></p>
-        <p class="end"><a class="btn" href="#comprobar"><T t={stage.shield.cta} /><Icon name="arrow" /></a></p>
+        <h2 class="h1"><T t={stage.sample.title} /></h2>
+        <p class="lead"><T t={stage.sample.text} /></p>
       </div>
     </div>
 
+    <!-- 7 y 8 · De 85 a uno -->
+    <div class="step side" data-step>
+      <div class="copy funnel" data-funnel>
+        <p class="count" data-left aria-hidden="true">{stage.funnel[0].n}</p>
+        <ul>
+          {stage.funnel.map((g, i) => <li class:list={['h2', { 'is-on': i === 0 }]} data-label={g.n}><span class="n">{g.n} </span><T t={g.label} /></li>)}
+        </ul>
+      </div>
+    </div>
+
+    <div class="flood" data-flood aria-hidden="true"></div>
     <div class="rail" data-rail aria-hidden="true"></div>
-    <a class="skip-story small" href="#comprobar"><T t={stage.skip} /><Icon name="down" /></a>
+    <a class="skip-story small" href="#caso"><T t={stage.skip} /><Icon name="down" /></a>
   </div>
 </section>
 
@@ -121,6 +133,8 @@ const en = (n: number) => n.toLocaleString('en-GB');
   .slot,
   .rail,
   .skip-story,
+  .flood,
+  .funnel .count,
   .hint {
     display: none;
   }
@@ -170,8 +184,12 @@ const en = (n: number) => n.toLocaleString('en-GB');
   .note {
     margin-top: 1.25rem;
   }
-  .end {
-    margin-top: 2.25rem;
+  .funnel ul {
+    display: grid;
+    gap: 0.6rem;
+  }
+  .funnel .n {
+    color: var(--coral);
   }
   .count {
     display: block;
@@ -261,7 +279,7 @@ const en = (n: number) => n.toLocaleString('en-GB');
       & .live {
         display: block;
       }
-      height: 640svh;
+      height: 961svh; /* 100 + 756 de historia + 105 de inundación: ver LEGS y FLOOD en scripts/stage.ts */
 
       & .pin {
         position: sticky;
@@ -312,12 +330,57 @@ const en = (n: number) => n.toLocaleString('en-GB');
         top: 53%;
         transform: translate(-50%, -50%);
       }
-      & .slot-shield {
-        height: min(66svh, 46vw);
-        aspect-ratio: 15 / 19;
-        left: 74%;
+      & .slot-sample {
+        width: min(80svh, 46vw);
+        aspect-ratio: 1;
+        left: 73%;
         top: 53%;
         transform: translate(-50%, -50%);
+      }
+      & .slot-one {
+        width: 26px;
+        height: 26px;
+        left: 72%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+      }
+      & .flood {
+        display: block;
+        position: absolute;
+        inset: 0;
+        background: var(--coral);
+        visibility: hidden;
+      }
+      & .funnel .count {
+        display: block;
+        font-size: clamp(7rem, 21vw, 19rem);
+        line-height: 0.8;
+        margin-left: -0.04em;
+      }
+      & .funnel .n {
+        display: none;
+      }
+      & .funnel ul {
+        position: relative;
+        display: block;
+        margin-top: 1.4rem;
+        height: 3.4em;
+      }
+      & .funnel li {
+        position: absolute;
+        inset: 0 0 auto;
+        opacity: 0;
+        transform: translateY(0.9em);
+        transition: opacity 0.25s, transform 0.35s var(--ease);
+      }
+      & .funnel li.is-on {
+        opacity: 1;
+        transform: none;
+        transition: opacity 0.5s 0.16s, transform 0.8s var(--ease) 0.16s;
+      }
+      &.is-flooded :is(.rail, .skip-story, .funnel) {
+        opacity: 0 !important;
+        transition: opacity 0.3s;
       }
 
       & .photo {
@@ -562,7 +625,7 @@ const en = (n: number) => n.toLocaleString('en-GB');
       &[data-now]:not([data-now='0']) .rail {
         opacity: 1;
       }
-      &[data-now]:not([data-now='0'], [data-now='6']) .skip-story,
+      &[data-now]:not([data-now='0']) .skip-story,
       & .skip-story:focus-visible {
         opacity: 1;
         pointer-events: auto;
@@ -683,12 +746,23 @@ const en = (n: number) => n.toLocaleString('en-GB');
         bottom: 5svh;
         transform: translateX(-50%);
       }
-      & .slot-shield {
-        height: min(42svh, 100vw);
+      & .slot-sample {
+        width: min(88vw, 48svh);
         left: 50%;
         top: auto;
-        bottom: 6svh;
+        bottom: 5svh;
         transform: translateX(-50%);
+      }
+      & .slot-one {
+        left: 50%;
+        top: 70%;
+      }
+      &:is([data-now='6'], [data-now='7']) .skip-story {
+        opacity: 0;
+        pointer-events: none;
+      }
+      & .funnel .count {
+        font-size: clamp(7rem, 44vw, 13rem);
       }
       & .count {
         font-size: clamp(3rem, 17vw, 5rem);
