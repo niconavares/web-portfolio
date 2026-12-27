@@ -180,5 +180,5 @@ export const contactCta = {
 
 /** Comprobación gratuita: AuditPro Lite. Si cambia de dirección, cambia también `form-action` en public/_headers. */
 export const services = {
-  freeCheck: { url: 'https://n0v4r3k-1.tailf13e3c.ts.net/' },
+  freeCheck: { url: 'https://auditpro.nicolasnavares.es/' },
 };
